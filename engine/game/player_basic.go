@@ -79,6 +79,7 @@ func (g *Game) PlayerLogin(conn ofnet.Conn, userId uint32, uuid string, msg *alg
 				s.AddCharacter(characterId)
 			}
 			s.GetItemModel().InitItem()
+			s.SupplyStarterMaterials()
 		}
 		s.VitalityLegacyAnchor = dbUser.UpdatedAt.Unix()
 		if code := s.RepairHomeResidents(); code != 1 {

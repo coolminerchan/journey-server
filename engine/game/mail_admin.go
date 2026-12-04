@@ -7,6 +7,7 @@ import (
 	"gucooing/lolo/db"
 	"gucooing/lolo/game/model"
 	"gucooing/lolo/gdconf"
+	"gucooing/lolo/pkg/upgradematerials"
 	"gucooing/lolo/protocol/proto"
 	"io"
 	"os"
@@ -235,7 +236,7 @@ func (b *mailAdminBridge) execute(req mailAdminRequest, now time.Time) (any, str
 		if err != nil {
 			return nil, "无法读取邮件记录：" + err.Error()
 		}
-		return map[string]any{"ready": true, "resources": mailResources, "history": rows}, ""
+		return map[string]any{"ready": true, "resources": mailResources, "upgrade_materials": upgradeMailCatalog(), "history": rows}, ""
 	}
 	if req.Operation != "preview" && req.Operation != "send" {
 		return nil, "不支持的邮件操作"
@@ -245,7 +246,8 @@ func (b *mailAdminBridge) execute(req mailAdminRequest, now time.Time) (any, str
 	}
 	for _, a := range req.Content.Awards {
 		item := gdconf.GetItemConfigure(a.ItemID)
-		if item == nil || item.NewBagItemTag != int32(proto.EBagItemTag_EBagItemTag_Currency) {
+		material, isMaterial := upgradematerials.Lookup(a.ItemID)
+		if item == nil || (item.NewBagItemTag != int32(proto.EBagItemTag_EBagItemTag_Currency) && (!isMaterial || material.Tag != item.NewBagItemTag)) {
 			return nil, "奖励资源配置不可用"
 		}
 	}
@@ -277,4 +279,12 @@ func (b *mailAdminBridge) execute(req mailAdminRequest, now time.Time) (any, str
 		}
 	}
 	return map[string]any{"id": receipt.ID, "sent_at": receipt.SentAt, "recipients": receipt.Recipients, "title": receipt.Title, "repeated": repeated, "delivered": true}, ""
+}
+
+func upgradeMailCatalog() []mailResource {
+	rows := make([]mailResource, 0, len(upgradematerials.All))
+	for _, v := range upgradematerials.All {
+		rows = append(rows, mailResource{v.ID, v.Name})
+	}
+	return rows
 }

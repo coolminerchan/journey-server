@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"gucooing/lolo/game/model"
 	"gucooing/lolo/gdconf"
+	"gucooing/lolo/pkg/upgradematerials"
 	"gucooing/lolo/protocol/proto"
 	"io"
 	"net"
@@ -50,6 +51,8 @@ type offlineContext struct {
 }
 
 type OfflineOptionReport struct {
+	UpgradeTotal int `json:"upgrade_total,omitempty"`
+	UpgradeAdded int `json:"upgrade_added,omitempty"`
 	*model.FurnitureGrantSummary
 	Wardrobe     *model.WardrobeGrantPlan `json:"wardrobe,omitempty"`
 	UID          uint32                   `json:"uid"`
@@ -202,6 +205,10 @@ func offlineOptionContext(database, instance string, uid uint32) (*offlineContex
 	}
 	types := map[uint32]int32{}
 	for _, row := range items.Item.Datas {
+		if _, ok := upgradematerials.Lookup(row.ID); ok {
+			types[row.ID] = row.NewBagItemTag
+			continue
+		}
 		for _, preset := range offlineResources {
 			if row.ID == preset.ID {
 				if _, ok := types[row.ID]; ok {
@@ -404,6 +411,8 @@ func planOfflineOption(raw, packed []byte, ctx *offlineContext, uid, id uint32, 
 		if e != nil {
 			return nil, nil, e
 		}
+	} else if operation == "upgrade-materials" {
+		return planUpgradeMaterials(raw, top, &player, ctx, report)
 	} else if operation == "wardrobe-unlocks" {
 		return planOfflineWardrobe(raw, top, &player, ctx, report)
 	} else if operation == "furniture-unlocks" {
@@ -517,7 +526,7 @@ func readOfflinePlayer(db *sql.DB, uid uint32) (uint32, []byte, error) {
 // OfflineOptions is intentionally absent from the game protocol and server GUI.
 // The launcher supplies a locally generated marker and a bound per-UID save.
 func OfflineOptions(database, instance string, uid uint32, operation, digest string, apply bool) (*OfflineOptionReport, error) {
-	if _, ok := offlineResources[operation]; !ok && operation != "emotes" && operation != "furniture-unlocks" && operation != "wardrobe-unlocks" {
+	if _, ok := offlineResources[operation]; !ok && operation != "upgrade-materials" && operation != "emotes" && operation != "furniture-unlocks" && operation != "wardrobe-unlocks" {
 		return nil, errors.New("请选择有效的单机选项")
 	}
 	ctx, e := offlineOptionContext(database, instance, uid)

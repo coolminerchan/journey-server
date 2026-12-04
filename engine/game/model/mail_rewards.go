@@ -3,6 +3,7 @@ package model
 import (
 	"gucooing/lolo/db"
 	"gucooing/lolo/gdconf"
+	"gucooing/lolo/pkg/upgradematerials"
 	"gucooing/lolo/protocol/proto"
 	"time"
 )
@@ -24,7 +25,8 @@ func (s *Player) ClaimMailAttachments(rows []*db.OFMail, now time.Time) ([]*prot
 		ids = append(ids, row.ID)
 		for _, award := range awards {
 			item := gdconf.GetItemConfigure(award.ItemID)
-			if item == nil || item.NewBagItemTag != int32(proto.EBagItemTag_EBagItemTag_Currency) {
+			material, isMaterial := upgradematerials.Lookup(award.ItemID)
+			if item == nil || (item.NewBagItemTag != int32(proto.EBagItemTag_EBagItemTag_Currency) && (!isMaterial || material.Tag != item.NewBagItemTag)) {
 				return nil, nil, proto.StatusCode_StatusCode_CfgNotFound
 			}
 			rewards = append(rewards, LifeBalance{ID: award.ItemID, Count: award.Num, Tag: proto.EBagItemTag(item.NewBagItemTag)})

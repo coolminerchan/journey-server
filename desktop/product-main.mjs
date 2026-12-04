@@ -543,8 +543,8 @@ ipcMain.handle('desktop:action', async (event, name, args) => {
   if (!Object.hasOwn(handlers, name)) return { error: '此窗口不支持该操作' }
   const handler = handlers[name]
   if (name === 'state') { try { return { value: await profile() } } catch (error) { return { error: fileError(error) } } }
-  if (role === 'server' && name === 'server-online-players') {
-    try { return { value: await handler() } } catch (error) { return { error: fileError(error) } }
+  if (role === 'server' && ['server-online-players', 'server-mail-state', 'server-gameplay-options'].includes(name)) {
+    try { return { value: await handler(args || {}) } } catch (error) { return { error: fileError(error) } }
   }
   if (busy) return { error: '请等待当前操作完成' }
   try { busy = true; foreground = Promise.resolve().then(() => handler(args)); return { value: await foreground } }

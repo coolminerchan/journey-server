@@ -107,26 +107,36 @@ func GetPlayerMails(userID uint32, now time.Time) ([]*OFMail, error) {
 	return rows, err
 }
 
-func mailResourceBalance(raw []byte, id uint32) (int64, error) {
+type mailInventoryRow struct {
+	ID  uint32 `json:"itemId"`
+	Num int64  `json:"num"`
+}
+type mailInventory map[uint32]mailInventoryRow
+
+func readMailInventory(raw []byte) (mailInventory, error) {
 	var saved struct {
 		Item struct {
-			Base map[uint32]struct {
-				ID  uint32 `json:"itemId"`
-				Num int64  `json:"num"`
-			} `json:"itemBaseInfo"`
+			Base mailInventory `json:"itemBaseInfo"`
 		} `json:"item"`
 	}
-	if len(raw) == 0 {
-		return 0, nil
+	if len(raw) > 0 && json.Unmarshal(raw, &saved) != nil {
+		return nil, errors.New("invalid player inventory snapshot")
 	}
-	if json.Unmarshal(raw, &saved) != nil {
-		return 0, errors.New("invalid player inventory snapshot")
-	}
-	value := saved.Item.Base[id]
-	if value.Num < 0 || value.ID != 0 && value.ID != id {
+	return saved.Item.Base, nil
+}
+func (m mailInventory) balance(id uint32) (int64, error) {
+	v := m[id]
+	if v.Num < 0 || v.ID != 0 && v.ID != id {
 		return 0, errors.New("invalid mail resource inventory")
 	}
-	return value.Num, nil
+	return v.Num, nil
+}
+func mailResourceBalance(raw []byte, id uint32) (int64, error) {
+	m, e := readMailInventory(raw)
+	if e != nil {
+		return 0, e
+	}
+	return m.balance(id)
 }
 func MailBalance(raw []byte) (int64, error) { return mailResourceBalance(raw, 108) }
 
@@ -185,11 +195,24 @@ func CommitMailRewardSnapshot(userID uint32, ids []uint32, before, after []byte,
 				}
 			}
 			for _, id := range append(slices.Clone(mailCurrencyIDs[:]), 125) {
-				expected, err := mailResourceBalance(before, id)
+				if _, ok := totals[id]; !ok {
+					totals[id] = 0
+				}
+			}
+			original, err := readMailInventory(before)
+			if err != nil {
+				return err
+			}
+			updated, err := readMailInventory(after)
+			if err != nil {
+				return err
+			}
+			for id := range totals {
+				expected, err := original.balance(id)
 				if err != nil {
 					return err
 				}
-				next, err := mailResourceBalance(after, id)
+				next, err := updated.balance(id)
 				if err != nil {
 					return err
 				}

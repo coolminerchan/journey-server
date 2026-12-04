@@ -6,6 +6,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 const configKey = value => resolve(value).toLowerCase()
 const allowed = new Set([101,102,104,108,109,110,114,119,126])
+const mailItems = new Set([...allowed, ...[101, 170, 171, 172, 180, 181, 182, 190, 191, 192, 205, 206, 250, 251, 252, 260, 270, 271, 272, 280, 1000, 1001, 1002, 1003, 1010, 1011, 1012, 1013, 1020, 1021, 1022, 1023, 1030, 1031, 1032, 1033, 1101, 1102, 1103, 1104, 1201, 1202, 1203, 1204, 31101, 31102, 31103, 31104, 31201, 31202, 31203, 31204, 31301, 31302, 32101, 32102, 32103, 32201, 32202, 32203, 32204, 33102, 33103, 33104, 33201, 33202, 33203, 33204, 34101, 34102, 34103, 34104, 34105, 34201, 34202, 34203, 34301, 34302, 34303, 34304, 5000001, 5000002, 5000003, 5000004, 5000005, 5000006, 5000007, 5000008, 5000009, 5000010, 5000011, 5000012, 5000013, 5000014, 5000015]])
 async function jsonFile(file, maximum = 1024 * 1024) {
   const s = await lstat(file)
   if (!s.isFile() || s.isSymbolicLink() || s.size > maximum) throw new Error('邮件记录文件无效')
@@ -18,12 +19,16 @@ async function save(file, value) {
   await rename(pending, file)
 }
 export function mailContent(input) {
-  if (!input || typeof input !== 'object' || Object.keys(input).some(k => !['sender','title','content','days','awards'].includes(k))) throw new Error('邮件内容无效')
+  if (!input || typeof input !== 'object' || Object.keys(input).some(k => !['sender','title','content','days','awards','recipient_uid'].includes(k))) throw new Error('邮件内容无效')
   const result = { sender: String(input.sender || '').trim(), title: String(input.title || '').trim(), content: String(input.content || ''), days: input.days, awards: input.awards }
-  if (!result.sender || [...result.sender].length > 40 || !result.title || [...result.title].length > 100 || !result.content.trim() || [...result.content].length > 8000 || Object.values(result).some(v => typeof v === 'string' && v.includes('\0')) || !Number.isInteger(result.days) || result.days < 1 || result.days > 90 || !Array.isArray(result.awards) || result.awards.length > 7) throw new Error('请填写发件人、标题、正文和1至90天有效期')
+  if ('recipient_uid' in input) {
+    if (!Number.isInteger(input.recipient_uid) || input.recipient_uid < 1 || input.recipient_uid > 0xffffffff) throw new Error('玩家 UID 无效')
+    result.recipient_uid=input.recipient_uid
+  }
+  if (!result.sender || [...result.sender].length > 40 || !result.title || [...result.title].length > 100 || !result.content.trim() || [...result.content].length > 8000 || Object.values(result).some(v => typeof v === 'string' && v.includes('\0')) || !Number.isInteger(result.days) || result.days < 1 || result.days > 90 || !Array.isArray(result.awards) || result.awards.length > mailItems.size) throw new Error('请填写发件人、标题、正文和1至90天有效期')
   const seen = new Set()
   result.awards = result.awards.map(row => {
-    if (!row || Object.keys(row).some(k => !['item_id','num'].includes(k)) || !allowed.has(row.item_id) || seen.has(row.item_id) || !Number.isSafeInteger(row.num) || row.num < 1 || row.num > 1000000) throw new Error('每种奖励限1至1000000，不能重复选择')
+    if (!row || Object.keys(row).some(k => !['item_id','num'].includes(k)) || !mailItems.has(row.item_id) || seen.has(row.item_id) || !Number.isSafeInteger(row.num) || row.num < 1 || row.num > 1000000) throw new Error('每种奖励限1至1000000，不能重复选择')
     seen.add(row.item_id); return { item_id: row.item_id, num: row.num }
   }).sort((a,b) => a.item_id - b.item_id)
   return result

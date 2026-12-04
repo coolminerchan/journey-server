@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"gorm.io/gorm"
+	"gucooing/lolo/pkg/upgradematerials"
 	"regexp"
 	"slices"
 	"strings"
@@ -18,14 +19,18 @@ import (
 // This does not turn arbitrary equipment/paid subscription IDs into grants.
 var mailCurrencyIDs = [...]uint32{101, 102, 104, 108, 109, 110, 114, 119, 126}
 
-func MailAwardSupported(id uint32) bool { return slices.Contains(mailCurrencyIDs[:], id) }
+func MailAwardSupported(id uint32) bool {
+	_, material := upgradematerials.Lookup(id)
+	return material || slices.Contains(mailCurrencyIDs[:], id)
+}
 
 type BroadcastContent struct {
-	Sender  string      `json:"sender"`
-	Title   string      `json:"title"`
-	Content string      `json:"content"`
-	Days    uint32      `json:"days"`
-	Awards  []MailAward `json:"awards"`
+	RecipientUID uint32      `json:"recipient_uid,omitempty"`
+	Sender       string      `json:"sender"`
+	Title        string      `json:"title"`
+	Content      string      `json:"content"`
+	Days         uint32      `json:"days"`
+	Awards       []MailAward `json:"awards"`
 }
 type OFMailBroadcast struct {
 	ID          string `gorm:"primaryKey;size:36" json:"id"`
@@ -58,7 +63,7 @@ func ValidateBroadcastContent(c BroadcastContent) error {
 			return errors.New("邮件内容无效")
 		}
 	}
-	if strings.TrimSpace(c.Sender) == "" || utf8.RuneCountInString(c.Sender) > 40 || strings.TrimSpace(c.Title) == "" || utf8.RuneCountInString(c.Title) > 100 || strings.TrimSpace(c.Content) == "" || utf8.RuneCountInString(c.Content) > 8000 || c.Days < 1 || c.Days > 90 || len(c.Awards) > 7 {
+	if strings.TrimSpace(c.Sender) == "" || utf8.RuneCountInString(c.Sender) > 40 || strings.TrimSpace(c.Title) == "" || utf8.RuneCountInString(c.Title) > 100 || strings.TrimSpace(c.Content) == "" || utf8.RuneCountInString(c.Content) > 8000 || c.Days < 1 || c.Days > 90 || len(c.Awards) > len(upgradematerials.All)+len(mailCurrencyIDs) {
 		return errors.New("请检查发件人、标题、正文、有效天数（1–90）和奖励")
 	}
 	seen := map[uint32]bool{}
@@ -70,7 +75,10 @@ func ValidateBroadcastContent(c BroadcastContent) error {
 	}
 	return nil
 }
-func broadcastOwners(tx *gorm.DB) ([]OFUser, error) {
+func broadcastOwners(tx *gorm.DB, uid uint32) ([]OFUser, error) {
+	if uid != 0 {
+		tx = tx.Where("sdk_uid = ?", uid)
+	}
 	var owners []OFUser
 	err := tx.Model(&OFUser{}).Select("user_id", "sdk_uid").Where("user_id > 0 AND sdk_uid > 0").Order("user_id").Limit(100001).Find(&owners).Error
 	if err != nil {
@@ -88,7 +96,7 @@ func PreviewBroadcastMail(c BroadcastContent) (BroadcastPreview, error) {
 	if err := ValidateBroadcastContent(c); err != nil {
 		return BroadcastPreview{}, err
 	}
-	owners, err := broadcastOwners(db)
+	owners, err := broadcastOwners(db, c.RecipientUID)
 	if err != nil {
 		return BroadcastPreview{}, err
 	}
@@ -119,7 +127,7 @@ func SendBroadcastMail(id string, c BroadcastContent, audienceSHA string, now ti
 		if !errors.Is(err, gorm.ErrRecordNotFound) {
 			return err
 		}
-		owners, err := broadcastOwners(tx)
+		owners, err := broadcastOwners(tx, c.RecipientUID)
 		if err != nil {
 			return err
 		}
@@ -138,14 +146,29 @@ func SendBroadcastMail(id string, c BroadcastContent, audienceSHA string, now ti
 			return err
 		}
 		for _, u := range owners {
-			row := &OFMail{UserID: u.UserId, SdkUID: u.SdkUid, SourceKey: "broadcast:" + id, SentAt: now.Unix(), ExpiresAt: now.Add(time.Duration(c.Days) * 24 * time.Hour).Unix(), Sender: c.Sender, Title: c.Title, Content: c.Content, Attachments: attachments}
-			if err := tx.Create(row).Error; err != nil {
-				return err
+			for offset := 0; ; offset += 7 {
+				part := attachments
+				key := "broadcast:" + id
+				if len(c.Awards) > 7 {
+					end := min(offset+7, len(c.Awards))
+					part, err = json.Marshal(c.Awards[offset:end])
+					if err != nil {
+						return err
+					}
+					key = fmt.Sprintf("broadcast:%s:%d", id, offset/7+1)
+				}
+				row := &OFMail{UserID: u.UserId, SdkUID: u.SdkUid, SourceKey: key, SentAt: now.Unix(), ExpiresAt: now.Add(time.Duration(c.Days) * 24 * time.Hour).Unix(), Sender: c.Sender, Title: c.Title, Content: c.Content, Attachments: part}
+				if err := tx.Create(row).Error; err != nil {
+					return err
+				}
+				if row.ID == 0 {
+					return fmt.Errorf("邮件ID无效")
+				}
+				issued = append(issued, row)
+				if offset+7 >= len(c.Awards) {
+					break
+				}
 			}
-			if row.ID == 0 {
-				return fmt.Errorf("邮件ID无效")
-			}
-			issued = append(issued, row)
 		}
 		return nil
 	})
