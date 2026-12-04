@@ -1,0 +1,2665 @@
+{
+  "version": 1,
+  "sources": {
+    "activity_table_sha256": "e543b119891f2b790717766eb7153e0a0b493445f13341e4f2557cea93c582ad",
+    "string_simplified_sha256": "3834f3b1b67fe56d160aebdc6e41a1adf9621ced02fa1ad1373fd5a2693f7ce6",
+    "fields": "Activity.TextID -> StringActivity.Text[0]; kind6 uses StringActivityTurntable matching TextID or actual template ID first."
+  },
+  "choices": {
+    "5014": {
+      "template": 5014,
+      "kind": 5,
+      "name": "「虎虎狮妹」寅",
+      "text": {
+        "table": "StringActivity",
+        "id": 5014
+      }
+    },
+    "100001": {
+      "template": 100001,
+      "kind": 5,
+      "name": "「命运占卜师」洛",
+      "text": {
+        "table": "StringActivity",
+        "id": 100001
+      }
+    },
+    "5004": {
+      "template": 5004,
+      "kind": 5,
+      "name": "月亮椅与小狮子",
+      "text": {
+        "table": "StringActivity",
+        "id": 5004
+      }
+    },
+    "100102": {
+      "template": 100102,
+      "kind": 5,
+      "name": "甜蜜套装",
+      "text": {
+        "table": "StringActivity",
+        "id": 100102
+      }
+    },
+    "5007": {
+      "template": 5007,
+      "kind": 5,
+      "name": "樱花季预告",
+      "text": {
+        "table": "StringActivity",
+        "id": 5007
+      }
+    },
+    "5010": {
+      "template": 5010,
+      "kind": 5,
+      "name": "进行中",
+      "text": {
+        "table": "StringActivity",
+        "id": 5010
+      }
+    },
+    "5006": {
+      "template": 5006,
+      "kind": 5,
+      "name": "烟火大会",
+      "text": {
+        "table": "StringActivity",
+        "id": 5006
+      }
+    },
+    "5009": {
+      "template": 5009,
+      "kind": 5,
+      "name": "烟火大会",
+      "text": {
+        "table": "StringActivity",
+        "id": 5009
+      }
+    },
+    "5011": {
+      "template": 5011,
+      "kind": 5,
+      "name": "雨润鱼肥",
+      "text": {
+        "table": "StringActivity",
+        "id": 5011
+      }
+    },
+    "5020": {
+      "template": 5020,
+      "kind": 5,
+      "name": "美食节",
+      "text": {
+        "table": "StringActivity",
+        "id": 5020
+      }
+    },
+    "5021": {
+      "template": 5021,
+      "kind": 5,
+      "name": "Warma！φ(>ω<*) 沃玛！",
+      "text": {
+        "table": "StringActivity",
+        "id": 5021
+      }
+    },
+    "5019": {
+      "template": 5019,
+      "kind": 5,
+      "name": "联机游戏厅",
+      "text": {
+        "table": "StringActivity",
+        "id": 5019
+      }
+    },
+    "5027": {
+      "template": 5027,
+      "kind": 5,
+      "name": "「登山少年」辉",
+      "text": {
+        "table": "StringActivity",
+        "id": 5027
+      }
+    },
+    "5028": {
+      "template": 5028,
+      "kind": 5,
+      "name": "小狐狸玩偶服",
+      "text": {
+        "table": "StringActivity",
+        "id": 5028
+      }
+    },
+    "5029": {
+      "template": 5029,
+      "kind": 5,
+      "name": "晨昏套装",
+      "text": {
+        "table": "StringActivity",
+        "id": 5029
+      }
+    },
+    "5030": {
+      "template": 5030,
+      "kind": 5,
+      "name": "咸鱼&墨镜",
+      "text": {
+        "table": "StringActivity",
+        "id": 5030
+      }
+    },
+    "5031": {
+      "template": 5031,
+      "kind": 5,
+      "name": "星辉树",
+      "text": {
+        "table": "StringActivity",
+        "id": 5031
+      }
+    },
+    "5032": {
+      "template": 5032,
+      "kind": 5,
+      "name": "摩天轮流星雨",
+      "text": {
+        "table": "StringActivity",
+        "id": 5032
+      }
+    },
+    "5033": {
+      "template": 5033,
+      "kind": 5,
+      "name": "星幻树",
+      "text": {
+        "table": "StringActivity",
+        "id": 5033
+      }
+    },
+    "5034": {
+      "template": 5034,
+      "kind": 5,
+      "name": "珍珠花环",
+      "text": {
+        "table": "StringActivity",
+        "id": 5034
+      }
+    },
+    "5036": {
+      "template": 5036,
+      "kind": 5,
+      "name": "「幻想同人女」爱",
+      "text": {
+        "table": "StringActivity",
+        "id": 5036
+      }
+    },
+    "5037": {
+      "template": 5037,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 5037
+      }
+    },
+    "5038": {
+      "template": 5038,
+      "kind": 5,
+      "name": "云端树",
+      "text": {
+        "table": "StringActivity",
+        "id": 5038
+      }
+    },
+    "5039": {
+      "template": 5039,
+      "kind": 5,
+      "name": "假日警长套装&眼罩",
+      "text": {
+        "table": "StringActivity",
+        "id": 5039
+      }
+    },
+    "5040": {
+      "template": 5040,
+      "kind": 5,
+      "name": "海蓝树",
+      "text": {
+        "table": "StringActivity",
+        "id": 5040
+      }
+    },
+    "5041": {
+      "template": 5041,
+      "kind": 5,
+      "name": "甜点工具树",
+      "text": {
+        "table": "StringActivity",
+        "id": 5041
+      }
+    },
+    "5042": {
+      "template": 5042,
+      "kind": 5,
+      "name": "莉",
+      "text": {
+        "table": "StringActivity",
+        "id": 5042
+      }
+    },
+    "5043": {
+      "template": 5043,
+      "kind": 5,
+      "name": "天使套装",
+      "text": {
+        "table": "StringActivity",
+        "id": 5043
+      }
+    },
+    "5044": {
+      "template": 5044,
+      "kind": 5,
+      "name": "小青蛙玩偶服上新",
+      "text": {
+        "table": "StringActivity",
+        "id": 5044
+      }
+    },
+    "5045": {
+      "template": 5045,
+      "kind": 4,
+      "name": "茶会季签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 5045
+      }
+    },
+    "5046": {
+      "template": 5046,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 5046
+      }
+    },
+    "5047": {
+      "template": 5047,
+      "kind": 5,
+      "name": "绮梦树",
+      "text": {
+        "table": "StringActivity",
+        "id": 5047
+      }
+    },
+    "5048": {
+      "template": 5048,
+      "kind": 5,
+      "name": "格",
+      "text": {
+        "table": "StringActivity",
+        "id": 5048
+      }
+    },
+    "5049": {
+      "template": 5049,
+      "kind": 5,
+      "name": "可爱兔套装",
+      "text": {
+        "table": "StringActivity",
+        "id": 5049
+      }
+    },
+    "5050": {
+      "template": 5050,
+      "kind": 5,
+      "name": "秘语树",
+      "text": {
+        "table": "StringActivity",
+        "id": 5050
+      }
+    },
+    "5051": {
+      "template": 5051,
+      "kind": 5,
+      "name": "COS大赛",
+      "text": {
+        "table": "StringActivity",
+        "id": 5051
+      }
+    },
+    "5052": {
+      "template": 5052,
+      "kind": 5,
+      "name": "蓝希·拉古纳",
+      "text": {
+        "table": "StringActivity",
+        "id": 5052
+      }
+    },
+    "5053": {
+      "template": 5053,
+      "kind": 1,
+      "name": "14日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 5053
+      }
+    },
+    "5054": {
+      "template": 5054,
+      "kind": 5,
+      "name": "音乐季兑换",
+      "text": {
+        "table": "StringActivity",
+        "id": 5054
+      }
+    },
+    "5055": {
+      "template": 5055,
+      "kind": 5,
+      "name": "小企鹅玩偶服",
+      "text": {
+        "table": "StringActivity",
+        "id": 5055
+      }
+    },
+    "5056": {
+      "template": 5056,
+      "kind": 5,
+      "name": "蜜月树",
+      "text": {
+        "table": "StringActivity",
+        "id": 5056
+      }
+    },
+    "5057": {
+      "template": 5057,
+      "kind": 5,
+      "name": "饰品上新",
+      "text": {
+        "table": "StringActivity",
+        "id": 5057
+      }
+    },
+    "5058": {
+      "template": 5058,
+      "kind": 5,
+      "name": "光·海石榴-复刻",
+      "text": {
+        "table": "StringActivity",
+        "id": 5058
+      }
+    },
+    "5059": {
+      "template": 5059,
+      "kind": 5,
+      "name": "巫女套装",
+      "text": {
+        "table": "StringActivity",
+        "id": 5059
+      }
+    },
+    "5060": {
+      "template": 5060,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 5060
+      }
+    },
+    "5061": {
+      "template": 5061,
+      "kind": 5,
+      "name": "新学树",
+      "text": {
+        "table": "StringActivity",
+        "id": 5061
+      }
+    },
+    "5062": {
+      "template": 5062,
+      "kind": 5,
+      "name": "「灰蓝偶像」宁",
+      "text": {
+        "table": "StringActivity",
+        "id": 5062
+      }
+    },
+    "5063": {
+      "template": 5063,
+      "kind": 5,
+      "name": "「粉红偶像」桃",
+      "text": {
+        "table": "StringActivity",
+        "id": 5063
+      }
+    },
+    "5064": {
+      "template": 5064,
+      "kind": 5,
+      "name": "甜食树",
+      "text": {
+        "table": "StringActivity",
+        "id": 5064
+      }
+    },
+    "5065": {
+      "template": 5065,
+      "kind": 5,
+      "name": "庆典星愿",
+      "text": {
+        "table": "StringActivity",
+        "id": 5065
+      }
+    },
+    "5066": {
+      "template": 5066,
+      "kind": 5,
+      "name": "华装树",
+      "text": {
+        "table": "StringActivity",
+        "id": 5066
+      }
+    },
+    "5067": {
+      "template": 5067,
+      "kind": 5,
+      "name": "菲小鹿玩偶服上新",
+      "text": {
+        "table": "StringActivity",
+        "id": 5067
+      }
+    },
+    "5068": {
+      "template": 5068,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 5068
+      }
+    },
+    "5069": {
+      "template": 5069,
+      "kind": 5,
+      "name": "「梦中蝶」梦",
+      "text": {
+        "table": "StringActivity",
+        "id": 5069
+      }
+    },
+    "5070": {
+      "template": 5070,
+      "kind": 5,
+      "name": "版本前瞻",
+      "text": {
+        "table": "StringActivity",
+        "id": 5070
+      }
+    },
+    "5071": {
+      "template": 5071,
+      "kind": 4,
+      "name": "校园祈愿三日",
+      "text": {
+        "table": "StringActivity",
+        "id": 5071
+      }
+    },
+    "5072": {
+      "template": 5072,
+      "kind": 5,
+      "name": "暖风树",
+      "text": {
+        "table": "StringActivity",
+        "id": 5072
+      }
+    },
+    "5073": {
+      "template": 5073,
+      "kind": 5,
+      "name": "「虎虎狮妹」寅",
+      "text": {
+        "table": "StringActivity",
+        "id": 5073
+      }
+    },
+    "5074": {
+      "template": 5074,
+      "kind": 5,
+      "name": "「苍白女孩」乌",
+      "text": {
+        "table": "StringActivity",
+        "id": 5074
+      }
+    },
+    "5075": {
+      "template": 5075,
+      "kind": 4,
+      "name": "幽冥庭院",
+      "text": {
+        "table": "StringActivity",
+        "id": 5075
+      }
+    },
+    "5076": {
+      "template": 5076,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 5076
+      }
+    },
+    "5077": {
+      "template": 5077,
+      "kind": 5,
+      "name": "「命运占卜师」洛",
+      "text": {
+        "table": "StringActivity",
+        "id": 5077
+      }
+    },
+    "5078": {
+      "template": 5078,
+      "kind": 5,
+      "name": "罗塔火锅店",
+      "text": {
+        "table": "StringActivity",
+        "id": 5078
+      }
+    },
+    "4001": {
+      "template": 4001,
+      "kind": 4,
+      "name": "樱花七日",
+      "text": {
+        "table": "StringActivity",
+        "id": 4001
+      }
+    },
+    "4004": {
+      "template": 4004,
+      "kind": 4,
+      "name": "舌尖上的火锅",
+      "text": {
+        "table": "StringActivity",
+        "id": 4004
+      }
+    },
+    "100302": {
+      "template": 100302,
+      "kind": 4,
+      "name": "大版本更新三日打卡",
+      "text": {
+        "table": "StringActivity",
+        "id": 100302
+      }
+    },
+    "100303": {
+      "template": 100303,
+      "kind": 4,
+      "name": "心愿祝福季",
+      "text": {
+        "table": "StringActivity",
+        "id": 100303
+      }
+    },
+    "4007": {
+      "template": 4007,
+      "kind": 4,
+      "name": "童年时光簿",
+      "text": {
+        "table": "StringActivity",
+        "id": 4007
+      }
+    },
+    "2006": {
+      "template": 2006,
+      "kind": 1,
+      "name": "快乐六一",
+      "text": {
+        "table": "StringActivity",
+        "id": 2006
+      }
+    },
+    "2007": {
+      "template": 2007,
+      "kind": 1,
+      "name": "祈愿季七日",
+      "text": {
+        "table": "StringActivity",
+        "id": 2007
+      }
+    },
+    "2008": {
+      "template": 2008,
+      "kind": 1,
+      "name": "祈愿季三日",
+      "text": {
+        "table": "StringActivity",
+        "id": 2008
+      }
+    },
+    "2010": {
+      "template": 2010,
+      "kind": 1,
+      "name": "庆典登录礼",
+      "text": {
+        "table": "StringActivity",
+        "id": 2010
+      }
+    },
+    "2011": {
+      "template": 2011,
+      "kind": 1,
+      "name": "欢聚庆典14日",
+      "text": {
+        "table": "StringActivity",
+        "id": 2011
+      }
+    },
+    "2012": {
+      "template": 2012,
+      "kind": 1,
+      "name": "集结未来14日",
+      "text": {
+        "table": "StringActivity",
+        "id": 2012
+      }
+    },
+    "2013": {
+      "template": 2013,
+      "kind": 1,
+      "name": "最初的邂逅",
+      "text": {
+        "table": "StringActivity",
+        "id": 2013
+      }
+    },
+    "2002": {
+      "template": 2002,
+      "kind": 1,
+      "name": "14日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 2002
+      }
+    },
+    "2004": {
+      "template": 2004,
+      "kind": 1,
+      "name": "「拾光少女」签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 2004
+      }
+    },
+    "100502": {
+      "template": 2005,
+      "kind": 1,
+      "name": "14日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 100502
+      }
+    },
+    "5008": {
+      "template": 5008,
+      "kind": 5,
+      "name": "青团帽子",
+      "text": {
+        "table": "StringActivity",
+        "id": 5008
+      }
+    },
+    "5017": {
+      "template": 5017,
+      "kind": 5,
+      "name": "海边浴场",
+      "text": {
+        "table": "StringActivity",
+        "id": 5017
+      }
+    },
+    "5015": {
+      "template": 5015,
+      "kind": 5,
+      "name": "剧情更新预告",
+      "text": {
+        "table": "StringActivity",
+        "id": 5015
+      }
+    },
+    "5022": {
+      "template": 5022,
+      "kind": 5,
+      "name": "剧情更新预告",
+      "text": {
+        "table": "StringActivity",
+        "id": 5022
+      }
+    },
+    "5012": {
+      "template": 5012,
+      "kind": 5,
+      "name": "鸳鸯锅",
+      "text": {
+        "table": "StringActivity",
+        "id": 5012
+      }
+    },
+    "5025": {
+      "template": 5025,
+      "kind": 5,
+      "name": "夏日水晶球",
+      "text": {
+        "table": "StringActivity",
+        "id": 5025
+      }
+    },
+    "5018": {
+      "template": 5018,
+      "kind": 5,
+      "name": "罗塔大舞台",
+      "text": {
+        "table": "StringActivity",
+        "id": 5018
+      }
+    },
+    "5002": {
+      "template": 5002,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 5002
+      }
+    },
+    "5024": {
+      "template": 5024,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 5024
+      }
+    },
+    "5026": {
+      "template": 5026,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 5026
+      }
+    },
+    "5005": {
+      "template": 5005,
+      "kind": 5,
+      "name": "樱花套装更新",
+      "text": {
+        "table": "StringActivity",
+        "id": 5005
+      }
+    },
+    "5016": {
+      "template": 5016,
+      "kind": 5,
+      "name": "「罗塔优选」南瓜灯笼",
+      "text": {
+        "table": "StringActivity",
+        "id": 5016
+      }
+    },
+    "5023": {
+      "template": 5023,
+      "kind": 5,
+      "name": "「罗塔优选」绿竹套装",
+      "text": {
+        "table": "StringActivity",
+        "id": 5023
+      }
+    },
+    "101203": {
+      "template": 101203,
+      "kind": 5,
+      "name": "电子宠物",
+      "text": {
+        "table": "StringActivity",
+        "id": 101203
+      }
+    },
+    "5003": {
+      "template": 5003,
+      "kind": 5,
+      "name": "舞狮玩偶服",
+      "text": {
+        "table": "StringActivity",
+        "id": 5003
+      }
+    },
+    "6001": {
+      "template": 6001,
+      "kind": 8,
+      "name": "邀请送好礼",
+      "text": {
+        "table": "StringActivity",
+        "id": 6001
+      }
+    },
+    "7001": {
+      "template": 7001,
+      "kind": 6,
+      "name": "蛋糕魔女",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7001
+      }
+    },
+    "7002": {
+      "template": 7002,
+      "kind": 6,
+      "name": "纸意",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7002
+      }
+    },
+    "7003": {
+      "template": 7003,
+      "kind": 6,
+      "name": "星光",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7003
+      }
+    },
+    "7004": {
+      "template": 7004,
+      "kind": 6,
+      "name": "友情",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7004
+      }
+    },
+    "7005": {
+      "template": 7005,
+      "kind": 6,
+      "name": "绽放桃桃",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7005
+      }
+    },
+    "7006": {
+      "template": 7006,
+      "kind": 6,
+      "name": "桃心舞台",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7006
+      }
+    },
+    "7007": {
+      "template": 7007,
+      "kind": 6,
+      "name": "柠星舞台",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7007
+      }
+    },
+    "7008": {
+      "template": 7008,
+      "kind": 6,
+      "name": "占梦人",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7008
+      }
+    },
+    "8000": {
+      "template": 8000,
+      "kind": 9,
+      "name": "测试用时装大赛第一届",
+      "text": {
+        "table": "StringActivity",
+        "id": 80000
+      }
+    },
+    "8001": {
+      "template": 8001,
+      "kind": 9,
+      "name": "测试用时装大赛第二届",
+      "text": {
+        "table": "StringActivity",
+        "id": 80010
+      }
+    },
+    "12000": {
+      "template": 12000,
+      "kind": 5,
+      "name": "「限时活动」咖啡厅",
+      "text": {
+        "table": "StringActivity",
+        "id": 12000
+      }
+    },
+    "4008": {
+      "template": 4008,
+      "kind": 4,
+      "name": "每日甜点",
+      "text": {
+        "table": "StringActivity",
+        "id": 4008
+      }
+    },
+    "5013": {
+      "template": 5013,
+      "kind": 5,
+      "name": "周末时光",
+      "text": {
+        "table": "StringActivity",
+        "id": 5013
+      }
+    },
+    "4002": {
+      "template": 4002,
+      "kind": 4,
+      "name": "首充奖励",
+      "text": {
+        "table": "StringActivity",
+        "id": 4002
+      }
+    },
+    "5001": {
+      "template": 5001,
+      "kind": 5,
+      "name": "新人特典礼包",
+      "text": {
+        "table": "StringActivity",
+        "id": 5001
+      }
+    },
+    "1001": {
+      "template": 1001,
+      "kind": 0,
+      "name": "新人支援",
+      "text": {
+        "table": "StringActivity",
+        "id": 1001
+      }
+    },
+    "2001": {
+      "template": 2001,
+      "kind": 1,
+      "name": "新人签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 2001
+      }
+    },
+    "2003": {
+      "template": 2003,
+      "kind": 1,
+      "name": "预约奖励",
+      "text": {
+        "table": "StringActivity",
+        "id": 2003
+      }
+    },
+    "5079": {
+      "template": 2,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 5079
+      }
+    },
+    "5080": {
+      "template": 1,
+      "kind": 5,
+      "name": "「登山少年」辉",
+      "text": {
+        "table": "StringActivity",
+        "id": 5080
+      }
+    },
+    "5081": {
+      "template": 6,
+      "kind": 5,
+      "name": "童趣树",
+      "text": {
+        "table": "StringActivity",
+        "id": 5081
+      }
+    },
+    "5082": {
+      "template": 5082,
+      "kind": 4,
+      "name": "樱花七日",
+      "text": {
+        "table": "StringActivity",
+        "id": 5082
+      }
+    },
+    "5083": {
+      "template": 8,
+      "kind": 5,
+      "name": "活动商店",
+      "text": {
+        "table": "StringActivity",
+        "id": 5083
+      }
+    },
+    "5084": {
+      "template": 1,
+      "kind": 5,
+      "name": "天气之子",
+      "text": {
+        "table": "StringActivity",
+        "id": 5084
+      }
+    },
+    "5085": {
+      "template": 6,
+      "kind": 5,
+      "name": "红冬树",
+      "text": {
+        "table": "StringActivity",
+        "id": 5085
+      }
+    },
+    "5087": {
+      "template": 9,
+      "kind": 5,
+      "name": "「限时活动」年夜饭",
+      "text": {
+        "table": "StringActivity",
+        "id": 5087
+      }
+    },
+    "5088": {
+      "template": 2,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 5088
+      }
+    },
+    "5089": {
+      "template": 5089,
+      "kind": 4,
+      "name": "舌尖上的火锅",
+      "text": {
+        "table": "StringActivity",
+        "id": 5089
+      }
+    },
+    "4010": {
+      "template": 4010,
+      "kind": 4,
+      "name": "万家灯火",
+      "text": {
+        "table": "StringActivity",
+        "id": 4010
+      }
+    },
+    "5090": {
+      "template": 5090,
+      "kind": 5,
+      "name": "音乐季兑换",
+      "text": {
+        "table": "StringActivity",
+        "id": 5054
+      }
+    },
+    "2014": {
+      "template": 2014,
+      "kind": 1,
+      "name": "校园14日",
+      "text": {
+        "table": "StringActivity",
+        "id": 2014
+      }
+    },
+    "2015": {
+      "template": 2015,
+      "kind": 1,
+      "name": "雪铃启新",
+      "text": {
+        "table": "StringActivity",
+        "id": 2015
+      }
+    },
+    "2016": {
+      "template": 2016,
+      "kind": 1,
+      "name": "姜饼工坊",
+      "text": {
+        "table": "StringActivity",
+        "id": 2016
+      }
+    },
+    "2017": {
+      "template": 2017,
+      "kind": 1,
+      "name": "万象更新",
+      "text": {
+        "table": "StringActivity",
+        "id": 2017
+      }
+    },
+    "2018": {
+      "template": 2018,
+      "kind": 1,
+      "name": "圣诞签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 2018
+      }
+    },
+    "6002": {
+      "template": 6002,
+      "kind": 8,
+      "name": "邀请送好礼",
+      "text": {
+        "table": "StringActivity",
+        "id": 6001
+      }
+    },
+    "7009": {
+      "template": 7009,
+      "kind": 6,
+      "name": "星愿精灵",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7009
+      }
+    },
+    "7010": {
+      "template": 7010,
+      "kind": 6,
+      "name": "小恶魔",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7010
+      }
+    },
+    "7011": {
+      "template": 7011,
+      "kind": 6,
+      "name": "机械之诗",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7011
+      }
+    },
+    "7012": {
+      "template": 7012,
+      "kind": 6,
+      "name": "童趣乐园",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7012
+      }
+    },
+    "7013": {
+      "template": 7013,
+      "kind": 6,
+      "name": "融雪麋鹿",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7013
+      }
+    },
+    "7014": {
+      "template": 7014,
+      "kind": 6,
+      "name": "圣诞快乐",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7014
+      }
+    },
+    "12001": {
+      "template": 12001,
+      "kind": 5,
+      "name": "「限时活动」火锅店",
+      "text": {
+        "table": "StringActivity",
+        "id": 12001
+      }
+    },
+    "8011": {
+      "template": 8011,
+      "kind": 9,
+      "name": "岁影共欢",
+      "text": {
+        "table": "StringActivity",
+        "id": 80111
+      }
+    },
+    "26010810": {
+      "template": 7016,
+      "kind": 6,
+      "name": "向日葵",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7016
+      }
+    },
+    "26010840": {
+      "template": 6,
+      "kind": 5,
+      "name": "棒球树",
+      "text": {
+        "table": "StringActivity",
+        "id": 26010840
+      }
+    },
+    "26010830": {
+      "template": 1,
+      "kind": 5,
+      "name": "莉",
+      "text": {
+        "table": "StringActivity",
+        "id": 26010830
+      }
+    },
+    "26010860": {
+      "template": 4,
+      "kind": 5,
+      "name": "夜色堇",
+      "text": {
+        "table": "StringActivity",
+        "id": 26010860
+      }
+    },
+    "26010880": {
+      "template": 8,
+      "kind": 5,
+      "name": "活动商店",
+      "text": {
+        "table": "StringActivity",
+        "id": 26010880
+      }
+    },
+    "26012910": {
+      "template": 7017,
+      "kind": 6,
+      "name": "可爱女仆",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7017
+      }
+    },
+    "26012940": {
+      "template": 6,
+      "kind": 5,
+      "name": "宴席树",
+      "text": {
+        "table": "StringActivity",
+        "id": 26012940
+      }
+    },
+    "26012941": {
+      "template": 6,
+      "kind": 5,
+      "name": "雅韵树",
+      "text": {
+        "table": "StringActivity",
+        "id": 26012941
+      }
+    },
+    "26012970": {
+      "template": 10100,
+      "kind": 3,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 26012970
+      }
+    },
+    "26012990": {
+      "template": 10100,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 26012990
+      }
+    },
+    "26012930": {
+      "template": 1,
+      "kind": 5,
+      "name": "格",
+      "text": {
+        "table": "StringActivity",
+        "id": 5048
+      }
+    },
+    "260212010": {
+      "template": 7018,
+      "kind": 6,
+      "name": "星愿精灵",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7009
+      }
+    },
+    "260212011": {
+      "template": 7019,
+      "kind": 6,
+      "name": "星愿精灵",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7009
+      }
+    },
+    "260212012": {
+      "template": 7020,
+      "kind": 6,
+      "name": "小恶魔",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7010
+      }
+    },
+    "260212013": {
+      "template": 7001,
+      "kind": 6,
+      "name": "蛋糕魔女",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7001
+      }
+    },
+    "260212014": {
+      "template": 7002,
+      "kind": 6,
+      "name": "纸意",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7002
+      }
+    },
+    "260212100": {
+      "template": 2019,
+      "kind": 1,
+      "name": "启岁同歌",
+      "text": {
+        "table": "StringActivity",
+        "id": 260212100
+      }
+    },
+    "260212101": {
+      "template": 2020,
+      "kind": 1,
+      "name": "月满春序",
+      "text": {
+        "table": "StringActivity",
+        "id": 260212101
+      }
+    },
+    "260212102": {
+      "template": 2021,
+      "kind": 1,
+      "name": "三元纳福",
+      "text": {
+        "table": "StringActivity",
+        "id": 260212102
+      }
+    },
+    "260212103": {
+      "template": 2022,
+      "kind": 1,
+      "name": "巧日得春",
+      "text": {
+        "table": "StringActivity",
+        "id": 260212103
+      }
+    },
+    "260212104": {
+      "template": 2023,
+      "kind": 1,
+      "name": "万家灯火",
+      "text": {
+        "table": "StringActivity",
+        "id": 260212104
+      }
+    },
+    "260212040": {
+      "template": 6,
+      "kind": 5,
+      "name": "骑狗狗",
+      "text": {
+        "table": "StringActivity",
+        "id": 260212040
+      }
+    },
+    "8012": {
+      "template": 8012,
+      "kind": 9,
+      "name": "骑狗狗",
+      "text": {
+        "table": "StringActivity",
+        "id": 260212040
+      }
+    },
+    "260212030": {
+      "template": 1,
+      "kind": 5,
+      "name": "喜",
+      "text": {
+        "table": "StringActivity",
+        "id": 260212030
+      }
+    },
+    "4011": {
+      "template": 4011,
+      "kind": 4,
+      "name": "元宵",
+      "text": {
+        "table": "StringActivity",
+        "id": 260212130
+      }
+    },
+    "260226070": {
+      "template": 10110,
+      "kind": 3,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260226070
+      }
+    },
+    "260226090": {
+      "template": 2,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260226090
+      }
+    },
+    "260226040": {
+      "template": 6,
+      "kind": 5,
+      "name": "净心树",
+      "text": {
+        "table": "StringActivity",
+        "id": 260226040
+      }
+    },
+    "260311040": {
+      "template": 6,
+      "kind": 5,
+      "name": "春日甜食",
+      "text": {
+        "table": "StringActivity",
+        "id": 260311040
+      }
+    },
+    "260311030": {
+      "template": 1,
+      "kind": 5,
+      "name": "「幻想同人女」爱",
+      "text": {
+        "table": "StringActivity",
+        "id": 260311030
+      }
+    },
+    "260311140": {
+      "template": 3,
+      "kind": 5,
+      "name": "布偶熊",
+      "text": {
+        "table": "StringActivity",
+        "id": 260311140
+      }
+    },
+    "260311060": {
+      "template": 4,
+      "kind": 5,
+      "name": "爱心座椅",
+      "text": {
+        "table": "StringActivity",
+        "id": 260311060
+      }
+    },
+    "260311061": {
+      "template": 4,
+      "kind": 5,
+      "name": "星心小马",
+      "text": {
+        "table": "StringActivity",
+        "id": 260311061
+      }
+    },
+    "260326100": {
+      "template": 2024,
+      "kind": 1,
+      "name": "周年庆签到（10日签到）",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326100
+      }
+    },
+    "260326020": {
+      "template": 260326020,
+      "kind": 5,
+      "name": "周年庆生",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326020
+      }
+    },
+    "260326021": {
+      "template": 4,
+      "kind": 5,
+      "name": "周年礼包",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326021
+      }
+    },
+    "260326022": {
+      "template": 4,
+      "kind": 5,
+      "name": "周年币商城",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326022
+      }
+    },
+    "260326023": {
+      "template": 260326023,
+      "kind": 4,
+      "name": "周年庆回馈",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326023
+      }
+    },
+    "260326130": {
+      "template": 260326130,
+      "kind": 4,
+      "name": "每日怪物寻宝",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326130
+      }
+    },
+    "260326131": {
+      "template": 260326131,
+      "kind": 4,
+      "name": "周年许愿",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326131
+      }
+    },
+    "260326180": {
+      "template": 260326180,
+      "kind": 13,
+      "name": "周年抽奖",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326180
+      }
+    },
+    "260326150": {
+      "template": 10001,
+      "kind": 12,
+      "name": "暴打老李",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326150
+      }
+    },
+    "260326160": {
+      "template": 80001,
+      "kind": 10,
+      "name": "暴打老李-召请活动",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326160
+      }
+    },
+    "260326170": {
+      "template": 90001,
+      "kind": 11,
+      "name": "暴打老李-回归活动",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326170
+      }
+    },
+    "260326070": {
+      "template": 10120,
+      "kind": 3,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326070
+      }
+    },
+    "260326090": {
+      "template": 2,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326090
+      }
+    },
+    "260326040": {
+      "template": 6,
+      "kind": 5,
+      "name": "樱落归期",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326040
+      }
+    },
+    "260326010": {
+      "template": 7021,
+      "kind": 6,
+      "name": "星愿精灵",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7009
+      }
+    },
+    "260430010": {
+      "template": 7022,
+      "kind": 6,
+      "name": "童趣乐园",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7012
+      }
+    },
+    "260430070": {
+      "template": 10130,
+      "kind": 3,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260430070
+      }
+    },
+    "260430090": {
+      "template": 2,
+      "kind": 5,
+      "name": "通行证展示",
+      "text": {
+        "table": "StringActivity",
+        "id": 260430090
+      }
+    },
+    "260430100": {
+      "template": 2025,
+      "kind": 1,
+      "name": "51签到（8日签到）",
+      "text": {
+        "table": "StringActivity",
+        "id": 260430100
+      }
+    },
+    "260430021": {
+      "template": 4,
+      "kind": 5,
+      "name": "51限定商城",
+      "text": {
+        "table": "StringActivity",
+        "id": 260430021
+      }
+    },
+    "260430022": {
+      "template": 260430022,
+      "kind": 4,
+      "name": "51充值回馈",
+      "text": {
+        "table": "StringActivity",
+        "id": 260430022
+      }
+    },
+    "260430030": {
+      "template": 1,
+      "kind": 5,
+      "name": "「小魔术师」蓝",
+      "text": {
+        "table": "StringActivity",
+        "id": 260430030
+      }
+    },
+    "260514030": {
+      "template": 1,
+      "kind": 5,
+      "name": "「灰蓝偶像」宁",
+      "text": {
+        "table": "StringActivity",
+        "id": 260514030
+      }
+    },
+    "260514020": {
+      "template": 260514020,
+      "kind": 5,
+      "name": "雨润鱼肥",
+      "text": {
+        "table": "StringActivity",
+        "id": 260514020
+      }
+    },
+    "260514010": {
+      "template": 7004,
+      "kind": 6,
+      "name": "友情",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7004
+      }
+    },
+    "260514011": {
+      "template": 7005,
+      "kind": 6,
+      "name": "绽放桃桃",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7005
+      }
+    },
+    "260514012": {
+      "template": 7023,
+      "kind": 6,
+      "name": "星愿精灵",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7009
+      }
+    },
+    "260514013": {
+      "template": 7024,
+      "kind": 6,
+      "name": "柠星舞台",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7007
+      }
+    },
+    "260514040": {
+      "template": 6,
+      "kind": 5,
+      "name": "共创树I",
+      "text": {
+        "table": "StringActivity",
+        "id": 260514040
+      }
+    },
+    "260514041": {
+      "template": 6,
+      "kind": 5,
+      "name": "共创树II",
+      "text": {
+        "table": "StringActivity",
+        "id": 260514041
+      }
+    },
+    "260514070": {
+      "template": 10140,
+      "kind": 3,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260514070
+      }
+    },
+    "260514090": {
+      "template": 2,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260514090
+      }
+    },
+    "260625070": {
+      "template": 10150,
+      "kind": 3,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260625070
+      }
+    },
+    "260625090": {
+      "template": 2,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260625090
+      }
+    },
+    "260625010": {
+      "template": 7025,
+      "kind": 6,
+      "name": "桃心舞台",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7006
+      }
+    },
+    "260625011": {
+      "template": 7026,
+      "kind": 6,
+      "name": "星愿精灵",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7009
+      }
+    },
+    "260625012": {
+      "template": 7006,
+      "kind": 6,
+      "name": "桃心舞台",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7006
+      }
+    },
+    "260625013": {
+      "template": 7007,
+      "kind": 6,
+      "name": "柠星舞台",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7007
+      }
+    },
+    "260625014": {
+      "template": 7008,
+      "kind": 6,
+      "name": "占梦人",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7008
+      }
+    },
+    "260625015": {
+      "template": 7009,
+      "kind": 6,
+      "name": "星愿精灵",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7009
+      }
+    },
+    "260625016": {
+      "template": 7010,
+      "kind": 6,
+      "name": "小恶魔",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7010
+      }
+    },
+    "260625017": {
+      "template": 7011,
+      "kind": 6,
+      "name": "机械之诗",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7011
+      }
+    },
+    "260625100": {
+      "template": 2026,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260625100
+      }
+    },
+    "260715030": {
+      "template": 1,
+      "kind": 5,
+      "name": "「拼布裁缝」丹",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715030
+      }
+    },
+    "260715070": {
+      "template": 10160,
+      "kind": 3,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715070
+      }
+    },
+    "260715090": {
+      "template": 2,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715090
+      }
+    },
+    "260715040": {
+      "template": 6,
+      "kind": 5,
+      "name": "共创树IV",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715040
+      }
+    },
+    "260715100": {
+      "template": 2027,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715100
+      }
+    },
+    "260715041": {
+      "template": 6,
+      "kind": 5,
+      "name": "资源树",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715041
+      }
+    },
+    "260715101": {
+      "template": 2026,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260625100
+      }
+    },
+    "260715102": {
+      "template": 2027,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715100
+      }
+    },
+    "260715010": {
+      "template": 7012,
+      "kind": 6,
+      "name": "童趣乐园",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7012
+      }
+    },
+    "260715011": {
+      "template": 7013,
+      "kind": 6,
+      "name": "融雪麋鹿",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7013
+      }
+    },
+    "260715012": {
+      "template": 7016,
+      "kind": 6,
+      "name": "向日葵",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7016
+      }
+    },
+    "260715013": {
+      "template": 7017,
+      "kind": 6,
+      "name": "可爱女仆",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7017
+      }
+    },
+    "260715014": {
+      "template": 7019,
+      "kind": 6,
+      "name": "贺新年",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7019
+      }
+    },
+    "260715015": {
+      "template": 7020,
+      "kind": 6,
+      "name": "闹元宵",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7020
+      }
+    },
+    "260715016": {
+      "template": 7021,
+      "kind": 6,
+      "name": "星座扭蛋机",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715016
+      }
+    },
+    "260715017": {
+      "template": 7003,
+      "kind": 6,
+      "name": "星光",
+      "text": {
+        "table": "StringActivityTurntable",
+        "id": 7003
+      }
+    },
+    "260715018": {
+      "template": 7022,
+      "kind": 6,
+      "name": "流星扭蛋机",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715018
+      }
+    },
+    "260715019": {
+      "template": 7023,
+      "kind": 6,
+      "name": "星座扭蛋机",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715019
+      }
+    },
+    "260715020": {
+      "template": 7025,
+      "kind": 6,
+      "name": "流星扭蛋机",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715020
+      }
+    },
+    "260715021": {
+      "template": 7026,
+      "kind": 6,
+      "name": "星座扭蛋机",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715021
+      }
+    },
+    "260715031": {
+      "template": 1,
+      "kind": 5,
+      "name": "「神机妙算」喜",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715031
+      }
+    },
+    "260715032": {
+      "template": 1,
+      "kind": 5,
+      "name": "「神秘记者」蕾",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715032
+      }
+    },
+    "260715033": {
+      "template": 1,
+      "kind": 5,
+      "name": "「夜中山茶」光",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715033
+      }
+    },
+    "260715034": {
+      "template": 1,
+      "kind": 5,
+      "name": "「虎虎狮妹」寅",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715034
+      }
+    },
+    "260715035": {
+      "template": 1,
+      "kind": 5,
+      "name": "「命运占卜师」洛",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715035
+      }
+    },
+    "260715036": {
+      "template": 1,
+      "kind": 5,
+      "name": "「登山少年」辉",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715036
+      }
+    },
+    "260715037": {
+      "template": 1,
+      "kind": 5,
+      "name": "「天气之子」橙",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715037
+      }
+    },
+    "260730030": {
+      "template": 1,
+      "kind": 5,
+      "name": "「牛仔魔女」莉",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730030
+      }
+    },
+    "260730031": {
+      "template": 1,
+      "kind": 5,
+      "name": "「说谎的小孩」格",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730031
+      }
+    },
+    "260730032": {
+      "template": 1,
+      "kind": 5,
+      "name": "「小魔术师」蓝",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730032
+      }
+    },
+    "260730033": {
+      "template": 1,
+      "kind": 5,
+      "name": "「灰蓝偶像」宁",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730033
+      }
+    },
+    "260730034": {
+      "template": 1,
+      "kind": 5,
+      "name": "「梦中蝶」梦",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730034
+      }
+    },
+    "260730035": {
+      "template": 1,
+      "kind": 5,
+      "name": "「苍白女孩」乌",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730035
+      }
+    },
+    "260730036": {
+      "template": 1,
+      "kind": 5,
+      "name": "「天气之子」橙",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730036
+      }
+    },
+    "260730037": {
+      "template": 1,
+      "kind": 5,
+      "name": "「神机妙算」喜",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730037
+      }
+    },
+    "260730038": {
+      "template": 1,
+      "kind": 5,
+      "name": "「神秘记者」蕾",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730038
+      }
+    },
+    "260730040": {
+      "template": 1,
+      "kind": 5,
+      "name": "共创树V",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730040
+      }
+    },
+    "260730041": {
+      "template": 1,
+      "kind": 5,
+      "name": "共创树VI",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730041
+      }
+    },
+    "260730042": {
+      "template": 1,
+      "kind": 5,
+      "name": "共创树VII",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730042
+      }
+    },
+    "260730043": {
+      "template": 1,
+      "kind": 5,
+      "name": "共创树VIII",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730043
+      }
+    },
+    "260730044": {
+      "template": 1,
+      "kind": 5,
+      "name": "共创树IX",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730044
+      }
+    },
+    "260730045": {
+      "template": 1,
+      "kind": 5,
+      "name": "共创树X",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730045
+      }
+    },
+    "260730100": {
+      "template": 2026,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260625100
+      }
+    },
+    "260730101": {
+      "template": 2027,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715100
+      }
+    },
+    "260730010": {
+      "template": 7027,
+      "kind": 6,
+      "name": "流星扭蛋机",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730010
+      }
+    },
+    "260730070": {
+      "template": 10170,
+      "kind": 3,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730070
+      }
+    },
+    "260730090": {
+      "template": 2,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730090
+      }
+    },
+    "260730071": {
+      "template": 10180,
+      "kind": 3,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730071
+      }
+    },
+    "260730091": {
+      "template": 2,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260730091
+      }
+    },
+    "260730102": {
+      "template": 2026,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260625100
+      }
+    },
+    "260730103": {
+      "template": 2027,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715100
+      }
+    },
+    "260730104": {
+      "template": 2026,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260625100
+      }
+    },
+    "260730105": {
+      "template": 2027,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715100
+      }
+    },
+    "260730106": {
+      "template": 2026,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260625100
+      }
+    },
+    "260730107": {
+      "template": 2027,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715100
+      }
+    },
+    "260730108": {
+      "template": 2026,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260625100
+      }
+    },
+    "260730109": {
+      "template": 2027,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715100
+      }
+    },
+    "260815100": {
+      "template": 2026,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260625100
+      }
+    },
+    "260815101": {
+      "template": 2027,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715100
+      }
+    },
+    "260815102": {
+      "template": 2026,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260625100
+      }
+    },
+    "260815103": {
+      "template": 2027,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715100
+      }
+    },
+    "260815104": {
+      "template": 2026,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260625100
+      }
+    },
+    "260815105": {
+      "template": 2027,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715100
+      }
+    },
+    "260815106": {
+      "template": 2026,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260625100
+      }
+    },
+    "260815107": {
+      "template": 2027,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715100
+      }
+    },
+    "260815108": {
+      "template": 2026,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260625100
+      }
+    },
+    "260815109": {
+      "template": 2027,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260715100
+      }
+    },
+    "260815020": {
+      "template": 260815020,
+      "kind": 4,
+      "name": "桂影同欢",
+      "text": {
+        "table": "StringActivity",
+        "id": 260815020
+      }
+    },
+    "260815010": {
+      "template": 7028,
+      "kind": 6,
+      "name": "流星扭蛋机",
+      "text": {
+        "table": "StringActivity",
+        "id": 260815010
+      }
+    },
+    "260815011": {
+      "template": 7029,
+      "kind": 6,
+      "name": "流星扭蛋机",
+      "text": {
+        "table": "StringActivity",
+        "id": 260815011
+      }
+    },
+    "260815040": {
+      "template": 6,
+      "kind": 5,
+      "name": "骑狗狗",
+      "text": {
+        "table": "StringActivity",
+        "id": 260815040
+      }
+    },
+    "260815110": {
+      "template": 2028,
+      "kind": 1,
+      "name": "七日签到",
+      "text": {
+        "table": "StringActivity",
+        "id": 260815110
+      }
+    },
+    "260815150": {
+      "template": 10001,
+      "kind": 12,
+      "name": "暴打老李",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326150
+      }
+    },
+    "260815160": {
+      "template": 80001,
+      "kind": 10,
+      "name": "暴打老李-召请活动",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326160
+      }
+    },
+    "260815170": {
+      "template": 90001,
+      "kind": 11,
+      "name": "暴打老李-回归活动",
+      "text": {
+        "table": "StringActivity",
+        "id": 260326170
+      }
+    },
+    "260815041": {
+      "template": 6,
+      "kind": 5,
+      "name": "红冬树",
+      "text": {
+        "table": "StringActivity",
+        "id": 260815041
+      }
+    },
+    "260815130": {
+      "template": 5075,
+      "kind": 4,
+      "name": "幽冥庭院",
+      "text": {
+        "table": "StringActivity",
+        "id": 5075
+      }
+    },
+    "260815120": {
+      "template": 260815120,
+      "kind": 9,
+      "name": "万圣留影墙",
+      "text": {
+        "table": "StringActivity",
+        "id": 260815120
+      }
+    },
+    "260815090": {
+      "template": 2,
+      "kind": 5,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260815090
+      }
+    },
+    "260815030": {
+      "template": 1,
+      "kind": 5,
+      "name": "「雾都侦探」莫",
+      "text": {
+        "table": "StringActivity",
+        "id": 260815030
+      }
+    },
+    "260815070": {
+      "template": 10190,
+      "kind": 3,
+      "name": "通行证",
+      "text": {
+        "table": "StringActivity",
+        "id": 260815070
+      }
+    }
+  }
+}

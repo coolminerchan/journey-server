@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "fishing": {
+    "seconds": 10,
+    "success": 0.8,
+    "bait_levels": {
+      "5021001": 1,
+      "5021002": 3,
+      "5021003": 5,
+      "5021004": 7,
+      "5021005": 7
+    }
+  },
+  "minimum_dungeon_seconds": 1,
+  "repeat_rewards": [
+    {
+      "item_id": 101,
+      "min": 300,
+      "max": 500
+    },
+    {
+      "item_id": 190,
+      "min": 2,
+      "max": 3
+    }
+  ],
+  "dungeons": {}
+}

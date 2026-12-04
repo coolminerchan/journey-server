@@ -1,0 +1,1517 @@
+{
+  "version": 1,
+  "source": "user-authorized/local",
+  "gift_table_sha256": "7e3f585d873024c9009e970da5f01bfb0c6d305803a9ac6c2f4698a279c5ad06",
+  "reward_table_sha256": "e73ff14d66e2ea2283d796e835a024bd792746705524a62e8b23a0f0be0a0bb9",
+  "item_table_sha256": "a3016666de24c8b19dfbdf8cb04209d58522ea36fa7fb0be92d3eccdf8420def",
+  "fixed_duplicate_spec": "once_per_inner",
+  "random_duplicate_spec": "once_per_candidate",
+  "unknown_random": "uniform_eligible_spec",
+  "nested_gift": "grant_child_only",
+  "equipment_level": "current_player_level",
+  "rules": [
+    {
+      "gift_id": 6000010,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000020,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000030,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000040,
+      "mode": "random_one",
+      "probability": "local_uniform"
+    },
+    {
+      "gift_id": 6000050,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000060,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000070,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000080,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000090,
+      "mode": "random_one",
+      "probability": "local_uniform"
+    },
+    {
+      "gift_id": 6000100,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000110,
+      "mode": "random_one",
+      "probability": "local_uniform"
+    },
+    {
+      "gift_id": 6000120,
+      "mode": "random_one",
+      "probability": "local_uniform"
+    },
+    {
+      "gift_id": 6000130,
+      "mode": "random_one",
+      "probability": "local_uniform"
+    },
+    {
+      "gift_id": 6000140,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000150,
+      "mode": "random_one",
+      "probability": "local_uniform"
+    },
+    {
+      "gift_id": 6000160,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000170,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000180,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000190,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000200,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000210,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000220,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000230,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000240,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000250,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000260,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000270,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000280,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000290,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000300,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000310,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000320,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000330,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000340,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6000350,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6010010,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6010020,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6010030,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6010040,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6010050,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6010060,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6010070,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6010080,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6010090,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6010100,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6010110,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020010,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020020,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020030,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020040,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020050,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020060,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020070,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020080,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020090,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020100,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020110,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020120,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020130,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020140,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020150,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020170,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020180,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020190,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020200,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020210,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020220,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020230,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020240,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020250,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020260,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020270,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020280,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020290,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020300,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020310,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020320,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020330,
+      "mode": "random_one",
+      "probability": "local_uniform"
+    },
+    {
+      "gift_id": 6020340,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020350,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020360,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020370,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020380,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020390,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020400,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020410,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020420,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020430,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020440,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020450,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020460,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020470,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020480,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020500,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020510,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020520,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020530,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020540,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020550,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020560,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020570,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020580,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020590,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020600,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020610,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020620,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020630,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020640,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020650,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020660,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020670,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020680,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020690,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020700,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020710,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020720,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020730,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020740,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020750,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020760,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020770,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020780,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020790,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020800,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020810,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020820,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020830,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020840,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020850,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020860,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020870,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020880,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020890,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020900,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020910,
+      "mode": "random_one",
+      "probability": "local_uniform"
+    },
+    {
+      "gift_id": 6020920,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020930,
+      "mode": "random_one",
+      "probability": "local_uniform"
+    },
+    {
+      "gift_id": 6020940,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020950,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020960,
+      "mode": "random_one",
+      "probability": "local_uniform"
+    },
+    {
+      "gift_id": 6020970,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6020980,
+      "mode": "random_one",
+      "probability": "local_uniform"
+    },
+    {
+      "gift_id": 6020990,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021000,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021010,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021020,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021030,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021040,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021050,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021060,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021070,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021080,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021090,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021100,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021110,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021120,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021130,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6021140,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6022000,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6022010,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6022020,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6022030,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6022040,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6022050,
+      "mode": "random_one",
+      "probability": "local_uniform"
+    },
+    {
+      "gift_id": 6022060,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6022070,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023010,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023020,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023030,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023040,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023050,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023060,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023070,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023080,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023090,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023100,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023110,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023120,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023130,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023140,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023150,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023160,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023170,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023180,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023190,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023200,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023210,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023220,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023230,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023240,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023250,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023260,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023270,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023280,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023290,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023300,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023310,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023320,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6023330,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025000,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025010,
+      "mode": "random_one",
+      "probability": "configured_equal_20"
+    },
+    {
+      "gift_id": 6025020,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025030,
+      "mode": "random_one",
+      "probability": "configured_equal_20"
+    },
+    {
+      "gift_id": 6025040,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025050,
+      "mode": "random_one",
+      "probability": "local_uniform"
+    },
+    {
+      "gift_id": 6025060,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025070,
+      "mode": "random_one",
+      "probability": "configured_equal_20"
+    },
+    {
+      "gift_id": 6025080,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025090,
+      "mode": "random_one",
+      "probability": "configured_equal_20"
+    },
+    {
+      "gift_id": 6025100,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025110,
+      "mode": "random_one",
+      "probability": "configured_equal_20"
+    },
+    {
+      "gift_id": 6025120,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025130,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025140,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025150,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025160,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025170,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025180,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025190,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025200,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025210,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025220,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025230,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025240,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025250,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025260,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025270,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025280,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025290,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025300,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025310,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025320,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025330,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025340,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025350,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025360,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025370,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025380,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025390,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025400,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025410,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025420,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025430,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025440,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025450,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025460,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025470,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025480,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025490,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025500,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025510,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025520,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025530,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025540,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025550,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025560,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025570,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025580,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6025590,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6026000,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6026010,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6026020,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6026030,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6026040,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6026050,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6026060,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027000,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027010,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027020,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027030,
+      "mode": "fixed",
+      "probability": "not_random",
+      "fixed_life_weapon_ids": [
+        1009002
+      ]
+    },
+    {
+      "gift_id": 6027040,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027050,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027060,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027070,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027080,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027090,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027100,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027110,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027120,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027130,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027140,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027150,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027160,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027170,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027180,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027190,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027210,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027220,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027230,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027240,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027250,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6027260,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6100000,
+      "mode": "choice",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6100010,
+      "mode": "choice",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6100020,
+      "mode": "choice",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6100030,
+      "mode": "choice",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6100040,
+      "mode": "choice",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 6100050,
+      "mode": "choice",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 9000001,
+      "mode": "fixed",
+      "probability": "not_random"
+    },
+    {
+      "gift_id": 9000002,
+      "mode": "fixed",
+      "probability": "not_random"
+    }
+  ]
+}

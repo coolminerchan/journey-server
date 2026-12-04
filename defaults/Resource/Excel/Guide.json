@@ -1,0 +1,112 @@
+{
+  "Guide": {
+    "Datas": [
+      {
+        "ID": 1001,
+        "Index": 1,
+        "TextID": 1001,
+        "IconID": 1001,
+        "GuideGroupID": 1001,
+        "ItemUnLock": 0,
+        "QuestUnLock": 0
+      },
+      {
+        "ID": 1002,
+        "Index": 2,
+        "TextID": 1002,
+        "IconID": 1002,
+        "GuideGroupID": 1002,
+        "ItemUnLock": 131,
+        "QuestUnLock": 0
+      },
+      {
+        "ID": 1003,
+        "Index": 3,
+        "TextID": 1003,
+        "IconID": 1003,
+        "GuideGroupID": 1003,
+        "ItemUnLock": 0,
+        "QuestUnLock": 100013
+      }
+    ]
+  },
+  "GuideGroup": {
+    "Datas": [
+      {
+        "ID": 1001,
+        "GuideGroupItem": [
+          {
+            "IconID": 100101,
+            "TextID": 0
+          },
+          {
+            "IconID": 100102,
+            "TextID": 0
+          },
+          {
+            "IconID": 100103,
+            "TextID": 0
+          },
+          {
+            "IconID": 100104,
+            "TextID": 0
+          },
+          {
+            "IconID": 100105,
+            "TextID": 0
+          },
+          {
+            "IconID": 100106,
+            "TextID": 0
+          }
+        ]
+      },
+      {
+        "ID": 1002,
+        "GuideGroupItem": [
+          {
+            "IconID": 100201,
+            "TextID": 0
+          },
+          {
+            "IconID": 100202,
+            "TextID": 0
+          },
+          {
+            "IconID": 100203,
+            "TextID": 0
+          },
+          {
+            "IconID": 100204,
+            "TextID": 0
+          },
+          {
+            "IconID": 100205,
+            "TextID": 0
+          }
+        ]
+      },
+      {
+        "ID": 1003,
+        "GuideGroupItem": [
+          {
+            "IconID": 100301,
+            "TextID": 0
+          },
+          {
+            "IconID": 100302,
+            "TextID": 0
+          },
+          {
+            "IconID": 100303,
+            "TextID": 0
+          },
+          {
+            "IconID": 100304,
+            "TextID": 0
+          }
+        ]
+      }
+    ]
+  }
+}

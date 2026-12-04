@@ -1,0 +1,372 @@
+{
+  "RandomEvent": {
+    "Datas": [
+      {
+        "ID": 120111,
+        "Group": 1,
+        "Lv": 1,
+        "ItemID": 0,
+        "QuestID": 0,
+        "NpcID": 1211,
+        "IsReceive": false,
+        "ResourceID": 0,
+        "TextID": 0
+      },
+      {
+        "ID": 120112,
+        "Group": 1,
+        "Lv": 3,
+        "ItemID": 0,
+        "QuestID": 0,
+        "NpcID": 1212,
+        "IsReceive": false,
+        "ResourceID": 0,
+        "TextID": 0
+      },
+      {
+        "ID": 120121,
+        "Group": 2,
+        "Lv": 1,
+        "ItemID": 0,
+        "QuestID": 0,
+        "NpcID": 1221,
+        "IsReceive": false,
+        "ResourceID": 120121,
+        "TextID": 0
+      },
+      {
+        "ID": 120131,
+        "Group": 3,
+        "Lv": 1,
+        "ItemID": 0,
+        "QuestID": 0,
+        "NpcID": 1231,
+        "IsReceive": false,
+        "ResourceID": 120131,
+        "TextID": 0
+      },
+      {
+        "ID": 120141,
+        "Group": 4,
+        "Lv": 1,
+        "ItemID": 0,
+        "QuestID": 0,
+        "NpcID": 1241,
+        "IsReceive": false,
+        "ResourceID": 0,
+        "TextID": 0
+      },
+      {
+        "ID": 120151,
+        "Group": 5,
+        "Lv": 1,
+        "ItemID": 0,
+        "QuestID": 0,
+        "NpcID": 1251,
+        "IsReceive": false,
+        "ResourceID": 120151,
+        "TextID": 0
+      },
+      {
+        "ID": 320111,
+        "Group": 1,
+        "Lv": 1,
+        "ItemID": 0,
+        "QuestID": 0,
+        "NpcID": 3211,
+        "IsReceive": false,
+        "ResourceID": 0,
+        "TextID": 0
+      },
+      {
+        "ID": 320112,
+        "Group": 1,
+        "Lv": 3,
+        "ItemID": 0,
+        "QuestID": 0,
+        "NpcID": 3212,
+        "IsReceive": false,
+        "ResourceID": 0,
+        "TextID": 0
+      },
+      {
+        "ID": 320121,
+        "Group": 2,
+        "Lv": 1,
+        "ItemID": 0,
+        "QuestID": 0,
+        "NpcID": 3221,
+        "IsReceive": false,
+        "ResourceID": 320121,
+        "TextID": 0
+      },
+      {
+        "ID": 320131,
+        "Group": 3,
+        "Lv": 1,
+        "ItemID": 0,
+        "QuestID": 0,
+        "NpcID": 3231,
+        "IsReceive": false,
+        "ResourceID": 320131,
+        "TextID": 0
+      },
+      {
+        "ID": 320141,
+        "Group": 4,
+        "Lv": 1,
+        "ItemID": 0,
+        "QuestID": 0,
+        "NpcID": 3241,
+        "IsReceive": false,
+        "ResourceID": 0,
+        "TextID": 0
+      },
+      {
+        "ID": 320151,
+        "Group": 5,
+        "Lv": 1,
+        "ItemID": 0,
+        "QuestID": 0,
+        "NpcID": 3251,
+        "IsReceive": false,
+        "ResourceID": 320151,
+        "TextID": 0
+      }
+    ]
+  },
+  "RandomEventResource": {
+    "Datas": [
+      {
+        "ID": 120121,
+        "RandomEventResourceItems": [
+          {
+            "Index": 1,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_1"
+          },
+          {
+            "Index": 2,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_2"
+          },
+          {
+            "Index": 3,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_3"
+          },
+          {
+            "Index": 4,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_4"
+          },
+          {
+            "Index": 5,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_5"
+          },
+          {
+            "Index": 6,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_6"
+          },
+          {
+            "Index": 7,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_7"
+          },
+          {
+            "Index": 8,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_8"
+          },
+          {
+            "Index": 9,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_9"
+          },
+          {
+            "Index": 10,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_10"
+          }
+        ]
+      },
+      {
+        "ID": 120131,
+        "RandomEventResourceItems": [
+          {
+            "Index": 1,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_1"
+          },
+          {
+            "Index": 2,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_2"
+          },
+          {
+            "Index": 3,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_3"
+          },
+          {
+            "Index": 4,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_4"
+          },
+          {
+            "Index": 5,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_5"
+          },
+          {
+            "Index": 6,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_6"
+          },
+          {
+            "Index": 7,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_7"
+          },
+          {
+            "Index": 8,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_8"
+          },
+          {
+            "Index": 9,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_9"
+          }
+        ]
+      },
+      {
+        "ID": 120151,
+        "RandomEventResourceItems": [
+          {
+            "Index": 1,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_对话_120151_1"
+          }
+        ]
+      },
+      {
+        "ID": 320121,
+        "RandomEventResourceItems": [
+          {
+            "Index": 1,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_1"
+          },
+          {
+            "Index": 2,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_2"
+          },
+          {
+            "Index": 3,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_3"
+          },
+          {
+            "Index": 4,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_4"
+          },
+          {
+            "Index": 5,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_5"
+          },
+          {
+            "Index": 6,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_6"
+          },
+          {
+            "Index": 7,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_7"
+          },
+          {
+            "Index": 8,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_8"
+          },
+          {
+            "Index": 9,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_9"
+          },
+          {
+            "Index": 10,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_扫垃圾_120121_10"
+          }
+        ]
+      },
+      {
+        "ID": 320131,
+        "RandomEventResourceItems": [
+          {
+            "Index": 1,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_1"
+          },
+          {
+            "Index": 2,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_2"
+          },
+          {
+            "Index": 3,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_3"
+          },
+          {
+            "Index": 4,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_4"
+          },
+          {
+            "Index": 5,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_5"
+          },
+          {
+            "Index": 6,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_6"
+          },
+          {
+            "Index": 7,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_7"
+          },
+          {
+            "Index": 8,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_8"
+          },
+          {
+            "Index": 9,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_浇水_120131_9"
+          }
+        ]
+      },
+      {
+        "ID": 320151,
+        "RandomEventResourceItems": [
+          {
+            "Index": 1,
+            "Path": "RandomEvent/",
+            "Name": "随机事件_对话_120151_1"
+          }
+        ]
+      }
+    ]
+  }
+}

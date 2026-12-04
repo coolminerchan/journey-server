@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "standalone_poster": {
+    "enabled": true,
+    "ssr_permyriad": 200,
+    "sr_permyriad": 9800,
+    "ssr_guarantee": 70,
+    "source": "user-authorized/local"
+  }
+}

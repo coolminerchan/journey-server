@@ -1,0 +1,38 @@
+# miaomiao Journey Server
+
+A Windows x64 host for miaomiao Journey multiplayer sessions. The desktop manager runs the game engine, serves signed resource manifests and issues individual connection Keys for invited players.
+
+## Setup
+
+1. Download the Windows x64 server package from [Releases](https://github.com/coolminerchan/journey-server/releases).
+2. Extract the complete package to a writable folder. Run `服务端管理.exe`. Install the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/consumer/) if Windows requests it.
+3. On first launch, the manager creates an empty world, a SQLite database, per-instance keys and the two supported PC channel manifests. Open **运行概览 → 检查配置** and start the service.
+4. To invite another computer, configure your network and the advertised connection addresses, then export one Key per player. See the [hosting guide](docs/hosting.md).
+
+## Usage
+
+- **运行概览** starts, checks and stops the gateway and engine.
+- **在线玩家** shows connected players for the selected instance.
+- **全服邮件** previews a message, its recipients and attachments before sending.
+- **活动档期** controls the events available to players.
+- **资源发布** signs and serves a numbered resource pack.
+- **账号与存档** manages accounts, archive previews, supplements, backups and individual player Keys.
+- **版本更新** checks the server's signed release feed and installs a verified update after shutdown.
+
+Players connect with the separate [miaomiao Journey client](https://github.com/coolminerchan/journey-desk). Keep local accounts, access codes, signing keys and saves private.
+
+## Updating
+
+Users of an earlier host package can install this release over their existing directory after stopping the service, closing the manager and backing up the whole directory. The release contains program files only. Keep the original directory path so existing absolute configuration paths continue to resolve. Subsequent versions can be installed from **版本更新**. See the [1.1.1 release notes](docs/RELEASE-1.1.1.md).
+
+## Source and issues
+
+The repository includes the Go engine, session gateway, Windows WebView2 host, management interface and updater. See the [build guide](docs/build.md) and [component notices](NOTICE.md). Include the server and player versions, client channel and error text in an issue. Remove account identifiers, access codes, addresses and personal files from diagnostics before sharing them.
+
+## Credits
+
+- [YCLiuge/OF_SF](https://github.com/YCLiuge/OF_SF) provided a reference for gameplay behavior and server operations during our implementation review. [OF_Contracts](https://github.com/YCLiuge/OF_Contracts) provided the table-game protocol reference.
+- [BanterSR/Lolo](https://github.com/BanterSR/Lolo) provided the engine foundation. [byzp/of-ps](https://github.com/byzp/of-ps) contributed protocol definitions and mappings.
+- [inori-dream/miaomiao-launcher](https://github.com/inori-dream/miaomiao-launcher) contributed archive-reading tools.
+- Thank you to **雪蓉水儿** and **来块薄荷塘** for playtesting.
+

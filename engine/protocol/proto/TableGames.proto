@@ -1,0 +1,148 @@
+// Wire fields verified against OF_Contracts at c30f037.
+syntax = "proto3";
+package proto;
+option go_package = "gucooing/lolo/protocol/proto;proto";
+import "StatusCode.proto";
+import "ItemDetail.proto";
+import "PlayerBriefInfo.proto";
+
+message GomokuSinglePlayerRewardReq {
+  repeated int32 board = 1;
+  bool is_use_game_coin = 2;
+  int32 self = 3;
+  int32 last_row = 4;
+  int32 last_col = 5;
+}
+
+message GomokuSinglePlayerRewardRsp {
+  StatusCode status = 1;
+  repeated ItemDetail items = 2;
+  repeated ItemDetail extra_rewards = 3;
+  bool is_self_win = 4;
+}
+
+message GomokuOnlinePlayerReadyReq {
+  int64 id = 1;
+  uint32 coin_num = 2;
+}
+
+message GomokuOnlinePlayerReadyRsp {
+  StatusCode status = 1;
+}
+
+message GomokuOnlinePlayerWatchReq {
+  int64 id = 1;
+}
+
+message GomokuOnlinePlayerWatchRsp {
+  StatusCode status = 1;
+}
+
+message GomokuOnlinePlayerNotice {
+  StatusCode status = 1;
+  int64 first_player_id = 2;
+  int64 player1_id = 3;
+  int64 player2_id = 4;
+}
+
+message GomokuOnlinePlayerWatchNotice {
+  StatusCode status = 1;
+  int64 id = 2;
+  uint32 player_id = 3;
+}
+
+message GomokuOnlinePlayerRemoveNotice {
+  StatusCode status = 1;
+  int64 id = 2;
+  int64 winner_id = 3;
+  int32 over_reason = 4;
+}
+
+message GetGomokuOnlineChessboardReq {
+  int64 id = 1;
+}
+
+message GetGomokuOnlineChessboardRsp {
+  StatusCode status = 1;
+  int32 board_state = 2;
+  repeated PlayerBriefInfo chest_players = 3;
+  repeated PlayerBriefInfo watch_players = 4;
+  uint32 next_player_id = 5;
+  int64 turn_deadline = 6;
+  repeated int32 board = 7;
+}
+
+message GomokuOnlinePlayerPlaceStoneReq {
+  int64 id = 1;
+  int32 row = 2;
+  int32 col = 3;
+}
+
+message GomokuOnlinePlayerPlaceStoneRsp {
+  StatusCode status = 1;
+  bool is_win = 2;
+  uint32 next_player_id = 3;
+  int64 turn_deadline = 4;
+}
+
+message GomokuOnlinePlayerPlaceStoneNotice {
+  StatusCode status = 1;
+  int64 id = 2;
+  int32 row = 3;
+  int32 col = 4;
+  int32 chess = 5;
+  uint32 next_player_id = 6;
+  int64 turn_deadline = 7;
+  bool is_win = 8;
+}
+
+message GomokuOnlinePlayerLeaveReq {
+  int64 id = 1;
+}
+
+message GomokuOnlinePlayerLeaveRsp {
+  StatusCode status = 1;
+}
+
+message GomokuOnlinePlayerLeaveNotice {
+  StatusCode status = 1;
+  int64 id = 2;
+  uint32 player_id = 3;
+  bool is_player = 4;
+}
+
+message GomokuOnlinePlayerStartPlayReq {
+  int64 id = 1;
+}
+
+message GomokuOnlinePlayerStartPlayRsp {
+  StatusCode status = 1;
+  int64 turn_deadline = 2;
+}
+
+message GomokuOnlinePlayerStartPlayNotice {
+  StatusCode status = 1;
+  int64 id = 2;
+  uint32 first_player_id = 3;
+  int64 turn_deadline = 4;
+}
+
+message GomokuOnlineSettlementNotice {
+  StatusCode status = 1;
+  int64 id = 2;
+  bool is_win = 3;
+  int32 over_reason = 4;
+  repeated ItemDetail items = 5;
+}
+
+message CollapseFailReq {
+}
+
+message CollapseFailRsp {
+  StatusCode status = 1;
+}
+
+message CollapseFailNotice {
+  StatusCode status = 1;
+  int64 player_id = 2;
+}

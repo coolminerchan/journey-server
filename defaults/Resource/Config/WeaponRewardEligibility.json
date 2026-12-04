@@ -1,0 +1,8376 @@
+{
+  "version": 1,
+  "item_table_sha256": "a3016666de24c8b19dfbdf8cb04209d58522ea36fa7fb0be92d3eccdf8420def",
+  "weapon_table_sha256": "6794b0e695ca4c1810ff0dfc2a0063ca526c1ee229aa7d618c637388f68192a9",
+  "clients": [
+    {
+      "sdk_layout": "taptap",
+      "program_version": "2026-10-21-14-05-50",
+      "resource_version": "2026-11-25-19-54-41",
+      "evidence_sha256": "c5c6219f13c7cbac864e4cb04929979997fbe22e0d137ce5023edc89f52668c5"
+    },
+    {
+      "sdk_layout": "bilibili",
+      "program_version": "2026-10-21-14-06-13",
+      "resource_version": "2026-11-25-19-54-31",
+      "evidence_sha256": "254efb92ca46620ff3ea3d000ea1494c772acaccdaad4f5b48ca0e674c7b464c"
+    }
+  ],
+  "templates": {
+    "1000001": {
+      "weapon_id": 1000001,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description"
+      ]
+    },
+    "1000002": {
+      "weapon_id": 1000002,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description"
+      ]
+    },
+    "1000003": {
+      "weapon_id": 1000003,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description"
+      ]
+    },
+    "1000004": {
+      "weapon_id": 1000004,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description"
+      ]
+    },
+    "1000005": {
+      "weapon_id": 1000005,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description"
+      ]
+    },
+    "1000006": {
+      "weapon_id": 1000006,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description"
+      ]
+    },
+    "1000007": {
+      "weapon_id": 1000007,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description"
+      ]
+    },
+    "1000008": {
+      "weapon_id": 1000008,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description"
+      ]
+    },
+    "1000009": {
+      "weapon_id": 1000009,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description"
+      ]
+    },
+    "1000010": {
+      "weapon_id": 1000010,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description"
+      ]
+    },
+    "1001000": {
+      "weapon_id": 1001000,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "model"
+      ]
+    },
+    "1001001": {
+      "weapon_id": 1001001,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1001002": {
+      "weapon_id": 1001002,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1001003": {
+      "weapon_id": 1001003,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1001004": {
+      "weapon_id": 1001004,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1001005": {
+      "weapon_id": 1001005,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1001006": {
+      "weapon_id": 1001006,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1001007": {
+      "weapon_id": 1001007,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1001008": {
+      "weapon_id": 1001008,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1001009": {
+      "weapon_id": 1001009,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon"
+      ]
+    },
+    "1002001": {
+      "weapon_id": 1002001,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1002002": {
+      "weapon_id": 1002002,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1002003": {
+      "weapon_id": 1002003,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1002004": {
+      "weapon_id": 1002004,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1002005": {
+      "weapon_id": 1002005,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1002006": {
+      "weapon_id": 1002006,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1002007": {
+      "weapon_id": 1002007,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1002008": {
+      "weapon_id": 1002008,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1002009": {
+      "weapon_id": 1002009,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1003001": {
+      "weapon_id": 1003001,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1003002": {
+      "weapon_id": 1003002,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1003003": {
+      "weapon_id": 1003003,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1003004": {
+      "weapon_id": 1003004,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1003005": {
+      "weapon_id": 1003005,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1003006": {
+      "weapon_id": 1003006,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1003007": {
+      "weapon_id": 1003007,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1003008": {
+      "weapon_id": 1003008,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1003009": {
+      "weapon_id": 1003009,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1004001": {
+      "weapon_id": 1004001,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1004002": {
+      "weapon_id": 1004002,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1004003": {
+      "weapon_id": 1004003,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1004004": {
+      "weapon_id": 1004004,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1004005": {
+      "weapon_id": 1004005,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1004006": {
+      "weapon_id": 1004006,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1004007": {
+      "weapon_id": 1004007,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1004008": {
+      "weapon_id": 1004008,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1004009": {
+      "weapon_id": 1004009,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1005001": {
+      "weapon_id": 1005001,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1005002": {
+      "weapon_id": 1005002,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1005003": {
+      "weapon_id": 1005003,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1005004": {
+      "weapon_id": 1005004,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1005005": {
+      "weapon_id": 1005005,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1005006": {
+      "weapon_id": 1005006,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1005007": {
+      "weapon_id": 1005007,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1005008": {
+      "weapon_id": 1005008,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1005009": {
+      "weapon_id": 1005009,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon",
+        "model"
+      ]
+    },
+    "1006001": {
+      "weapon_id": 1006001,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1006002": {
+      "weapon_id": 1006002,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1006003": {
+      "weapon_id": 1006003,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1006004": {
+      "weapon_id": 1006004,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon"
+      ]
+    },
+    "1006005": {
+      "weapon_id": 1006005,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1006006": {
+      "weapon_id": 1006006,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1006007": {
+      "weapon_id": 1006007,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1006008": {
+      "weapon_id": 1006008,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1006009": {
+      "weapon_id": 1006009,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1006010": {
+      "weapon_id": 1006010,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1007001": {
+      "weapon_id": 1007001,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1007002": {
+      "weapon_id": 1007002,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1007003": {
+      "weapon_id": 1007003,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009001": {
+      "weapon_id": 1009001,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009002": {
+      "weapon_id": 1009002,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009003": {
+      "weapon_id": 1009003,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009004": {
+      "weapon_id": 1009004,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009005": {
+      "weapon_id": 1009005,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009006": {
+      "weapon_id": 1009006,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009007": {
+      "weapon_id": 1009007,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009008": {
+      "weapon_id": 1009008,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009009": {
+      "weapon_id": 1009009,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009010": {
+      "weapon_id": 1009010,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009011": {
+      "weapon_id": 1009011,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009012": {
+      "weapon_id": 1009012,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009013": {
+      "weapon_id": 1009013,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009014": {
+      "weapon_id": 1009014,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009015": {
+      "weapon_id": 1009015,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat",
+        "icon"
+      ]
+    },
+    "1009016": {
+      "weapon_id": 1009016,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009017": {
+      "weapon_id": 1009017,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1009018": {
+      "weapon_id": 1009018,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1019001": {
+      "weapon_id": 1019001,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1019011": {
+      "weapon_id": 1019011,
+      "canonical": true,
+      "normal_combat": false,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "normal_combat"
+      ]
+    },
+    "1101100": {
+      "weapon_id": 1101100,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101101": {
+      "weapon_id": 1101101,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101102": {
+      "weapon_id": 1101102,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101103": {
+      "weapon_id": 1101103,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101104": {
+      "weapon_id": 1101104,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101105": {
+      "weapon_id": 1101105,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101106": {
+      "weapon_id": 1101106,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101107": {
+      "weapon_id": 1101107,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101108": {
+      "weapon_id": 1101108,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101109": {
+      "weapon_id": 1101109,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101110": {
+      "weapon_id": 1101110,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101201": {
+      "weapon_id": 1101201,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101202": {
+      "weapon_id": 1101202,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101203": {
+      "weapon_id": 1101203,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101204": {
+      "weapon_id": 1101204,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101205": {
+      "weapon_id": 1101205,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101206": {
+      "weapon_id": 1101206,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101207": {
+      "weapon_id": 1101207,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101208": {
+      "weapon_id": 1101208,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101209": {
+      "weapon_id": 1101209,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101210": {
+      "weapon_id": 1101210,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101301": {
+      "weapon_id": 1101301,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101302": {
+      "weapon_id": 1101302,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101303": {
+      "weapon_id": 1101303,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101304": {
+      "weapon_id": 1101304,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101305": {
+      "weapon_id": 1101305,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101306": {
+      "weapon_id": 1101306,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101307": {
+      "weapon_id": 1101307,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101308": {
+      "weapon_id": 1101308,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101309": {
+      "weapon_id": 1101309,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101310": {
+      "weapon_id": 1101310,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101401": {
+      "weapon_id": 1101401,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101402": {
+      "weapon_id": 1101402,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101403": {
+      "weapon_id": 1101403,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101404": {
+      "weapon_id": 1101404,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101405": {
+      "weapon_id": 1101405,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101406": {
+      "weapon_id": 1101406,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101407": {
+      "weapon_id": 1101407,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101408": {
+      "weapon_id": 1101408,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101409": {
+      "weapon_id": 1101409,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101410": {
+      "weapon_id": 1101410,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101501": {
+      "weapon_id": 1101501,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101502": {
+      "weapon_id": 1101502,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101503": {
+      "weapon_id": 1101503,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101504": {
+      "weapon_id": 1101504,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101505": {
+      "weapon_id": 1101505,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101506": {
+      "weapon_id": 1101506,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1101507": {
+      "weapon_id": 1101507,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101508": {
+      "weapon_id": 1101508,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101509": {
+      "weapon_id": 1101509,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1101510": {
+      "weapon_id": 1101510,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1102100": {
+      "weapon_id": 1102100,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102101": {
+      "weapon_id": 1102101,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102102": {
+      "weapon_id": 1102102,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102103": {
+      "weapon_id": 1102103,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102104": {
+      "weapon_id": 1102104,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102105": {
+      "weapon_id": 1102105,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102106": {
+      "weapon_id": 1102106,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102107": {
+      "weapon_id": 1102107,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1102108": {
+      "weapon_id": 1102108,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1102109": {
+      "weapon_id": 1102109,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1102110": {
+      "weapon_id": 1102110,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1102201": {
+      "weapon_id": 1102201,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102202": {
+      "weapon_id": 1102202,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102203": {
+      "weapon_id": 1102203,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102204": {
+      "weapon_id": 1102204,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102205": {
+      "weapon_id": 1102205,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102206": {
+      "weapon_id": 1102206,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102207": {
+      "weapon_id": 1102207,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1102208": {
+      "weapon_id": 1102208,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1102209": {
+      "weapon_id": 1102209,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1102210": {
+      "weapon_id": 1102210,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1102301": {
+      "weapon_id": 1102301,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102302": {
+      "weapon_id": 1102302,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102303": {
+      "weapon_id": 1102303,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102304": {
+      "weapon_id": 1102304,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102305": {
+      "weapon_id": 1102305,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102306": {
+      "weapon_id": 1102306,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102307": {
+      "weapon_id": 1102307,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1102308": {
+      "weapon_id": 1102308,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1102309": {
+      "weapon_id": 1102309,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1102310": {
+      "weapon_id": 1102310,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1102401": {
+      "weapon_id": 1102401,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102402": {
+      "weapon_id": 1102402,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102403": {
+      "weapon_id": 1102403,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102404": {
+      "weapon_id": 1102404,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102405": {
+      "weapon_id": 1102405,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102406": {
+      "weapon_id": 1102406,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102407": {
+      "weapon_id": 1102407,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1102408": {
+      "weapon_id": 1102408,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1102409": {
+      "weapon_id": 1102409,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1102410": {
+      "weapon_id": 1102410,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1102501": {
+      "weapon_id": 1102501,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102502": {
+      "weapon_id": 1102502,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102503": {
+      "weapon_id": 1102503,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102504": {
+      "weapon_id": 1102504,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102505": {
+      "weapon_id": 1102505,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102506": {
+      "weapon_id": 1102506,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1102507": {
+      "weapon_id": 1102507,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1102508": {
+      "weapon_id": 1102508,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1102509": {
+      "weapon_id": 1102509,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1102510": {
+      "weapon_id": 1102510,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1103100": {
+      "weapon_id": 1103100,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103101": {
+      "weapon_id": 1103101,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103102": {
+      "weapon_id": 1103102,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103103": {
+      "weapon_id": 1103103,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103104": {
+      "weapon_id": 1103104,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103105": {
+      "weapon_id": 1103105,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103106": {
+      "weapon_id": 1103106,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103107": {
+      "weapon_id": 1103107,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103108": {
+      "weapon_id": 1103108,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1103109": {
+      "weapon_id": 1103109,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1103110": {
+      "weapon_id": 1103110,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1103201": {
+      "weapon_id": 1103201,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103202": {
+      "weapon_id": 1103202,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103203": {
+      "weapon_id": 1103203,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103204": {
+      "weapon_id": 1103204,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103205": {
+      "weapon_id": 1103205,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103206": {
+      "weapon_id": 1103206,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103207": {
+      "weapon_id": 1103207,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103208": {
+      "weapon_id": 1103208,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1103209": {
+      "weapon_id": 1103209,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1103210": {
+      "weapon_id": 1103210,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1103301": {
+      "weapon_id": 1103301,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103302": {
+      "weapon_id": 1103302,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103303": {
+      "weapon_id": 1103303,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103304": {
+      "weapon_id": 1103304,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103305": {
+      "weapon_id": 1103305,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103306": {
+      "weapon_id": 1103306,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103307": {
+      "weapon_id": 1103307,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103308": {
+      "weapon_id": 1103308,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1103309": {
+      "weapon_id": 1103309,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1103310": {
+      "weapon_id": 1103310,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1103401": {
+      "weapon_id": 1103401,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103402": {
+      "weapon_id": 1103402,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103403": {
+      "weapon_id": 1103403,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103404": {
+      "weapon_id": 1103404,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103405": {
+      "weapon_id": 1103405,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103406": {
+      "weapon_id": 1103406,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103407": {
+      "weapon_id": 1103407,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103408": {
+      "weapon_id": 1103408,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1103409": {
+      "weapon_id": 1103409,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1103410": {
+      "weapon_id": 1103410,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1103501": {
+      "weapon_id": 1103501,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103502": {
+      "weapon_id": 1103502,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103503": {
+      "weapon_id": 1103503,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103504": {
+      "weapon_id": 1103504,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103505": {
+      "weapon_id": 1103505,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103506": {
+      "weapon_id": 1103506,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103507": {
+      "weapon_id": 1103507,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1103508": {
+      "weapon_id": 1103508,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1103509": {
+      "weapon_id": 1103509,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1103510": {
+      "weapon_id": 1103510,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104100": {
+      "weapon_id": 1104100,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104101": {
+      "weapon_id": 1104101,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104102": {
+      "weapon_id": 1104102,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104103": {
+      "weapon_id": 1104103,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104104": {
+      "weapon_id": 1104104,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104105": {
+      "weapon_id": 1104105,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104106": {
+      "weapon_id": 1104106,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104107": {
+      "weapon_id": 1104107,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104108": {
+      "weapon_id": 1104108,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104109": {
+      "weapon_id": 1104109,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104110": {
+      "weapon_id": 1104110,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104201": {
+      "weapon_id": 1104201,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104202": {
+      "weapon_id": 1104202,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104203": {
+      "weapon_id": 1104203,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104204": {
+      "weapon_id": 1104204,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104205": {
+      "weapon_id": 1104205,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104206": {
+      "weapon_id": 1104206,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104207": {
+      "weapon_id": 1104207,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104208": {
+      "weapon_id": 1104208,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104209": {
+      "weapon_id": 1104209,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104210": {
+      "weapon_id": 1104210,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104301": {
+      "weapon_id": 1104301,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104302": {
+      "weapon_id": 1104302,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104303": {
+      "weapon_id": 1104303,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104304": {
+      "weapon_id": 1104304,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104305": {
+      "weapon_id": 1104305,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104306": {
+      "weapon_id": 1104306,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104307": {
+      "weapon_id": 1104307,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104308": {
+      "weapon_id": 1104308,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104309": {
+      "weapon_id": 1104309,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104310": {
+      "weapon_id": 1104310,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104401": {
+      "weapon_id": 1104401,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104402": {
+      "weapon_id": 1104402,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104403": {
+      "weapon_id": 1104403,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104404": {
+      "weapon_id": 1104404,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104405": {
+      "weapon_id": 1104405,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104406": {
+      "weapon_id": 1104406,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104407": {
+      "weapon_id": 1104407,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104408": {
+      "weapon_id": 1104408,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104409": {
+      "weapon_id": 1104409,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104410": {
+      "weapon_id": 1104410,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104501": {
+      "weapon_id": 1104501,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104502": {
+      "weapon_id": 1104502,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104503": {
+      "weapon_id": 1104503,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104504": {
+      "weapon_id": 1104504,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104505": {
+      "weapon_id": 1104505,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1104506": {
+      "weapon_id": 1104506,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104507": {
+      "weapon_id": 1104507,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104508": {
+      "weapon_id": 1104508,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104509": {
+      "weapon_id": 1104509,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1104510": {
+      "weapon_id": 1104510,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1201101": {
+      "weapon_id": 1201101,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201102": {
+      "weapon_id": 1201102,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201103": {
+      "weapon_id": 1201103,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201104": {
+      "weapon_id": 1201104,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201105": {
+      "weapon_id": 1201105,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201106": {
+      "weapon_id": 1201106,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201107": {
+      "weapon_id": 1201107,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201108": {
+      "weapon_id": 1201108,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1201109": {
+      "weapon_id": 1201109,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1201110": {
+      "weapon_id": 1201110,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1201201": {
+      "weapon_id": 1201201,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201202": {
+      "weapon_id": 1201202,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201203": {
+      "weapon_id": 1201203,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201204": {
+      "weapon_id": 1201204,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201205": {
+      "weapon_id": 1201205,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201206": {
+      "weapon_id": 1201206,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201207": {
+      "weapon_id": 1201207,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201208": {
+      "weapon_id": 1201208,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1201209": {
+      "weapon_id": 1201209,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1201210": {
+      "weapon_id": 1201210,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1201301": {
+      "weapon_id": 1201301,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201302": {
+      "weapon_id": 1201302,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201303": {
+      "weapon_id": 1201303,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201304": {
+      "weapon_id": 1201304,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201305": {
+      "weapon_id": 1201305,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201306": {
+      "weapon_id": 1201306,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201307": {
+      "weapon_id": 1201307,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201308": {
+      "weapon_id": 1201308,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1201309": {
+      "weapon_id": 1201309,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1201310": {
+      "weapon_id": 1201310,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1201401": {
+      "weapon_id": 1201401,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201402": {
+      "weapon_id": 1201402,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201403": {
+      "weapon_id": 1201403,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201404": {
+      "weapon_id": 1201404,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201405": {
+      "weapon_id": 1201405,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201406": {
+      "weapon_id": 1201406,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201407": {
+      "weapon_id": 1201407,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201408": {
+      "weapon_id": 1201408,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1201409": {
+      "weapon_id": 1201409,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1201410": {
+      "weapon_id": 1201410,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1201501": {
+      "weapon_id": 1201501,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201502": {
+      "weapon_id": 1201502,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201503": {
+      "weapon_id": 1201503,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201504": {
+      "weapon_id": 1201504,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201505": {
+      "weapon_id": 1201505,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201506": {
+      "weapon_id": 1201506,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201507": {
+      "weapon_id": 1201507,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1201508": {
+      "weapon_id": 1201508,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1201509": {
+      "weapon_id": 1201509,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1201510": {
+      "weapon_id": 1201510,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1202100": {
+      "weapon_id": 1202100,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202101": {
+      "weapon_id": 1202101,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202102": {
+      "weapon_id": 1202102,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202103": {
+      "weapon_id": 1202103,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202104": {
+      "weapon_id": 1202104,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202105": {
+      "weapon_id": 1202105,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202106": {
+      "weapon_id": 1202106,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202107": {
+      "weapon_id": 1202107,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202108": {
+      "weapon_id": 1202108,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202109": {
+      "weapon_id": 1202109,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1202110": {
+      "weapon_id": 1202110,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202201": {
+      "weapon_id": 1202201,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202202": {
+      "weapon_id": 1202202,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202203": {
+      "weapon_id": 1202203,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202204": {
+      "weapon_id": 1202204,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202205": {
+      "weapon_id": 1202205,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202206": {
+      "weapon_id": 1202206,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202207": {
+      "weapon_id": 1202207,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202208": {
+      "weapon_id": 1202208,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202209": {
+      "weapon_id": 1202209,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1202210": {
+      "weapon_id": 1202210,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202301": {
+      "weapon_id": 1202301,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202302": {
+      "weapon_id": 1202302,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202303": {
+      "weapon_id": 1202303,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202304": {
+      "weapon_id": 1202304,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202305": {
+      "weapon_id": 1202305,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202306": {
+      "weapon_id": 1202306,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202307": {
+      "weapon_id": 1202307,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202308": {
+      "weapon_id": 1202308,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202309": {
+      "weapon_id": 1202309,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1202310": {
+      "weapon_id": 1202310,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202401": {
+      "weapon_id": 1202401,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202402": {
+      "weapon_id": 1202402,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202403": {
+      "weapon_id": 1202403,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202404": {
+      "weapon_id": 1202404,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202405": {
+      "weapon_id": 1202405,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202406": {
+      "weapon_id": 1202406,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202407": {
+      "weapon_id": 1202407,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202408": {
+      "weapon_id": 1202408,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202409": {
+      "weapon_id": 1202409,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1202410": {
+      "weapon_id": 1202410,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202501": {
+      "weapon_id": 1202501,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202502": {
+      "weapon_id": 1202502,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202503": {
+      "weapon_id": 1202503,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202504": {
+      "weapon_id": 1202504,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202505": {
+      "weapon_id": 1202505,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202506": {
+      "weapon_id": 1202506,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202507": {
+      "weapon_id": 1202507,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202508": {
+      "weapon_id": 1202508,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1202509": {
+      "weapon_id": 1202509,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1202510": {
+      "weapon_id": 1202510,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1301100": {
+      "weapon_id": 1301100,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301101": {
+      "weapon_id": 1301101,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301102": {
+      "weapon_id": 1301102,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301103": {
+      "weapon_id": 1301103,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301104": {
+      "weapon_id": 1301104,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301105": {
+      "weapon_id": 1301105,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301201": {
+      "weapon_id": 1301201,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301202": {
+      "weapon_id": 1301202,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301203": {
+      "weapon_id": 1301203,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301204": {
+      "weapon_id": 1301204,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301205": {
+      "weapon_id": 1301205,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301301": {
+      "weapon_id": 1301301,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301302": {
+      "weapon_id": 1301302,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301303": {
+      "weapon_id": 1301303,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301304": {
+      "weapon_id": 1301304,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301305": {
+      "weapon_id": 1301305,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301401": {
+      "weapon_id": 1301401,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301402": {
+      "weapon_id": 1301402,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301403": {
+      "weapon_id": 1301403,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301404": {
+      "weapon_id": 1301404,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301405": {
+      "weapon_id": 1301405,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301501": {
+      "weapon_id": 1301501,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301502": {
+      "weapon_id": 1301502,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301503": {
+      "weapon_id": 1301503,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301504": {
+      "weapon_id": 1301504,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1301505": {
+      "weapon_id": 1301505,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1302100": {
+      "weapon_id": 1302100,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302101": {
+      "weapon_id": 1302101,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302102": {
+      "weapon_id": 1302102,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302103": {
+      "weapon_id": 1302103,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302104": {
+      "weapon_id": 1302104,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302105": {
+      "weapon_id": 1302105,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302106": {
+      "weapon_id": 1302106,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302107": {
+      "weapon_id": 1302107,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302108": {
+      "weapon_id": 1302108,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "icon",
+        "model"
+      ]
+    },
+    "1302109": {
+      "weapon_id": 1302109,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1302110": {
+      "weapon_id": 1302110,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1302201": {
+      "weapon_id": 1302201,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302202": {
+      "weapon_id": 1302202,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302203": {
+      "weapon_id": 1302203,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302204": {
+      "weapon_id": 1302204,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302205": {
+      "weapon_id": 1302205,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302206": {
+      "weapon_id": 1302206,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302207": {
+      "weapon_id": 1302207,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302208": {
+      "weapon_id": 1302208,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1302209": {
+      "weapon_id": 1302209,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1302210": {
+      "weapon_id": 1302210,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1302301": {
+      "weapon_id": 1302301,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302302": {
+      "weapon_id": 1302302,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302303": {
+      "weapon_id": 1302303,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302304": {
+      "weapon_id": 1302304,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302305": {
+      "weapon_id": 1302305,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302306": {
+      "weapon_id": 1302306,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302307": {
+      "weapon_id": 1302307,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302308": {
+      "weapon_id": 1302308,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1302309": {
+      "weapon_id": 1302309,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1302310": {
+      "weapon_id": 1302310,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1302401": {
+      "weapon_id": 1302401,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302402": {
+      "weapon_id": 1302402,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302403": {
+      "weapon_id": 1302403,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302404": {
+      "weapon_id": 1302404,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302405": {
+      "weapon_id": 1302405,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302406": {
+      "weapon_id": 1302406,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302407": {
+      "weapon_id": 1302407,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302408": {
+      "weapon_id": 1302408,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1302409": {
+      "weapon_id": 1302409,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1302410": {
+      "weapon_id": 1302410,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1302501": {
+      "weapon_id": 1302501,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302502": {
+      "weapon_id": 1302502,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302503": {
+      "weapon_id": 1302503,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302504": {
+      "weapon_id": 1302504,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302505": {
+      "weapon_id": 1302505,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302506": {
+      "weapon_id": 1302506,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302507": {
+      "weapon_id": 1302507,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1302508": {
+      "weapon_id": 1302508,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1302509": {
+      "weapon_id": 1302509,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1302510": {
+      "weapon_id": 1302510,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1303100": {
+      "weapon_id": 1303100,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303101": {
+      "weapon_id": 1303101,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303102": {
+      "weapon_id": 1303102,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303103": {
+      "weapon_id": 1303103,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303104": {
+      "weapon_id": 1303104,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303105": {
+      "weapon_id": 1303105,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303106": {
+      "weapon_id": 1303106,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303107": {
+      "weapon_id": 1303107,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303108": {
+      "weapon_id": 1303108,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1303109": {
+      "weapon_id": 1303109,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1303110": {
+      "weapon_id": 1303110,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1303201": {
+      "weapon_id": 1303201,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303202": {
+      "weapon_id": 1303202,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303203": {
+      "weapon_id": 1303203,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303204": {
+      "weapon_id": 1303204,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303205": {
+      "weapon_id": 1303205,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303206": {
+      "weapon_id": 1303206,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303207": {
+      "weapon_id": 1303207,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303208": {
+      "weapon_id": 1303208,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1303209": {
+      "weapon_id": 1303209,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1303210": {
+      "weapon_id": 1303210,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1303301": {
+      "weapon_id": 1303301,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303302": {
+      "weapon_id": 1303302,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303303": {
+      "weapon_id": 1303303,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303304": {
+      "weapon_id": 1303304,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303305": {
+      "weapon_id": 1303305,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303306": {
+      "weapon_id": 1303306,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303307": {
+      "weapon_id": 1303307,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303308": {
+      "weapon_id": 1303308,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1303309": {
+      "weapon_id": 1303309,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1303310": {
+      "weapon_id": 1303310,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1303401": {
+      "weapon_id": 1303401,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303402": {
+      "weapon_id": 1303402,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303403": {
+      "weapon_id": 1303403,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303404": {
+      "weapon_id": 1303404,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303405": {
+      "weapon_id": 1303405,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303406": {
+      "weapon_id": 1303406,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303407": {
+      "weapon_id": 1303407,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303408": {
+      "weapon_id": 1303408,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1303409": {
+      "weapon_id": 1303409,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1303410": {
+      "weapon_id": 1303410,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1303501": {
+      "weapon_id": 1303501,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303502": {
+      "weapon_id": 1303502,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303503": {
+      "weapon_id": 1303503,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303504": {
+      "weapon_id": 1303504,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303505": {
+      "weapon_id": 1303505,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303506": {
+      "weapon_id": 1303506,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303507": {
+      "weapon_id": 1303507,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1303508": {
+      "weapon_id": 1303508,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1303509": {
+      "weapon_id": 1303509,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": false,
+      "model": true,
+      "eligible": false,
+      "reasons": [
+        "icon"
+      ]
+    },
+    "1303510": {
+      "weapon_id": 1303510,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1401100": {
+      "weapon_id": 1401100,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401101": {
+      "weapon_id": 1401101,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401102": {
+      "weapon_id": 1401102,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401103": {
+      "weapon_id": 1401103,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401104": {
+      "weapon_id": 1401104,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401105": {
+      "weapon_id": 1401105,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401106": {
+      "weapon_id": 1401106,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401107": {
+      "weapon_id": 1401107,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401108": {
+      "weapon_id": 1401108,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401109": {
+      "weapon_id": 1401109,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1401110": {
+      "weapon_id": 1401110,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1401201": {
+      "weapon_id": 1401201,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401202": {
+      "weapon_id": 1401202,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401203": {
+      "weapon_id": 1401203,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401204": {
+      "weapon_id": 1401204,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401205": {
+      "weapon_id": 1401205,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401206": {
+      "weapon_id": 1401206,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401207": {
+      "weapon_id": 1401207,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401208": {
+      "weapon_id": 1401208,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401209": {
+      "weapon_id": 1401209,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1401210": {
+      "weapon_id": 1401210,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1401301": {
+      "weapon_id": 1401301,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401302": {
+      "weapon_id": 1401302,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401303": {
+      "weapon_id": 1401303,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401304": {
+      "weapon_id": 1401304,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401305": {
+      "weapon_id": 1401305,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401306": {
+      "weapon_id": 1401306,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401307": {
+      "weapon_id": 1401307,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401308": {
+      "weapon_id": 1401308,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401309": {
+      "weapon_id": 1401309,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1401310": {
+      "weapon_id": 1401310,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1401401": {
+      "weapon_id": 1401401,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401402": {
+      "weapon_id": 1401402,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401403": {
+      "weapon_id": 1401403,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401404": {
+      "weapon_id": 1401404,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401405": {
+      "weapon_id": 1401405,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401406": {
+      "weapon_id": 1401406,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401407": {
+      "weapon_id": 1401407,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401408": {
+      "weapon_id": 1401408,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401409": {
+      "weapon_id": 1401409,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1401410": {
+      "weapon_id": 1401410,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1401501": {
+      "weapon_id": 1401501,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401502": {
+      "weapon_id": 1401502,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401503": {
+      "weapon_id": 1401503,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401504": {
+      "weapon_id": 1401504,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401505": {
+      "weapon_id": 1401505,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401506": {
+      "weapon_id": 1401506,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401507": {
+      "weapon_id": 1401507,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401508": {
+      "weapon_id": 1401508,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1401509": {
+      "weapon_id": 1401509,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1401510": {
+      "weapon_id": 1401510,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1402100": {
+      "weapon_id": 1402100,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402101": {
+      "weapon_id": 1402101,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402102": {
+      "weapon_id": 1402102,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402103": {
+      "weapon_id": 1402103,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402104": {
+      "weapon_id": 1402104,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402105": {
+      "weapon_id": 1402105,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402106": {
+      "weapon_id": 1402106,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402107": {
+      "weapon_id": 1402107,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402108": {
+      "weapon_id": 1402108,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402109": {
+      "weapon_id": 1402109,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "model"
+      ]
+    },
+    "1402110": {
+      "weapon_id": 1402110,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1402201": {
+      "weapon_id": 1402201,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402202": {
+      "weapon_id": 1402202,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402203": {
+      "weapon_id": 1402203,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402204": {
+      "weapon_id": 1402204,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402205": {
+      "weapon_id": 1402205,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402206": {
+      "weapon_id": 1402206,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402207": {
+      "weapon_id": 1402207,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402208": {
+      "weapon_id": 1402208,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402209": {
+      "weapon_id": 1402209,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "model"
+      ]
+    },
+    "1402210": {
+      "weapon_id": 1402210,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1402301": {
+      "weapon_id": 1402301,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402302": {
+      "weapon_id": 1402302,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402303": {
+      "weapon_id": 1402303,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402304": {
+      "weapon_id": 1402304,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402305": {
+      "weapon_id": 1402305,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402306": {
+      "weapon_id": 1402306,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402307": {
+      "weapon_id": 1402307,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402308": {
+      "weapon_id": 1402308,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402309": {
+      "weapon_id": 1402309,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "model"
+      ]
+    },
+    "1402310": {
+      "weapon_id": 1402310,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1402401": {
+      "weapon_id": 1402401,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402402": {
+      "weapon_id": 1402402,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402403": {
+      "weapon_id": 1402403,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402404": {
+      "weapon_id": 1402404,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402405": {
+      "weapon_id": 1402405,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402406": {
+      "weapon_id": 1402406,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402407": {
+      "weapon_id": 1402407,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402408": {
+      "weapon_id": 1402408,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402409": {
+      "weapon_id": 1402409,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "model"
+      ]
+    },
+    "1402410": {
+      "weapon_id": 1402410,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1402501": {
+      "weapon_id": 1402501,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402502": {
+      "weapon_id": 1402502,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402503": {
+      "weapon_id": 1402503,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402504": {
+      "weapon_id": 1402504,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402505": {
+      "weapon_id": 1402505,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402506": {
+      "weapon_id": 1402506,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402507": {
+      "weapon_id": 1402507,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402508": {
+      "weapon_id": 1402508,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1402509": {
+      "weapon_id": 1402509,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "model"
+      ]
+    },
+    "1402510": {
+      "weapon_id": 1402510,
+      "canonical": true,
+      "normal_combat": true,
+      "name": false,
+      "description": false,
+      "icon": false,
+      "model": false,
+      "eligible": false,
+      "reasons": [
+        "name",
+        "description",
+        "icon",
+        "model"
+      ]
+    },
+    "1403100": {
+      "weapon_id": 1403100,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403101": {
+      "weapon_id": 1403101,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403102": {
+      "weapon_id": 1403102,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403103": {
+      "weapon_id": 1403103,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403104": {
+      "weapon_id": 1403104,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403105": {
+      "weapon_id": 1403105,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403106": {
+      "weapon_id": 1403106,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403107": {
+      "weapon_id": 1403107,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403108": {
+      "weapon_id": 1403108,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403109": {
+      "weapon_id": 1403109,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403201": {
+      "weapon_id": 1403201,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403202": {
+      "weapon_id": 1403202,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403203": {
+      "weapon_id": 1403203,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403204": {
+      "weapon_id": 1403204,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403205": {
+      "weapon_id": 1403205,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403206": {
+      "weapon_id": 1403206,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403207": {
+      "weapon_id": 1403207,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403208": {
+      "weapon_id": 1403208,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403209": {
+      "weapon_id": 1403209,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403301": {
+      "weapon_id": 1403301,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403302": {
+      "weapon_id": 1403302,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403303": {
+      "weapon_id": 1403303,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403304": {
+      "weapon_id": 1403304,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403305": {
+      "weapon_id": 1403305,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403306": {
+      "weapon_id": 1403306,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403307": {
+      "weapon_id": 1403307,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403308": {
+      "weapon_id": 1403308,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403309": {
+      "weapon_id": 1403309,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403401": {
+      "weapon_id": 1403401,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403402": {
+      "weapon_id": 1403402,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403403": {
+      "weapon_id": 1403403,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403404": {
+      "weapon_id": 1403404,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403405": {
+      "weapon_id": 1403405,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403406": {
+      "weapon_id": 1403406,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403407": {
+      "weapon_id": 1403407,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403408": {
+      "weapon_id": 1403408,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403409": {
+      "weapon_id": 1403409,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403501": {
+      "weapon_id": 1403501,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403502": {
+      "weapon_id": 1403502,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403503": {
+      "weapon_id": 1403503,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403504": {
+      "weapon_id": 1403504,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403505": {
+      "weapon_id": 1403505,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403506": {
+      "weapon_id": 1403506,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403507": {
+      "weapon_id": 1403507,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403508": {
+      "weapon_id": 1403508,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    },
+    "1403509": {
+      "weapon_id": 1403509,
+      "canonical": true,
+      "normal_combat": true,
+      "name": true,
+      "description": true,
+      "icon": true,
+      "model": true,
+      "eligible": true,
+      "reasons": []
+    }
+  }
+}

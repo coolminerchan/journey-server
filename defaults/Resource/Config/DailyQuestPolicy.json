@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "source": "local-daily-quest-restoration",
+  "table_sha256": {
+    "GlobalConfig.json": "006a7ffaf64fde0604f33631083022b469ba65c1043f2556c6cf5c9532611290",
+    "Quest.json": "1c875aff2f00f5b27fd4a32d29bac36bf626657a8e8cdf7e0d5462518503222c",
+    "Achieve.json": "6c52acf13ca4e432522e788668772de8926c26f803686542f7197ee7cae86f61",
+    "Reward.json": "e73ff14d66e2ea2283d796e835a024bd792746705524a62e8b23a0f0be0a0bb9",
+    "Item.json": "a3016666de24c8b19dfbdf8cb04209d58522ea36fa7fb0be92d3eccdf8420def"
+  },
+  "max_active": 5,
+  "fallback_multiplier": 1,
+  "bonus_rows": [
+    {
+      "global_id": 1303,
+      "multiplier": 20,
+      "week_limit": 3,
+      "day_limit": 1,
+      "raw": [
+        20,
+        3,
+        1
+      ]
+    },
+    {
+      "global_id": 1304,
+      "multiplier": 10,
+      "week_limit": 5,
+      "day_limit": 2,
+      "raw": [
+        10,
+        5,
+        2
+      ]
+    },
+    {
+      "global_id": 1305,
+      "multiplier": 5,
+      "week_limit": 10,
+      "day_limit": 5,
+      "raw": [
+        5,
+        10,
+        5
+      ]
+    }
+  ],
+  "supported_kinds": [
+    3,
+    22,
+    26,
+    38,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    75,
+    80,
+    85,
+    86
+  ]
+}

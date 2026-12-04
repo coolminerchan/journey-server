@@ -1,0 +1,75 @@
+{
+  "mode": "releases",
+  "Log": {
+    "Level": "INFO",
+    "LogFile": false,
+    "AppName": "Lolo"
+  },
+  "GucooingApiKey": "",
+  "Resources": {},
+  "HttpNet": {
+    "InnerIp": "127.0.0.1",
+    "InnerPort": "50161",
+    "Tls": false,
+    "HttpsPort": "4430",
+    "CertPath": "./data/cert.pem",
+    "KeyPath": "./data/key.pem"
+  },
+  "GateWay": {
+    "Log": {
+      "Level": "INFO",
+      "LogFile": false,
+      "AppName": "Gate"
+    },
+    "PacketLog": {
+      "Level": "ERROR",
+      "LogFile": false,
+      "AppName": "Packet"
+    },
+    "OuterIp": "127.0.0.1",
+    "OuterPort": 50160,
+    "OuterAddr": "127.0.0.1:50160",
+    "MaxPlayerNum": 0,
+    "BlackCmd": [
+      "PlayerPingReq",
+      "PlayerPingRsp",
+      "PlayerSceneRecordReq",
+      "PlayerSceneRecordRsp",
+      "PlayerSceneSyncDataNotice"
+    ],
+    "CheckToken": true,
+    "CheckUrl": ""
+  },
+  "Game": {
+    "Log": {
+      "Level": "INFO",
+      "LogFile": false,
+      "AppName": "Game"
+    },
+    "MsgChanSize": 100,
+    "BotList": [],
+    "EntranceMode": "original"
+  },
+  "LogServer": {
+    "Log": {
+      "Level": "INFO",
+      "LogFile": false,
+      "AppName": "Log"
+    },
+    "OuterIp": "127.0.0.1",
+    "OuterPort": 50162,
+    "OuterAddr": "127.0.0.1:50162",
+    "IsLogMsg": false
+  },
+  "DB": {
+    "Dev": false,
+    "dbType": "sqlite",
+    "dsn": "./db/lolo.db?_pragma=busy_timeout(10000)&_pragma=journal_mode(WAL)&_pragma=synchronous(NORMAL)",
+    "readDsn": [],
+    "maxIdleConns": 20,
+    "maxOpenConns": 40,
+    "connMaxLifetime": "1h0m0s",
+    "persistShardNum": 0,
+    "persistBufSize": 1024
+  }
+}

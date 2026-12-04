@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "enabled": true,
+  "source": "user-authorized/local",
+  "timezone": "Asia/Shanghai",
+  "item_id": 108,
+  "amount": 10000,
+  "overdue_days": 30,
+  "sender": "Journey测试服",
+  "title": "每日测试菱石补给",
+  "content": "这是本服测试补给，菱石数量见附件，供测试商店与礼包使用。此邮件不是官服补偿；领取附件后才会增加余额。附件保留30天。"
+}

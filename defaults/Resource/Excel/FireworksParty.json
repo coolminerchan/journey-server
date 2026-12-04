@@ -1,0 +1,38 @@
+{
+  "FireworksParty": {
+    "Datas": [
+      {
+        "ID": 10000,
+        "Path": "System/FireworksParty/烟火大会01.prefab"
+      },
+      {
+        "ID": 10001,
+        "Path": "System/FireworksParty/烟火大会01.prefab"
+      },
+      {
+        "ID": 10002,
+        "Path": "System/FireworksParty/烟火大会01.prefab"
+      },
+      {
+        "ID": 10003,
+        "Path": "System/FireworksParty/烟火大会01.prefab"
+      },
+      {
+        "ID": 10004,
+        "Path": "System/FireworksParty/烟火大会01.prefab"
+      },
+      {
+        "ID": 10005,
+        "Path": "System/FireworksParty/烟火大会01.prefab"
+      },
+      {
+        "ID": 10006,
+        "Path": "System/FireworksParty/烟火大会马年.prefab"
+      },
+      {
+        "ID": 10007,
+        "Path": "System/FireworksParty/烟火大会周年庆.prefab"
+      }
+    ]
+  }
+}

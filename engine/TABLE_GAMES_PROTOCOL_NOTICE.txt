@@ -1,0 +1,7 @@
+The layout of protocol/proto/TableGames.proto was checked against the published
+OF_Contracts protocol definitions by YCLiuge, revision c30f037.
+https://github.com/YCLiuge/OF_Contracts/tree/c30f037
+The upstream license text is included in LICENSES/OF_Contracts-GPL-3.0.txt.
+This source bundle also includes our generated Go bindings and server handlers.
+The other upstream reference used for behavior was YCLiuge/OF_SF at 76eaad9.
+https://github.com/YCLiuge/OF_SF/tree/76eaad9

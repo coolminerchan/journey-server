@@ -1,0 +1,55 @@
+package game
+
+import (
+	"gucooing/lolo/db"
+	"gucooing/lolo/pkg/log"
+	"gucooing/lolo/protocol/proto"
+)
+
+func (g *Game) GetFriendBriefInfo(userId uint32, friend *db.OFFriend) *proto.FriendBriefInfo {
+	basic, ok := db.GetGameBasic(userId)
+	if !ok {
+		log.Game.Warnf("GetFriendBriefInfo:%v 玩家不存在", userId)
+		return nil
+	}
+	info := &proto.FriendBriefInfo{
+		Alias:            "", // 别名
+		Info:             g.PlayerBriefInfo(basic),
+		FriendTag:        0,
+		FriendIntimacy:   0,
+		FriendBackground: 0,
+	}
+	if friend != nil {
+		info.Alias = friend.Alias
+		info.FriendTag = friend.FriendTag
+		info.FriendIntimacy = friend.FriendIntimacy
+		info.FriendBackground = friend.FriendBackground
+	}
+
+	return info
+}
+
+func (g *Game) PlayerBriefInfo(b *db.OFGameBasic) *proto.PlayerBriefInfo {
+	player := g.GetUser(b.UserId)
+	return &proto.PlayerBriefInfo{
+		PlayerId:        b.UserId,
+		NickName:        b.NickName,
+		Level:           b.Level,
+		Head:            b.Head,
+		LastLoginTime:   b.LastLoginTime,
+		TeamLeaderBadge: b.TeamLeaderBadge, // 队伍 队长徽章
+		Sex:             b.Sex,
+		PhoneBackground: b.PhoneBackground,
+		IsOnline:        player != nil && player.Online && !player.NetFreeze,
+		Sign:            b.Sign,
+		GuildName:       "",
+		CharacterId:     b.CharacterId, // 队长id
+		CreateTime:      uint32(b.CreatedAt.Unix()),
+		PlayerLabel:     g.playerLabel(b.UserId),
+		GardenLikeNum:   0,
+		AccountType:     int32(b.AccountType), // 登录的账号类型 - 渠道
+		Birthday:        b.PublicBirthday(),
+		HideValue:       b.HideValue,
+		AvatarFrame:     b.AvatarFrame,
+	}
+}

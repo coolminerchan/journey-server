@@ -1,0 +1,130 @@
+package alg
+
+import (
+	"math/rand/v2"
+	"strconv"
+)
+
+// GmNotice is shown once when a player enters the world.
+var GmNotice = []string{
+	"项目地址：https://github.com/coolminerchan/journey-desk",
+	"遇到问题请提交 Issue：https://github.com/coolminerchan/journey-desk/issues",
+}
+
+func S2U32(msg string) uint32 {
+	if msg == "" {
+		return 0
+	}
+	ms, _ := strconv.ParseInt(msg, 10, 32)
+	return uint32(ms)
+}
+
+func AddList[S ~[]*E, E any](list *S, n ...*E) {
+	if list == nil {
+		list = new(S)
+	}
+	*list = append(*list, n...)
+}
+
+func AddLists[T comparable](list *[]T, n T) {
+	if list == nil {
+		list = new([]T)
+	}
+	var zero T
+	if n == zero {
+		return
+	}
+	*list = append(*list, n)
+}
+
+func OrNum[T comparable](a map[T]struct{}) []T {
+	list := make([]T, 0, len(a))
+	for v := range a {
+		list = append(list, v)
+	}
+	return list
+}
+
+func MaxInt(a, b int) int {
+	if a > b {
+		return a
+	}
+	return b
+}
+
+func MinInt(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
+}
+
+func NoZero[T comparable](a *T, b T) {
+	var zero T
+	if b != zero {
+		*a = b
+	}
+}
+
+type orSlice interface {
+	~int | ~int8 | ~int16 | ~int32 | ~int64 | ~uint | ~uint8 | ~uint16 | ~uint32 | ~uint64 | ~float32 | ~float64
+}
+
+func MaxSlice[T orSlice](a, b T) T {
+	if a > b {
+		return a
+	}
+	return b
+}
+
+func MinSlice[T orSlice](a, b T) T {
+	if a < b {
+		return a
+	}
+	return b
+}
+
+func RandUint32(a, b uint32) uint32 {
+	if a >= b {
+		return a
+	}
+	return rand.Uint32N(b-a) + a
+}
+
+func AddSlice[T orSlice](a *[]T, b T) {
+	if a == nil {
+		a = new([]T)
+	}
+	for _, v := range *a {
+		if v == b {
+			return
+		}
+	}
+	*a = append(*a, b)
+}
+
+func DelSlice[T orSlice](a *[]T, b T) {
+	for index, v := range *a {
+		if v == b {
+			slice := *a
+			*a = append(slice[:index], slice[index+1:]...)
+			return
+		}
+	}
+}
+
+func Uint32UniqueUint64(a, b uint32) uint64 {
+	if a > b {
+		return uint64(a)<<32 | uint64(b)
+	}
+	return uint64(b)<<32 | uint64(a)
+}
+
+func RandUn[T any](list []*T) *T {
+	length := len(list)
+	if length == 0 {
+		var zero *T
+		return zero
+	}
+	return list[rand.IntN(length)]
+}

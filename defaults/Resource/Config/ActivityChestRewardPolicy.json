@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "enabled": true,
+  "source": "user-authorized/local",
+  "activity_id": 5089,
+  "dungeon_id": 9600109,
+  "box_id": 39600105,
+  "cost_item_id": 6025,
+  "cost_count": 1,
+  "rewards": [
+    {
+      "item_id": 102,
+      "min": 50,
+      "max": 50
+    },
+    {
+      "item_id": 101,
+      "min": 5000,
+      "max": 5000
+    },
+    {
+      "item_id": 6029,
+      "min": 2,
+      "max": 2
+    }
+  ]
+}

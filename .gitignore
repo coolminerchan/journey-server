@@ -1,0 +1,17 @@
+/build/
+/.tools/
+/desktop/node_modules/
+/desktop/rendered/
+__pycache__/
+*.pyc
+/world/
+/state/
+/private/
+*.key
+*.pem
+*.secret
+*.pfx
+*.db
+*.sqlite
+*.pcap*
+

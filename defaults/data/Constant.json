@@ -1,0 +1,14 @@
+{
+  "DefaultCharacter": [101001, 102001, 102002],
+  "DefaultBadge": 5000,
+  "DefaultUmbrellaId": 4050,
+  "EquipmentPresetNum": 3,
+  "OutfitPresetNum": 3,
+  "DefaultInstanceIndex": 0,
+  "DefaultSceneId": 9999,
+  "DefaultChannelId": 1314,
+  "DefaultChatChannelId": 1000,
+  "ChannelTick": 10,
+  "FurnitureLimitNum": 100,
+  "GardenSchemeNum": 2
+}

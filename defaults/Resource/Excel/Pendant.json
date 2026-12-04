@@ -1,0 +1,234 @@
+{
+  "Pendant": {
+    "Datas": [
+      {
+        "ID": 7100,
+        "RingPartName": "K_kouzi_01",
+        "PendPartName": "L_xiaopaizi",
+        "MainPartName": "B_biandang"
+      },
+      {
+        "ID": 7101,
+        "RingPartName": "K_kouzi_02",
+        "PendPartName": "L_cat_A01",
+        "MainPartName": "B_cat_01"
+      },
+      {
+        "ID": 7102,
+        "RingPartName": "K_kouzi_03",
+        "PendPartName": "L_cat_A04",
+        "MainPartName": "B_cat_04"
+      },
+      {
+        "ID": 7103,
+        "RingPartName": "K_kouzi_02",
+        "PendPartName": "L_cat_A02",
+        "MainPartName": "B_cat_02"
+      },
+      {
+        "ID": 7104,
+        "RingPartName": "K_kouzi_03",
+        "PendPartName": "L_cat_A03",
+        "MainPartName": "B_cat_03"
+      },
+      {
+        "ID": 7105,
+        "RingPartName": "K_kouzi_03",
+        "PendPartName": "L_cat_A05",
+        "MainPartName": "B_cat_05"
+      },
+      {
+        "ID": 7106,
+        "RingPartName": "K_kouzi_03",
+        "PendPartName": "L_silverstar_01",
+        "MainPartName": "B_star_01"
+      },
+      {
+        "ID": 7107,
+        "RingPartName": "K_kouzi_06",
+        "PendPartName": "L_bell_05",
+        "MainPartName": "B_star_02"
+      },
+      {
+        "ID": 7108,
+        "RingPartName": "K_kouzi_10",
+        "PendPartName": "L_bell_06",
+        "MainPartName": "B_star_03"
+      },
+      {
+        "ID": 7109,
+        "RingPartName": "K_kouzi_04",
+        "PendPartName": "L_disc_01",
+        "MainPartName": "B_band_01"
+      },
+      {
+        "ID": 7110,
+        "RingPartName": "K_kouzi_03",
+        "PendPartName": "L_disc_02",
+        "MainPartName": "B_band_04"
+      },
+      {
+        "ID": 7111,
+        "RingPartName": "K_kouzi_08",
+        "PendPartName": "L_disc_03",
+        "MainPartName": "B_band_03"
+      },
+      {
+        "ID": 7112,
+        "RingPartName": "K_kouzi_09",
+        "PendPartName": "L_bell_08",
+        "MainPartName": "B_band_02"
+      },
+      {
+        "ID": 7113,
+        "RingPartName": "K_kouzi_02",
+        "PendPartName": "L_silverstar_01",
+        "MainPartName": "B_band_04"
+      },
+      {
+        "ID": 7114,
+        "RingPartName": "K_kouzi_01",
+        "PendPartName": "L_band2_06",
+        "MainPartName": "B_heart2_01"
+      },
+      {
+        "ID": 7115,
+        "RingPartName": "K_kouzi_04",
+        "PendPartName": "L_star_03",
+        "MainPartName": "B_bead_03"
+      },
+      {
+        "ID": 7116,
+        "RingPartName": "K_kouzi_03",
+        "PendPartName": "L_star_02",
+        "MainPartName": "B_bear_06"
+      },
+      {
+        "ID": 7117,
+        "RingPartName": "K_kouzi_03",
+        "PendPartName": "L_band2_02",
+        "MainPartName": "B_bead_01"
+      },
+      {
+        "ID": 7118,
+        "RingPartName": "K_kouzi_08",
+        "PendPartName": "L_bell_07",
+        "MainPartName": "B_bead_02"
+      },
+      {
+        "ID": 7119,
+        "RingPartName": "K_kouzi_07",
+        "PendPartName": "L_star_04",
+        "MainPartName": "B_bead_04"
+      },
+      {
+        "ID": 7120,
+        "RingPartName": "K_kouzi_10",
+        "PendPartName": "L_disc_05",
+        "MainPartName": "B_bead_05"
+      },
+      {
+        "ID": 7121,
+        "RingPartName": "K_kouzi_06",
+        "PendPartName": "L_star_05",
+        "MainPartName": "B_bead_06"
+      },
+      {
+        "ID": 7122,
+        "RingPartName": "K_kouzi_10",
+        "PendPartName": "L_heart_01",
+        "MainPartName": "B_bear_01"
+      },
+      {
+        "ID": 7123,
+        "RingPartName": "K_kouzi_08",
+        "PendPartName": "L_bell_07",
+        "MainPartName": "B_bear_05"
+      },
+      {
+        "ID": 7124,
+        "RingPartName": "K_kouzi_01",
+        "PendPartName": "L_disc_04",
+        "MainPartName": "B_bear_03"
+      },
+      {
+        "ID": 7125,
+        "RingPartName": "K_kouzi_04",
+        "PendPartName": "L_star_07",
+        "MainPartName": "B_bear_04"
+      },
+      {
+        "ID": 7126,
+        "RingPartName": "K_kouzi_04",
+        "PendPartName": "L_star_06",
+        "MainPartName": "B_bear_02"
+      },
+      {
+        "ID": 7127,
+        "RingPartName": "K_kouzi_08",
+        "PendPartName": "L_bell_07",
+        "MainPartName": "B_heart_04"
+      },
+      {
+        "ID": 7128,
+        "RingPartName": "K_kouzi_11",
+        "PendPartName": "L_bell_04",
+        "MainPartName": "B_heart_05"
+      },
+      {
+        "ID": 7129,
+        "RingPartName": "K_kouzi_03",
+        "PendPartName": "L_bell_02",
+        "MainPartName": "B_heart_06"
+      },
+      {
+        "ID": 7130,
+        "RingPartName": "K_kouzi_07",
+        "PendPartName": "L_bell_03",
+        "MainPartName": "B_heart_07"
+      },
+      {
+        "ID": 7131,
+        "RingPartName": "K_kouzi_01",
+        "PendPartName": "L_band2_03",
+        "MainPartName": "B_stars_01"
+      },
+      {
+        "ID": 7132,
+        "RingPartName": "K_kouzi_10",
+        "PendPartName": "L_band2_01",
+        "MainPartName": "B_stars_05"
+      },
+      {
+        "ID": 7133,
+        "RingPartName": "K_kouzi_08",
+        "PendPartName": "L_band2_04",
+        "MainPartName": "B_stars_02"
+      },
+      {
+        "ID": 7134,
+        "RingPartName": "K_kouzi_05",
+        "PendPartName": "L_band2_06",
+        "MainPartName": "B_stars_03"
+      },
+      {
+        "ID": 7135,
+        "RingPartName": "K_kouzi_04",
+        "PendPartName": "L_band2_05",
+        "MainPartName": "B_stars_04"
+      },
+      {
+        "ID": 7136,
+        "RingPartName": "",
+        "PendPartName": "",
+        "MainPartName": ""
+      },
+      {
+        "ID": 7137,
+        "RingPartName": "",
+        "PendPartName": "",
+        "MainPartName": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,662 @@
+{
+  "version": 1,
+  "enabled": true,
+  "source": "user-authorized/local",
+  "note": "Explicit local Single-box bindings selected from existing fixed pools; no claim of official full drop rates. Unbound Single boxes fail closed.",
+  "bindings": [
+    {
+      "scene_id": 1,
+      "index": 0,
+      "box_id": 101001,
+      "pool_id": 1601001
+    },
+    {
+      "scene_id": 1,
+      "index": 1,
+      "box_id": 101002,
+      "pool_id": 1601002
+    },
+    {
+      "scene_id": 1,
+      "index": 2,
+      "box_id": 101003,
+      "pool_id": 1601003
+    },
+    {
+      "scene_id": 1,
+      "index": 3,
+      "box_id": 101004,
+      "pool_id": 1601004
+    },
+    {
+      "scene_id": 1,
+      "index": 4,
+      "box_id": 101005,
+      "pool_id": 1601005
+    },
+    {
+      "scene_id": 1,
+      "index": 5,
+      "box_id": 101006,
+      "pool_id": 1601006
+    },
+    {
+      "scene_id": 1,
+      "index": 6,
+      "box_id": 101007,
+      "pool_id": 1601007
+    },
+    {
+      "scene_id": 1,
+      "index": 7,
+      "box_id": 101008,
+      "pool_id": 1601008
+    },
+    {
+      "scene_id": 1,
+      "index": 8,
+      "box_id": 101101,
+      "pool_id": 1601101
+    },
+    {
+      "scene_id": 1,
+      "index": 9,
+      "box_id": 101102,
+      "pool_id": 1601102
+    },
+    {
+      "scene_id": 1,
+      "index": 10,
+      "box_id": 101103,
+      "pool_id": 1601103
+    },
+    {
+      "scene_id": 1,
+      "index": 11,
+      "box_id": 101104,
+      "pool_id": 1601104
+    },
+    {
+      "scene_id": 2,
+      "index": 0,
+      "box_id": 102001,
+      "pool_id": 1602001
+    },
+    {
+      "scene_id": 2,
+      "index": 1,
+      "box_id": 102002,
+      "pool_id": 1602002
+    },
+    {
+      "scene_id": 2,
+      "index": 2,
+      "box_id": 102003,
+      "pool_id": 1602003
+    },
+    {
+      "scene_id": 2,
+      "index": 3,
+      "box_id": 102004,
+      "pool_id": 1602004
+    },
+    {
+      "scene_id": 2,
+      "index": 4,
+      "box_id": 102005,
+      "pool_id": 1602005
+    },
+    {
+      "scene_id": 2,
+      "index": 5,
+      "box_id": 102006,
+      "pool_id": 1602006
+    },
+    {
+      "scene_id": 2,
+      "index": 6,
+      "box_id": 102007,
+      "pool_id": 1602007
+    },
+    {
+      "scene_id": 2,
+      "index": 7,
+      "box_id": 102008,
+      "pool_id": 1602008
+    },
+    {
+      "scene_id": 2,
+      "index": 8,
+      "box_id": 102009,
+      "pool_id": 1602009
+    },
+    {
+      "scene_id": 2,
+      "index": 9,
+      "box_id": 102010,
+      "pool_id": 1602010
+    },
+    {
+      "scene_id": 2,
+      "index": 10,
+      "box_id": 102011,
+      "pool_id": 1602011
+    },
+    {
+      "scene_id": 2,
+      "index": 11,
+      "box_id": 102012,
+      "pool_id": 1602012
+    },
+    {
+      "scene_id": 2,
+      "index": 12,
+      "box_id": 102013,
+      "pool_id": 1602013
+    },
+    {
+      "scene_id": 2,
+      "index": 13,
+      "box_id": 102014,
+      "pool_id": 1602014
+    },
+    {
+      "scene_id": 2,
+      "index": 14,
+      "box_id": 102015,
+      "pool_id": 1602015
+    },
+    {
+      "scene_id": 2,
+      "index": 15,
+      "box_id": 102016,
+      "pool_id": 1602016
+    },
+    {
+      "scene_id": 2,
+      "index": 16,
+      "box_id": 102101,
+      "pool_id": 1602101
+    },
+    {
+      "scene_id": 2,
+      "index": 17,
+      "box_id": 102102,
+      "pool_id": 1602102
+    },
+    {
+      "scene_id": 2,
+      "index": 18,
+      "box_id": 102103,
+      "pool_id": 1602103
+    },
+    {
+      "scene_id": 2,
+      "index": 19,
+      "box_id": 102104,
+      "pool_id": 1602104
+    },
+    {
+      "scene_id": 2,
+      "index": 20,
+      "box_id": 102105,
+      "pool_id": 1602105
+    },
+    {
+      "scene_id": 2,
+      "index": 21,
+      "box_id": 102106,
+      "pool_id": 1602106
+    },
+    {
+      "scene_id": 2,
+      "index": 22,
+      "box_id": 102107,
+      "pool_id": 1602107
+    },
+    {
+      "scene_id": 2,
+      "index": 23,
+      "box_id": 102108,
+      "pool_id": 1602108
+    },
+    {
+      "scene_id": 3,
+      "index": 0,
+      "box_id": 103001,
+      "pool_id": 1603001
+    },
+    {
+      "scene_id": 3,
+      "index": 1,
+      "box_id": 103002,
+      "pool_id": 1603002
+    },
+    {
+      "scene_id": 3,
+      "index": 2,
+      "box_id": 103003,
+      "pool_id": 1603003
+    },
+    {
+      "scene_id": 3,
+      "index": 3,
+      "box_id": 103004,
+      "pool_id": 1603004
+    },
+    {
+      "scene_id": 3,
+      "index": 4,
+      "box_id": 103005,
+      "pool_id": 1603005
+    },
+    {
+      "scene_id": 3,
+      "index": 5,
+      "box_id": 103006,
+      "pool_id": 1603006
+    },
+    {
+      "scene_id": 3,
+      "index": 6,
+      "box_id": 103007,
+      "pool_id": 1603007
+    },
+    {
+      "scene_id": 3,
+      "index": 7,
+      "box_id": 103008,
+      "pool_id": 1603008
+    },
+    {
+      "scene_id": 3,
+      "index": 8,
+      "box_id": 103101,
+      "pool_id": 1603101
+    },
+    {
+      "scene_id": 3,
+      "index": 9,
+      "box_id": 103102,
+      "pool_id": 1603102
+    },
+    {
+      "scene_id": 3,
+      "index": 10,
+      "box_id": 103103,
+      "pool_id": 1603103
+    },
+    {
+      "scene_id": 3,
+      "index": 11,
+      "box_id": 103104,
+      "pool_id": 1603104
+    },
+    {
+      "scene_id": 4,
+      "index": 0,
+      "box_id": 104001,
+      "pool_id": 1604001
+    },
+    {
+      "scene_id": 4,
+      "index": 1,
+      "box_id": 104002,
+      "pool_id": 1604002
+    },
+    {
+      "scene_id": 4,
+      "index": 2,
+      "box_id": 104003,
+      "pool_id": 1604003
+    },
+    {
+      "scene_id": 4,
+      "index": 3,
+      "box_id": 104004,
+      "pool_id": 1604004
+    },
+    {
+      "scene_id": 4,
+      "index": 4,
+      "box_id": 104005,
+      "pool_id": 1604005
+    },
+    {
+      "scene_id": 4,
+      "index": 5,
+      "box_id": 104006,
+      "pool_id": 1604006
+    },
+    {
+      "scene_id": 4,
+      "index": 6,
+      "box_id": 104007,
+      "pool_id": 1604007
+    },
+    {
+      "scene_id": 4,
+      "index": 7,
+      "box_id": 104008,
+      "pool_id": 1604008
+    },
+    {
+      "scene_id": 4,
+      "index": 8,
+      "box_id": 104009,
+      "pool_id": 1604009
+    },
+    {
+      "scene_id": 4,
+      "index": 9,
+      "box_id": 104010,
+      "pool_id": 1604010
+    },
+    {
+      "scene_id": 4,
+      "index": 10,
+      "box_id": 104011,
+      "pool_id": 1604011
+    },
+    {
+      "scene_id": 4,
+      "index": 11,
+      "box_id": 104012,
+      "pool_id": 1604012
+    },
+    {
+      "scene_id": 4,
+      "index": 12,
+      "box_id": 104013,
+      "pool_id": 1604013
+    },
+    {
+      "scene_id": 4,
+      "index": 13,
+      "box_id": 104014,
+      "pool_id": 1604014
+    },
+    {
+      "scene_id": 4,
+      "index": 14,
+      "box_id": 104015,
+      "pool_id": 1604015
+    },
+    {
+      "scene_id": 4,
+      "index": 15,
+      "box_id": 104016,
+      "pool_id": 1604016
+    },
+    {
+      "scene_id": 4,
+      "index": 16,
+      "box_id": 104101,
+      "pool_id": 1604101
+    },
+    {
+      "scene_id": 4,
+      "index": 17,
+      "box_id": 104102,
+      "pool_id": 1604102
+    },
+    {
+      "scene_id": 4,
+      "index": 18,
+      "box_id": 104103,
+      "pool_id": 1604103
+    },
+    {
+      "scene_id": 4,
+      "index": 19,
+      "box_id": 104104,
+      "pool_id": 1604104
+    },
+    {
+      "scene_id": 4,
+      "index": 20,
+      "box_id": 104105,
+      "pool_id": 1604105
+    },
+    {
+      "scene_id": 4,
+      "index": 21,
+      "box_id": 104106,
+      "pool_id": 1604106
+    },
+    {
+      "scene_id": 4,
+      "index": 22,
+      "box_id": 104107,
+      "pool_id": 1604107
+    },
+    {
+      "scene_id": 4,
+      "index": 23,
+      "box_id": 104108,
+      "pool_id": 1604108
+    },
+    {
+      "scene_id": 5,
+      "index": 0,
+      "box_id": 105001,
+      "pool_id": 1605001
+    },
+    {
+      "scene_id": 5,
+      "index": 1,
+      "box_id": 105002,
+      "pool_id": 1605002
+    },
+    {
+      "scene_id": 5,
+      "index": 2,
+      "box_id": 105003,
+      "pool_id": 1605003
+    },
+    {
+      "scene_id": 5,
+      "index": 3,
+      "box_id": 105004,
+      "pool_id": 1605004
+    },
+    {
+      "scene_id": 5,
+      "index": 4,
+      "box_id": 105005,
+      "pool_id": 1605005
+    },
+    {
+      "scene_id": 5,
+      "index": 5,
+      "box_id": 105006,
+      "pool_id": 1605006
+    },
+    {
+      "scene_id": 5,
+      "index": 6,
+      "box_id": 105007,
+      "pool_id": 1605007
+    },
+    {
+      "scene_id": 5,
+      "index": 7,
+      "box_id": 105008,
+      "pool_id": 1605008
+    },
+    {
+      "scene_id": 5,
+      "index": 8,
+      "box_id": 105009,
+      "pool_id": 1605009
+    },
+    {
+      "scene_id": 5,
+      "index": 9,
+      "box_id": 105010,
+      "pool_id": 1605010
+    },
+    {
+      "scene_id": 5,
+      "index": 10,
+      "box_id": 105011,
+      "pool_id": 1605011
+    },
+    {
+      "scene_id": 5,
+      "index": 11,
+      "box_id": 105012,
+      "pool_id": 1605012
+    },
+    {
+      "scene_id": 5,
+      "index": 12,
+      "box_id": 105101,
+      "pool_id": 1605101
+    },
+    {
+      "scene_id": 5,
+      "index": 13,
+      "box_id": 105102,
+      "pool_id": 1605102
+    },
+    {
+      "scene_id": 5,
+      "index": 14,
+      "box_id": 105103,
+      "pool_id": 1605103
+    },
+    {
+      "scene_id": 5,
+      "index": 15,
+      "box_id": 105104,
+      "pool_id": 1605104
+    },
+    {
+      "scene_id": 5,
+      "index": 16,
+      "box_id": 105105,
+      "pool_id": 1605105
+    },
+    {
+      "scene_id": 5,
+      "index": 17,
+      "box_id": 105106,
+      "pool_id": 1605106
+    },
+    {
+      "scene_id": 1001,
+      "index": 0,
+      "box_id": 151001,
+      "pool_id": 1651001
+    },
+    {
+      "scene_id": 1001,
+      "index": 1,
+      "box_id": 151002,
+      "pool_id": 1651002
+    },
+    {
+      "scene_id": 1001,
+      "index": 2,
+      "box_id": 151003,
+      "pool_id": 1651003
+    },
+    {
+      "scene_id": 1001,
+      "index": 3,
+      "box_id": 151004,
+      "pool_id": 1651004
+    },
+    {
+      "scene_id": 1001,
+      "index": 4,
+      "box_id": 151101,
+      "pool_id": 1651101
+    },
+    {
+      "scene_id": 1001,
+      "index": 5,
+      "box_id": 151102,
+      "pool_id": 1651102
+    },
+    {
+      "scene_id": 1001,
+      "index": 6,
+      "box_id": 151103,
+      "pool_id": 1651103
+    },
+    {
+      "scene_id": 1002,
+      "index": 0,
+      "box_id": 152001,
+      "pool_id": 1652001
+    },
+    {
+      "scene_id": 1002,
+      "index": 1,
+      "box_id": 152002,
+      "pool_id": 1652002
+    },
+    {
+      "scene_id": 1002,
+      "index": 2,
+      "box_id": 152003,
+      "pool_id": 1652003
+    },
+    {
+      "scene_id": 1002,
+      "index": 3,
+      "box_id": 152004,
+      "pool_id": 1652004
+    },
+    {
+      "scene_id": 1002,
+      "index": 4,
+      "box_id": 152005,
+      "pool_id": 1652005
+    },
+    {
+      "scene_id": 1002,
+      "index": 5,
+      "box_id": 152006,
+      "pool_id": 1652006
+    },
+    {
+      "scene_id": 1002,
+      "index": 6,
+      "box_id": 152101,
+      "pool_id": 1652101
+    },
+    {
+      "scene_id": 1002,
+      "index": 7,
+      "box_id": 152102,
+      "pool_id": 1652102
+    },
+    {
+      "scene_id": 1002,
+      "index": 8,
+      "box_id": 152103,
+      "pool_id": 1652103
+    },
+    {
+      "scene_id": 1002,
+      "index": 9,
+      "box_id": 152104,
+      "pool_id": 1652104
+    },
+    {
+      "scene_id": 1002,
+      "index": 10,
+      "box_id": 152105,
+      "pool_id": 1652105
+    },
+    {
+      "scene_id": 1002,
+      "index": 11,
+      "box_id": 152106,
+      "pool_id": 1652106
+    }
+  ]
+}

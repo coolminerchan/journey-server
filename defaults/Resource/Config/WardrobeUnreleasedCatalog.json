@@ -1,0 +1,3921 @@
+{
+ "version": 1,
+ "channels": {
+  "taptap": {
+   "version": "2026-11-25-19-54-41",
+   "manifest_sha256": "c5c6219f13c7cbac864e4cb04929979997fbe22e0d137ce5023edc89f52668c5"
+  },
+  "bilibili": {
+   "version": "2026-11-25-19-54-31",
+   "manifest_sha256": "254efb92ca46620ff3ea3d000ea1494c772acaccdaad4f5b48ca0e674c7b464c"
+  }
+ },
+ "tables": {
+  "Item.json": "a3016666de24c8b19dfbdf8cb04209d58522ea36fa7fb0be92d3eccdf8420def",
+  "Fashion.json": "a05a565956ff1ba1811ad0561bd7a6322264f0f66026de0b435c5fc3a54cb55c",
+  "Shop.json": "be5b44c402dfa3c89186fe4e171342fba94a8a01ce85566dffeb821bdfff4072",
+  "GiftBag.json": "7e3f585d873024c9009e970da5f01bfb0c6d305803a9ac6c2f4698a279c5ad06",
+  "Reward.json": "e73ff14d66e2ea2283d796e835a024bd792746705524a62e8b23a0f0be0a0bb9"
+ },
+ "entries": [
+  {
+   "id": 4011012,
+   "only_character": 101001,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_27/Character_27@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4011013,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_27/Character_27@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4011021,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_07/Character_07@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4011022,
+   "only_character": 101002,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_07/Character_07@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4011023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_07/Character_07@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4011032,
+   "only_character": 101003,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_10/Character_10@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4011033,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_10/Character_10@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4011041,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_11/Character_11@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4011042,
+   "only_character": 101004,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_11/Character_11@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4011043,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_11/Character_11@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4011044,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_11/Character_11@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4012011,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_02/Character_02@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4012012,
+   "only_character": 102001,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_02/Character_02@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4012013,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_02/Character_02@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4012014,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_02/Character_02@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4012021,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_15/Character_15@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4012022,
+   "only_character": 102002,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_15/Character_15@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4012023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_15/Character_15@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4012032,
+   "only_character": 102003,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_29/Character_29@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4012033,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_29/Character_29@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4013012,
+   "only_character": 103001,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_30/Character_30@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4013013,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_30/Character_30@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4013022,
+   "only_character": 103002,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_23/Character_23@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4013023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_23/Character_23@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4013024,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_23/Character_23@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4021012,
+   "only_character": 201001,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_05/Character_05@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4021013,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_05/Character_05@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4021021,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_17/Character_17@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4021022,
+   "only_character": 201002,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_17/Character_17@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4021023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_17/Character_17@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4021032,
+   "only_character": 201003,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_25/Character_25@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4021033,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_25/Character_25@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4022011,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_09/Character_09@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4022012,
+   "only_character": 202001,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_09/Character_09@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4022013,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_09/Character_09@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4022021,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_33/Character_33@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4022022,
+   "only_character": 202002,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_33/Character_33@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4022023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_33/Character_33@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4022031,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_13/Character_13@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4022032,
+   "only_character": 202003,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_13/Character_13@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4022033,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_13/Character_13@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4022034,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_13/Character_13@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4022041,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_38/Character_38@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4022042,
+   "only_character": 202004,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_38/Character_38@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4022043,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_38/Character_38@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4031022,
+   "only_character": 301002,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_18/Character_18@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4031023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_18/Character_18@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4031032,
+   "only_character": 301003,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_26/Character_26@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4031033,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_26/Character_26@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4031042,
+   "only_character": 301004,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_35/Character_35@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4031043,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_35/Character_35@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4032011,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_32/Character_32@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4032012,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_32/Character_32@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4032013,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_32/Character_32@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4032022,
+   "only_character": 302002,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_22/Character_22@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4032023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_22/Character_22@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4032031,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_08/Character_08@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4032032,
+   "only_character": 302003,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_08/Character_08@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4032033,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_08/Character_08@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4032042,
+   "only_character": 302004,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_36/Character_36@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4032043,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_36/Character_36@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041012,
+   "only_character": 401001,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_03/Character_03@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041013,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_03/Character_03@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041021,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_04/Character_04@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041022,
+   "only_character": 401002,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_04/Character_04@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_04/Character_04@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041031,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_19/Character_19@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041032,
+   "only_character": 401003,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_19/Character_19@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041033,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_19/Character_19@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041041,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_20/Character_20@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041042,
+   "only_character": 401004,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_20/Character_20@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041043,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_20/Character_20@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041051,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_14/Character_14@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041052,
+   "only_character": 401005,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_14/Character_14@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041053,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_14/Character_14@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4041054,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_14/Character_14@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4042012,
+   "only_character": 402001,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_28/Character_28@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4042013,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_28/Character_28@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4042014,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_28/Character_28@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4042022,
+   "only_character": 402002,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_24/Character_24@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4042023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_24/Character_24@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4042032,
+   "only_character": 402003,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_21/Character_21@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4042033,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_21/Character_21@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4043012,
+   "only_character": 403001,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_12/Character_12@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4043013,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_12/Character_12@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4043021,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_06/Character_06@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4043022,
+   "only_character": 403002,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_06/Character_06@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4043023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_06/Character_06@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4043032,
+   "only_character": 403003,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_16/Character_16@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4043033,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_16/Character_16@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4043042,
+   "only_character": 403004,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_37/Character_37@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4043043,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Character_37/Character_37@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100012,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1001/Fashion_1001@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100013,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1001/Fashion_1001@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100022,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1002/Fashion_1002@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4100023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1002/Fashion_1002@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4100032,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1003/Fashion_1003@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100033,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1003/Fashion_1003@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100042,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1004/Fashion_1004@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100043,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1004/Fashion_1004@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100052,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1005/Fashion_1005@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100053,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1005/Fashion_1005@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100062,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1006/Fashion_1006@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100063,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1006/Fashion_1006@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100072,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1007/Fashion_1007@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100073,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1007/Fashion_1007@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100082,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1008/Fashion_1008@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100083,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1008/Fashion_1008@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100092,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1009/Fashion_1009@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100093,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1009/Fashion_1009@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100102,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1010/Fashion_1010@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100103,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1010/Fashion_1010@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100111,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1011/Fashion_1011@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100112,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1011/Fashion_1011@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100113,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1011/Fashion_1011@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100121,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1012/Fashion_1012@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100122,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1012/Fashion_1012@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100123,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1012/Fashion_1012@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100132,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1013/Fashion_1013@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100133,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1013/Fashion_1013@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100142,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1014/Fashion_1014@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100143,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1014/Fashion_1014@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100152,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1015/Fashion_1015@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100153,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1015/Fashion_1015@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100161,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1016/Fashion_1016@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100162,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1016/Fashion_1016@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100163,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1016/Fashion_1016@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100181,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1018/Fashion_1018@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4100182,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1018/Fashion_1018@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100183,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1018/Fashion_1018@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100191,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1019/Fashion_1019@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100192,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1019/Fashion_1019@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100193,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1019/Fashion_1019@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100202,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1020/Fashion_1020@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100203,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1020/Fashion_1020@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100212,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1021/Fashion_1021@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100213,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1021/Fashion_1021@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100221,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1022/Fashion_1022@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4100222,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1022/Fashion_1022@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4100223,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1022/Fashion_1022@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4100232,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1023/Fashion_1023@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100233,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1023/Fashion_1023@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100242,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1024/Fashion_1024@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100243,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1024/Fashion_1024@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100262,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1026/Fashion_1026@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100263,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1026/Fashion_1026@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100272,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1027/Fashion_1027@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100273,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1027/Fashion_1027@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100274,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1027/Fashion_1027@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100281,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1028/Fashion_1028@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100282,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1028/Fashion_1028@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100283,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1028/Fashion_1028@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100284,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1028/Fashion_1028@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100285,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1028/Fashion_1028@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100292,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1029/Fashion_1029@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4100293,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_1029/Fashion_1029@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200012,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_01/Fashion_01@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200013,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_01/Fashion_01@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200021,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_02/Fashion_02@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200022,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_02/Fashion_02@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_02/Fashion_02@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200024,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_02/Fashion_02@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200025,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_02/Fashion_02@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200031,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_03/Fashion_03@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200032,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_03/Fashion_03@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200033,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_03/Fashion_03@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200034,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_03/Fashion_03@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200035,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_03/Fashion_03@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200036,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_03/Fashion_03@pend_leftfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200037,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_03/Fashion_03@pend_rightfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200041,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_04/Fashion_04@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200042,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_04/Fashion_04@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200043,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_04/Fashion_04@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200044,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_04/Fashion_04@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200045,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_04/Fashion_04@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200051,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_05/Fashion_05@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200052,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_05/Fashion_05@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200053,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_05/Fashion_05@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200054,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_05/Fashion_05@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200055,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_05/Fashion_05@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200071,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_07/Fashion_07@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200072,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_07/Fashion_07@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200073,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_07/Fashion_07@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200082,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_08/Fashion_08@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200083,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_08/Fashion_08@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200091,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_09/Fashion_09@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200092,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_09/Fashion_09@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200093,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_09/Fashion_09@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200094,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_09/Fashion_09@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200095,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_09/Fashion_09@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200201,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_20/Fashion_20@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200202,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_20/Fashion_20@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200203,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_20/Fashion_20@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200212,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_21/Fashion_21@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200213,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_21/Fashion_21@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200222,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_22/Fashion_22@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200223,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_22/Fashion_22@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200232,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_23/Fashion_23@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200233,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_23/Fashion_23@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200241,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_24/Fashion_24@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200242,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_24/Fashion_24@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200243,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_24/Fashion_24@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200251,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_25/Fashion_25@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200252,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_25/Fashion_25@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200253,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_25/Fashion_25@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200262,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_26/Fashion_26@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200263,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_26/Fashion_26@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200272,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_27/Fashion_27@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200273,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_27/Fashion_27@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200282,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_28/Fashion_28@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200283,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_28/Fashion_28@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200292,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_29/Fashion_29@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200293,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_29/Fashion_29@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200302,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_30/Fashion_30@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200303,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_30/Fashion_30@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200311,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_31/Fashion_31@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200312,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_31/Fashion_31@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200313,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_31/Fashion_31@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200314,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_31/Fashion_31@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200321,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_32/Fashion_32@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200322,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_32/Fashion_32@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200323,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_32/Fashion_32@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200331,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_33/Fashion_33@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200332,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_33/Fashion_33@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200333,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_33/Fashion_33@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200341,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_34/Fashion_34@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200342,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_34/Fashion_34@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200343,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_34/Fashion_34@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200352,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_35/Fashion_35@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200353,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_35/Fashion_35@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200362,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_36/Fashion_36@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200363,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_36/Fashion_36@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200372,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_37/Fashion_37@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200373,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_37/Fashion_37@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200382,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_38/Fashion_38@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200383,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_38/Fashion_38@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200392,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_39/Fashion_39@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200393,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_39/Fashion_39@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200402,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_40/Fashion_40@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200403,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_40/Fashion_40@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200411,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_41/Fashion_41@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200412,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_41/Fashion_41@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200413,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_41/Fashion_41@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200422,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_42/Fashion_42@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200423,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_42/Fashion_42@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200432,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_43/Fashion_43@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200433,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_43/Fashion_43@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200442,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_44/Fashion_44@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200443,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_44/Fashion_44@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200452,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_45/Fashion_45@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200453,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_45/Fashion_45@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200462,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_46/Fashion_46@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200463,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_46/Fashion_46@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200472,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_47/Fashion_47@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200473,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_47/Fashion_47@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200482,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_48/Fashion_48@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200483,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_48/Fashion_48@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200491,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_49/Fashion_49@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200492,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_49/Fashion_49@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200493,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_49/Fashion_49@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200501,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_50/Fashion_50@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200502,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_50/Fashion_50@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200503,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_50/Fashion_50@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200512,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_51/Fashion_51@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200513,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_51/Fashion_51@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200522,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_52/Fashion_52@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200523,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_52/Fashion_52@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200532,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_53/Fashion_53@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200533,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_53/Fashion_53@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200541,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_54/Fashion_54@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200542,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_54/Fashion_54@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200543,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_54/Fashion_54@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200544,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_54/Fashion_54@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200545,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_54/Fashion_54@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200552,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_55/Fashion_55@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200553,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_55/Fashion_55@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200562,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_56/Fashion_56@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200563,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_56/Fashion_56@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200571,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_57/Fashion_57@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200572,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_57/Fashion_57@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200573,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_57/Fashion_57@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200581,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_58/Fashion_58@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200582,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_58/Fashion_58@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200583,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_58/Fashion_58@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200592,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_59/Fashion_59@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200593,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_59/Fashion_59@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200601,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_60/Fashion_60@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200602,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_60/Fashion_60@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200603,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_60/Fashion_60@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200604,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_60/Fashion_60@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200612,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_61/Fashion_61@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200613,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_61/Fashion_61@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200621,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_62/Fashion_62@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200622,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_62/Fashion_62@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200623,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_62/Fashion_62@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200631,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_63/Fashion_63@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200632,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_63/Fashion_63@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200633,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_63/Fashion_63@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200634,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_63/Fashion_63@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200635,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_63/Fashion_63@pend_pelvis_avatar_1.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200641,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_64/Fashion_64@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200642,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_64/Fashion_64@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200643,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_64/Fashion_64@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200644,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_64/Fashion_64@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200645,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_64/Fashion_64@pend_chest_avatar_1.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200651,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_65/Fashion_65@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200652,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_65/Fashion_65@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200653,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_65/Fashion_65@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200662,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_66/Fashion_66@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200663,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_66/Fashion_66@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200682,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_68/Fashion_68@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200683,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_68/Fashion_68@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200692,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_69/Fashion_69@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200693,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_69/Fashion_69@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200701,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_70/Fashion_70@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200702,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_70/Fashion_70@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200703,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_70/Fashion_70@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200704,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_70/Fashion_70@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200711,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_71/Fashion_71@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200712,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_71/Fashion_71@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200713,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_71/Fashion_71@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200721,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_72/Fashion_72@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200722,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_72/Fashion_72@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200723,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_72/Fashion_72@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200731,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_73/Fashion_73@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200732,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_73/Fashion_73@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200733,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_73/Fashion_73@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200742,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_74/Fashion_74@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200743,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_74/Fashion_74@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200744,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_74/Fashion_74@pend_top_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200745,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_74/Fashion_74@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200746,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_74/Fashion_74@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200752,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_75/Fashion_75@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200753,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_75/Fashion_75@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200754,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_75/Fashion_75@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200762,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_76/Fashion_76@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200763,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_76/Fashion_76@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200772,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_77/Fashion_77@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200773,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_77/Fashion_77@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200782,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_78/Fashion_78@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200783,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_78/Fashion_78@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200791,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_79/Fashion_79@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200792,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_79/Fashion_79@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200793,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_79/Fashion_79@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200794,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_79/Fashion_79@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200795,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_79/Fashion_79@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200801,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_80/Fashion_80@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200802,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_80/Fashion_80@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200803,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_80/Fashion_80@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200804,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_80/Fashion_80@pend_top_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200805,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_80/Fashion_80@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200806,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_80/Fashion_80@pend_leftfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200807,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_80/Fashion_80@pend_rightfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200812,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_81/Fashion_81@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200813,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_81/Fashion_81@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200821,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_82/Fashion_82@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200822,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_82/Fashion_82@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200823,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_82/Fashion_82@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200832,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_83/Fashion_83@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200833,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_83/Fashion_83@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200841,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_84/Fashion_84@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200842,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_84/Fashion_84@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200843,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_84/Fashion_84@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200844,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_84/Fashion_84@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200845,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_84/Fashion_84@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200852,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_85/Fashion_85@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200853,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_85/Fashion_85@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200871,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_87/Fashion_87@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200872,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_87/Fashion_87@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200873,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_87/Fashion_87@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200874,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_87/Fashion_87@pend_leftfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200875,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_87/Fashion_87@pend_rightfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200881,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_88/Fashion_88@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200882,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_88/Fashion_88@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200883,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_88/Fashion_88@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200884,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_88/Fashion_88@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200885,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_88/Fashion_88@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200911,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_91/Fashion_91@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200912,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_91/Fashion_91@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200913,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_91/Fashion_91@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200922,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_92/Fashion_92@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200923,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_92/Fashion_92@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200932,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_93/Fashion_93@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200933,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_93/Fashion_93@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200934,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_93/Fashion_93@pend_top_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200935,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_93/Fashion_93@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200936,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_93/Fashion_93@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200941,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_94/Fashion_94@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200942,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_94/Fashion_94@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200943,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_94/Fashion_94@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200944,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_94/Fashion_94@pend_top_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200945,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_94/Fashion_94@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200946,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_94/Fashion_94@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200947,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_94/Fashion_94@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200951,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_95/Fashion_95@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200952,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_95/Fashion_95@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200953,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_95/Fashion_95@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200961,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_96/Fashion_96@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200962,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_96/Fashion_96@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200963,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_96/Fashion_96@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200964,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_96/Fashion_96@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200965,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_96/Fashion_96@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200966,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_96/Fashion_96@pend_leftfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200967,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_96/Fashion_96@pend_rightfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200972,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_97/Fashion_97@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200973,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_97/Fashion_97@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200981,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_98/Fashion_98@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200982,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_98/Fashion_98@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200983,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_98/Fashion_98@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200984,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_98/Fashion_98@pend_leftfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200985,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_98/Fashion_98@pend_rightfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200991,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_99/Fashion_99@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4200992,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_99/Fashion_99@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4200993,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_99/Fashion_99@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201001,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_100/Fashion_100@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201002,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_100/Fashion_100@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201003,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_100/Fashion_100@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201004,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_100/Fashion_100@pend_leftfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201005,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_100/Fashion_100@pend_rightfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201011,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_101/Fashion_101@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201012,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_101/Fashion_101@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201013,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_101/Fashion_101@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201014,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_101/Fashion_101@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201021,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_102/Fashion_102@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201022,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_102/Fashion_102@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_102/Fashion_102@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201024,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_102/Fashion_102@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201025,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_102/Fashion_102@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201026,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_102/Fashion_102@pend_leftfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201027,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_102/Fashion_102@pend_rightfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201031,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_103/Fashion_103@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201032,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_103/Fashion_103@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201033,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_103/Fashion_103@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201034,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_103/Fashion_103@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201035,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_103/Fashion_103@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201036,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_103/Fashion_103@pend_leftfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201037,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_103/Fashion_103@pend_rightfoot_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201042,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_104/Fashion_104@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201043,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_104/Fashion_104@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201051,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_105/Fashion_105@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201052,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_105/Fashion_105@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201053,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_105/Fashion_105@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201062,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_106/Fashion_106@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201063,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_106/Fashion_106@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201064,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_106/Fashion_106@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201065,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_106/Fashion_106@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201072,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_107/Fashion_107@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201073,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_107/Fashion_107@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201081,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_108/Fashion_108@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201082,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_108/Fashion_108@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201083,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_108/Fashion_108@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201084,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_108/Fashion_108@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4201085,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_108/Fashion_108@pend_upface_avatar_1.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4300011,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4300012,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4300013,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4300014,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4400012,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2001/Fashion_2001@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400013,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2001/Fashion_2001@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400022,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2002/Fashion_2002@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2002/Fashion_2002@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400032,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2003/Fashion_2003@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400033,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2003/Fashion_2003@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400042,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2004/Fashion_2004@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400043,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2004/Fashion_2004@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400052,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2005/Fashion_2005@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4400053,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2005/Fashion_2005@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400062,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2006/Fashion_2006@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400063,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2006/Fashion_2006@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400072,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2007/Fashion_2007@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4400073,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2007/Fashion_2007@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400082,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2008/Fashion_2008@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4400083,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2008/Fashion_2008@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400092,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2009/Fashion_2009@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4400093,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2009/Fashion_2009@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400102,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2010/Fashion_2010@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4400103,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2010/Fashion_2010@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400112,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2011/Fashion_2011@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4400113,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2011/Fashion_2011@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400122,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2012/Fashion_2012@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4400123,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2012/Fashion_2012@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400132,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2013/Fashion_2013@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400133,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2013/Fashion_2013@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400142,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2014/Fashion_2014@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4400143,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_2014/Fashion_2014@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4410001,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4420001,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4430001,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4440001,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4510001,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4520001,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4530001,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4540001,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4610001,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Fashion_201/Fashion_201@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4610011,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_01/Hat_01@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610021,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_02/Hat_02@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610031,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_03/Hat_03@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610041,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_04/Hat_04@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610051,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_05/Hat_05@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610061,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_06/Hat_06@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610071,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_07/Hat_07@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610081,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_08/Hat_08@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610091,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_09/Hat_09@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610101,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_10/Hat_10@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610111,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_11/Hat_11@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610121,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_12/Hat_12@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4610131,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_13/Hat_13@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4610141,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_14/Hat_14@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610151,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_15/Hat_15@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610161,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_16/Hat_16@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610171,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_17/Hat_17@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610191,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_19/Hat_19@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610201,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_20/Hat_20@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4610211,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_21/Hat_21@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4610221,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_22/Hat_22@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4610231,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_23/Hat_23@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4610241,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Hat_24/Hat_24@hat_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4620001,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4630001,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4640011,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_01/Pend_01@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4640021,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_02/Pend_02@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4640031,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_03/Pend_03@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4640041,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_04/Pend_04@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4640051,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_05/Pend_05@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4640061,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_06/Pend_06@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4640071,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_07/Pend_07@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4640081,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_08/Pend_08@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4640091,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_09/Pend_09@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4640101,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_10/Pend_10@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4640111,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_11/Pend_11@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4640121,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_12/Pend_12@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4640131,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_13/Pend_13@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4640141,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_14/Pend_14@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4640151,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_15/Pend_15@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4640161,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_16/Pend_16@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4640171,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_17/Pend_17@pend_top_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4640181,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_18/Pend_18@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4640191,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_19/Pend_19@pend_downface_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4641001,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_Top_01/Pend_Top_01@pend_top_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4641003,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_Top_03/Pend_Top_03@pend_top_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4642001,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_UpFace_01/Pend_UpFace_01@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4642002,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/Pend_UpFace_02/Pend_UpFace_02@pend_upface_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4643001,
+   "only_character": 0,
+   "prefab": "",
+   "asset_present": false,
+   "sold": false
+  },
+  {
+   "id": 4644001,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/pend_chest_01/pend_chest_01@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4644021,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/pend_chest_02/pend_chest_02@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4644031,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/pend_chest_03/pend_chest_03@pend_chest_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4645001,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/pend_pelvis_01/pend_pelvis_01@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4645002,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/pend_pelvis_02/pend_pelvis_02@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4645003,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/pend_pelvis_03/pend_pelvis_03@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4645004,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/pend_pelvis_04/pend_pelvis_04@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4645005,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/pend_pelvis_05/pend_pelvis_05@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4645006,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/pend_pelvis_06/pend_pelvis_06@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4645007,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/pend_pelvis_07/pend_pelvis_07@pend_pelvis_avatar.prefab",
+   "asset_present": true,
+   "sold": true
+  },
+  {
+   "id": 4700012,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/NPC_01/NPC_01@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4700013,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/NPC_01/NPC_01@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4700022,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/NPC_02/NPC_02@hair_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  },
+  {
+   "id": 4700023,
+   "only_character": 0,
+   "prefab": "Assets/ResBundle/Model/Fashion/NPC_02/NPC_02@cloth_avatar.prefab",
+   "asset_present": true,
+   "sold": false
+  }
+ ]
+}
