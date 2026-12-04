@@ -1,0 +1,29 @@
+name: Windows GUI host
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare WebView2 and JSON headers
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $sdk=New-Item -Type Directory -Force .tools/native
+          Invoke-WebRequest https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4370.26/microsoft.web.webview2.1.0.4370.26.nupkg -OutFile $sdk/sdk.zip
+          if ((Get-FileHash $sdk/sdk.zip).Hash -ne '1c0dacac84b70109b3fd42f90c53a0ba942abc3a87590d7a4e0ccd86e4a06cf4') {throw 'WebView2 SDK hash mismatch'}
+          Expand-Archive $sdk/sdk.zip $sdk/webview2
+          Invoke-WebRequest https://raw.githubusercontent.com/nlohmann/json/v3.12.0/single_include/nlohmann/json.hpp -OutFile $sdk/json.hpp
+          if ((Get-FileHash $sdk/json.hpp).Hash -ne 'AAF127C04CB31C406E5B04A63F1AE89369FCCDE6D8FA7CDDA1ED4F32DFC5DE63') {throw 'JSON header hash mismatch'}
+      - name: Compile server host
+        shell: pwsh
+        run: ./desktop/native/build.ps1 -Product server
+      - uses: actions/upload-artifact@v4
+        with:
+          name: journey-server-native
+          path: build/native/DesktopHost.server.exe
+          if-no-files-found: error
+
+
