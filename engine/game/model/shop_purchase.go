@@ -8,7 +8,6 @@ import (
 	"gucooing/lolo/protocol/excel"
 	"gucooing/lolo/protocol/proto"
 	"math"
-	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -62,12 +61,13 @@ func HistoricalShopGridVisible(shop, grid uint32, state *GridInfo, now time.Time
 	return shopOfferAvailable(shop, grid, state.PoolID, item, now)
 }
 func shopPeriod(cfg *excel.ShopGridConfigureItem, now time.Time) (string, int64) {
-	n := now.In(time.FixedZone("Game", 8*3600))
+	if cfg.NewShopRefreshType == 0 {
+		return "permanent", 0
+	}
+	n := now.In(historicalShopStart.Location())
 	start := time.Date(n.Year(), n.Month(), n.Day(), 0, 0, 0, 0, n.Location())
 	var next time.Time
 	switch cfg.NewShopRefreshType {
-	case 0:
-		return "permanent", 0
 	case 1:
 		if len(cfg.RefreshTime) == 0 || cfg.RefreshTime[0] <= 0 {
 			return "unsupported", 0
@@ -107,8 +107,20 @@ func (s *Player) VisibleShopGrids(shop uint32, ids []uint32, now time.Time) []*p
 	}
 	purchases := s.observedShopPurchases(shop)
 	for _, id := range ids {
-		state := s.shopGridState(shop, id, now, purchases[id])
-		if state != nil && HistoricalShopGridVisible(shop, id, state, now) {
+		cfg := gdconf.GetGrid(shop, id)
+		if cfg == nil {
+			continue
+		}
+		state := GridInfo{ShopID: shop, GridID: id}
+		if s.Shop != nil {
+			if prior := s.Shop.ShopInfos[shop]; prior != nil {
+				if row := prior.ShopGrids[id]; row != nil {
+					state = *row
+				}
+			}
+		}
+		resolveShopGrid(&state, cfg, now, purchases[id])
+		if HistoricalShopGridVisible(shop, id, &state, now) {
 			grids = append(grids, state.ShopGrid())
 		}
 	}
@@ -121,6 +133,10 @@ func (s *Player) shopGridState(shop, grid uint32, now time.Time, purchases []*pr
 		return nil
 	}
 	v := s.GetShopModel().GetShopInfo(shop).GetGridInfo(grid)
+	resolveShopGrid(v, cfg, now, purchases)
+	return v
+}
+func resolveShopGrid(v *GridInfo, cfg *excel.ShopGridConfigureItem, now time.Time, purchases []*proto.ShopGrid) {
 	period, next := shopPeriod(cfg, now)
 	if v.Period == "" {
 		v.LifetimeTimes = max(v.LifetimeTimes, v.BuyTimes)
@@ -135,15 +151,17 @@ func (s *Player) shopGridState(shop, grid uint32, now time.Time, purchases []*pr
 	if v.LifetimeTimes == 0 && cfg.FirstBuyShopPoolID > 0 {
 		v.PoolID = uint32(cfg.FirstBuyShopPoolID)
 	}
-	ids := []int{}
+	var best uint32
+	found := false
 	for id := range gdconf.GetPools(v.PoolID) {
-		ids = append(ids, int(id))
+		if !found || id < best {
+			best = id
+			found = true
+		}
 	}
-	slices.Sort(ids)
-	if len(ids) > 0 {
-		v.PoolIndex = uint32(ids[0])
+	if found {
+		v.PoolIndex = best
 	}
-	return v
 }
 func (s *Player) CanUseShop(shop uint32, now time.Time) bool {
 	row := gdconf.GetShopInfo(shop)
@@ -164,7 +182,7 @@ func (s *Player) CanUseShop(shop uint32, now time.Time) bool {
 	}
 	return true
 }
-func (s *Player) shopGridUnlocked(shop uint32, cfg *excel.ShopGridConfigureItem) bool {
+func (s *Player) shopGridUnlocked(shop uint32, cfg *excel.ShopGridConfigureItem, now time.Time) bool {
 	if cfg.NewGridConditionType == 0 {
 		return true
 	}
@@ -177,7 +195,7 @@ func (s *Player) shopGridUnlocked(shop uint32, cfg *excel.ShopGridConfigureItem)
 		if e != nil {
 			return false
 		}
-		v := s.GetShopModel().GetShopInfo(shop).GetGridInfo(uint32(id))
+		v := s.ShopGridState(shop, uint32(id), now)
 		if v == nil {
 			return false
 		}
@@ -213,7 +231,7 @@ func (s *Player) BuyShop(shop, grid, item, times uint32, now time.Time) ([]*prot
 	if json.Unmarshal(raw, quote) != nil {
 		return nil, nil, proto.StatusCode_StatusCode_SysErr
 	}
-	if !quote.CanUseShop(shop, now) || !quote.shopGridUnlocked(shop, cfg) {
+	if !quote.CanUseShop(shop, now) || !quote.shopGridUnlocked(shop, cfg, now) {
 		return nil, nil, proto.StatusCode_StatusCode_BadReq
 	}
 	state := quote.ShopGridState(shop, grid, now)

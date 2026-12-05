@@ -419,6 +419,11 @@ const actions = {
     async 'server-redemption-create'(definition) { return serverMail.createCode(definition,{ running:Boolean(service), config:settings.config }) },
     async 'server-wardrobe-preview'({ uid }) { return serverMail.wardrobe(uid, null, { running:Boolean(service), config:settings.config }) },
     async 'server-wardrobe-all'() { return serverMail.wardrobeAll({ running:Boolean(service), config:settings.config }) },
+    async 'server-wardrobe-status'({ uid }) {
+      const id = Number(uid)
+      if (!Number.isSafeInteger(id) || id <= 0 || id > 0xffffffff) throw new Error('请输入有效的玩家 UID')
+      return serverMail.request(serverMail.active({ running:Boolean(service), config:settings.config }), 'wardrobe-status', { uid:id })
+    },
     async 'server-wardrobe-apply'({ uid, sha256 }) { return serverMail.wardrobe(uid, sha256, { running:Boolean(service), config:settings.config }) },
     async 'server-host-events'({ operation, target, id, text } = {}) {
       if (!['state','preview','schedule','cancel','announce'].includes(operation)) throw new Error('未知的操作')

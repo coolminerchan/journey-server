@@ -109,3 +109,7 @@ func GetWardrobeCatalog() *WardrobeCatalog {
 	}
 	return cc.Excel.Fashion.Catalog
 }
+
+func OriginalUnavailableOutfit(id uint32) bool {
+	return slices.Contains(originalUnavailableOutfits, id)
+}

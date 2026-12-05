@@ -136,6 +136,7 @@ func (g *Game) productionWithRandom(s *model.Player, msg *alg.GameMsg, kind prot
 	recipe := &model.HandicraftRecipe{Kind: kind, ID: id, MinLevel: r.Level(), EnergyID: r.NeedItemID, Energy: r.NeedItemCount, OutputID: r.GetItemID, OutputTag: proto.EBagItemTag(output.NewBagItemTag), SuccessRate: r.SuccessfulProbability, Process: r.Process(), Duration: time.Duration(r.NeedTime) * time.Second, Materials: map[uint32]int64{}}
 	if recipe.OutputTag == proto.EBagItemTag_EBagItemTag_Fashion {
 		recipe.Fashion = model.ProductionFashion(r.GetItemID)
+		recipe.FashionSlotLimit = model.GiftGlobalLimit("Fashion_ColoringPlan_Count", 0)
 		if recipe.Fashion == nil {
 			return
 		}

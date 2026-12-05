@@ -4,7 +4,9 @@ import (
 	"time"
 
 	"gucooing/lolo/db"
+	"gucooing/lolo/gdconf"
 	"gucooing/lolo/pkg/log"
+	"gucooing/lolo/protocol/proto"
 )
 
 // Never open or replace an offline save. Deliver against the live player on
@@ -35,8 +37,26 @@ func (b *mailAdminBridge) deliverWardrobes(now time.Time) {
 		if !pending || now.Before(retryAt) || !p.Online || p.NetFreeze {
 			continue
 		}
-		_, err := b.game.applyWardrobe(p, true, nil)
+		plan, err := b.game.applyWardrobe(p, true, nil)
 		if err == nil {
+			// Retry a missing client notification even if the item was already
+			// committed. A resync does not earn any additional dye slots.
+			added := make(map[uint32]bool, len(plan.Missing))
+			for _, outfit := range plan.Missing {
+				added[outfit] = true
+			}
+			var synced []*proto.ItemDetail
+			for _, entry := range gdconf.GetWardrobeCatalog().Entries {
+				if !entry.AssetPresent || entry.Disabled || entry.Sold || added[entry.ID] {
+					continue
+				}
+				if stock := p.GetItemModel().GetItemFashionInfo(entry.ID); stock != nil {
+					synced = append(synced, stock.ItemDetail())
+				}
+			}
+			if len(synced) > 0 {
+				b.game.PackNoticeByItems(p, synced)
+			}
 			err = db.FinishWardrobeGrant(id)
 		}
 		if err != nil {

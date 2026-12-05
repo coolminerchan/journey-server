@@ -1,9 +1,31 @@
 package db
 
 import (
+	"errors"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )
+
+// Read both the queue and the saved wardrobe from one database snapshot.
+func WardrobeGrantState(uid uint32) (GzipBin, bool, error) {
+	var game OFGame
+	var queued int64
+	err := db.Transaction(func(tx *gorm.DB) error {
+		var owner OFUser
+		if err := tx.Select("user_id").Where("sdk_uid = ?", uid).Take(&owner).Error; err != nil {
+			return err
+		}
+		if err := tx.Model(&OFWardrobePending{}).Where("user_id = ?", owner.UserId).Count(&queued).Error; err != nil {
+			return err
+		}
+		err := tx.Select("bin_data").Where("user_id = ?", owner.UserId).Take(&game).Error
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil
+		}
+		return err
+	})
+	return game.BinData, queued != 0, err
+}
 
 // Rows survive restarts and contain no copy of the player save.
 type OFWardrobePending struct {

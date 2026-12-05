@@ -592,6 +592,7 @@ func NewWardrobeStock(id uint32) *ItemFashionInfo {
 	info := &ItemFashionInfo{
 		ItemBaseInfo: &ItemBaseInfo{
 			ItemId:   id,
+			Num:      1,
 			ItemType: proto.EBagItemTag_EBagItemTag_Fashion,
 			PackType: proto.PackType_PackType_Inventory,
 		},

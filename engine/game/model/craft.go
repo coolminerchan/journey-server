@@ -25,6 +25,7 @@ type CraftSession struct {
 type HandicraftRecipe struct {
 	Kind                             proto.LifeType
 	Fashion                          *ItemFashionInfo
+	FashionSlotLimit                 uint32
 	ID, MinLevel, EnergyID, OutputID uint32
 	Energy                           int64
 	Materials                        map[uint32]int64
@@ -236,9 +237,9 @@ func (s *Player) Handicraft(packet uint32, recipe *HandicraftRecipe, effects Han
 				created.ItemBaseInfo = &base
 				value = &created
 				i.GetItemFashionMap()[value.OutfitId] = value
+			} else {
+				value.addSewnSlot(recipe.FashionSlotLimit)
 			}
-			// Repeated sewing advances the recipe without duplicating the outfit
-			// or resetting the existing dye schemes.
 			result.ResultItems = append(result.ResultItems, value.ItemDetail())
 			notice.Items = append(notice.Items, value.ItemDetail())
 		} else {

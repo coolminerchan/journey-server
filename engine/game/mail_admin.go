@@ -192,6 +192,21 @@ func (b *mailAdminBridge) execute(req mailAdminRequest, now time.Time) (any, str
 	if strings.HasPrefix(req.Operation, "events-") {
 		return b.hostEventCommand(req.Operation, req.Event)
 	}
+	if req.Operation == "wardrobe-status" {
+		raw, pending, err := db.WardrobeGrantState(req.UID)
+		if err != nil {
+			return nil, "在当前实例读取此 UID 失败，请核对账号及实例"
+		}
+		var player model.Player
+		if len(raw) != 0 && json.Unmarshal(raw, &player) != nil {
+			return nil, "无法读取此账号的衣柜存档"
+		}
+		plan, err := player.PlanWardrobeGrant(gdconf.GetWardrobeCatalog())
+		if err != nil {
+			return nil, err.Error()
+		}
+		return map[string]any{"uid": req.UID, "pending": pending, "owned": plan.Owned, "eligible": plan.Eligible, "restricted": plan.Restricted}, ""
+	}
 	if req.Operation == "wardrobe-all" {
 		if gdconf.GetWardrobeCatalog() == nil {
 			return nil, "服饰目录未加载，未提交补领"

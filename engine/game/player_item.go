@@ -4,6 +4,7 @@ import (
 	"gucooing/lolo/game/model"
 	"gucooing/lolo/gdconf"
 	"gucooing/lolo/pkg/alg"
+	"gucooing/lolo/pkg/log"
 	"gucooing/lolo/protocol/proto"
 	"sort"
 )
@@ -44,6 +45,15 @@ func projectTreasureItems(s *model.Player, items []*proto.ItemDetail) []*proto.I
 	return items
 }
 func (g *Game) AllPackNotice(s *model.Player) {
+	if missing := s.MissingWardrobeEvidence(); len(missing) != 0 {
+		_, _, status := s.QuestRewardSnapshot(func(shadow *model.Player) ([]*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
+			shadow.RestoreWardrobeEvidence(missing)
+			return nil, nil, proto.StatusCode_StatusCode_Ok
+		})
+		if status != proto.StatusCode_StatusCode_Ok {
+			log.Game.Warnf("玩家 %d 的服饰记录未能恢复，将在下次登录重试", s.UserId)
+		}
+	}
 	g.recoverCityWorldTemp(s)
 	if changed, status := s.ReconcileLifeStatRewards(); status == 1 && len(changed) > 0 {
 		s.SetActiveTime()

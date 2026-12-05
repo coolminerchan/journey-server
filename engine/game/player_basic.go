@@ -482,6 +482,10 @@ func (g *Game) GenericGameA(s *model.Player, msg *alg.GameMsg) {
 		GenericMsgId: req.GenericMsgId,
 		Params:       make([]*proto.CommonParam, 0),
 	}
+	if req.GenericMsgId == uint32(proto.GenericMsgId_GenericMsgId_PaymentAddDyeScheme) {
+		g.buyDyeScheme(s, msg, req)
+		return
+	}
 	if req.GenericMsgId == uint32(proto.GenericMsgId_GenericMsgId_DungeonMulti) {
 		rsp.Params, rsp.Status = dungeonMultiple(s, req.Params, req.ParamMap)
 	}

@@ -8,11 +8,11 @@ import (
 	"gucooing/lolo/gdconf"
 )
 
-type retailClientBuild struct{ program, base, content, fashion string }
+type retailClientBuild struct{ program, base, content, fashion, wardrobe string }
 
 var retailBuilds = []retailClientBuild{
-	{"2026-10-21-14-05-50", "2026-11-25-19-54-41", "2026-12-02-20-00-41", "2026-12-05-12-00-41"},
-	{"2026-10-21-14-06-13", "2026-11-25-19-54-31", "2026-12-02-20-00-31", "2026-12-05-12-00-31"},
+	{"2026-10-21-14-05-50", "2026-11-25-19-54-41", "2026-12-02-20-00-41", "2026-12-05-12-00-41", "2026-12-05-23-00-41"},
+	{"2026-10-21-14-06-13", "2026-11-25-19-54-31", "2026-12-02-20-00-31", "2026-12-05-12-00-31", "2026-12-05-23-00-31"},
 }
 
 func retailBuildFor(program, configured string) (retailClientBuild, bool) {
@@ -42,7 +42,9 @@ func retailContentInfo(c *gin.Context) {
 		return
 	}
 	version := b.content
-	if c.Query("catalog") == b.fashion {
+	if c.Query("catalog") == b.wardrobe {
+		version = b.wardrobe
+	} else if c.Query("catalog") == b.fashion || c.Query("fashion") == b.fashion {
 		version = b.fashion
 	}
 	c.JSON(http.StatusOK, gin.H{"version": version})
@@ -54,7 +56,7 @@ func retailContentInfo(c *gin.Context) {
 func negotiatedRetailContent(c *gin.Context, program, configured string) (string, string) {
 	b, found := supportedRetailBuild(program, configured)
 	version := c.GetHeader("X-Journey-Shop-Version")
-	if !found || (version != b.content && version != b.fashion) {
+	if !found || (version != b.content && version != b.fashion && version != b.wardrobe) {
 		return "", ""
 	}
 	raw := c.GetHeader("X-Journey-Shop-Port")

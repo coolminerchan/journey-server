@@ -17,6 +17,9 @@ var furnitureRetailManifest []byte
 //go:embed CommissionPassFashion.json
 var commissionPassFashion []byte
 
+//go:embed WardrobeRetailOffers.json
+var wardrobeRetailManifest []byte
+
 type FurnitureRetailOffer struct {
 	Shop     int32 `json:"shop_id"`
 	Grid     int32 `json:"grid_id"`
@@ -58,8 +61,29 @@ func (g *GameConfig) appendFurnitureRetail(shop *Shop) error {
 		fashion[id] = true
 		plan.Add = append(plan.Add, FurnitureRetailOffer{Shop: 18000, Grid: id + 1000000, Pool: id + 10000000, Index: 1, Item: id, Amount: 1, Currency: 109, Price: 100, Limit: 1, Order: id + 1000000})
 	}
-	ids := map[uint32]bool{}
+	var showroom []FurnitureRetailOffer
+	if err := json.Unmarshal(wardrobeRetailManifest, &showroom); err != nil {
+		return err
+	}
+	shop.wardrobeRetail = make(map[[2]uint32]bool, len(showroom))
+	pendingFurniture := make(map[uint32]bool, len(plan.Grant))
 	for _, id := range plan.Grant {
+		pendingFurniture[id] = true
+	}
+	for _, v := range showroom {
+		id := uint32(v.Item)
+		if OriginalUnavailableOutfit(id) {
+			fashion[v.Item] = true
+		} else if !pendingFurniture[id] {
+			return fmt.Errorf("unexpected supplemental shop item %d", id)
+		} else {
+			delete(pendingFurniture, id)
+		}
+		shop.wardrobeRetail[[2]uint32{uint32(v.Shop), uint32(v.Grid)}] = true
+		plan.Add = append(plan.Add, v)
+	}
+	ids := map[uint32]bool{}
+	for id := range pendingFurniture {
 		if id == 0 || ids[id] {
 			return fmt.Errorf("invalid furniture grant id %d", id)
 		}
@@ -111,6 +135,16 @@ func IsFurnitureRetailGrid(shop, grid uint32) bool {
 	return ok
 }
 
+func WardrobeRetailItem(shop, grid uint32) uint32 {
+	if !IsFurnitureRetailGrid(shop, grid) {
+		return 0
+	}
+	key := [2]uint32{shop, grid}
+	if !cc.Excel.Shop.wardrobeRetail[key] {
+		return 0
+	}
+	return uint32(cc.Excel.Shop.furnitureRetail[key].Item)
+}
 func IsCommissionPassFashionGrid(shop, grid uint32) bool {
 	if !IsFurnitureRetailGrid(shop, grid) {
 		return false

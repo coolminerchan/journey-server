@@ -5,7 +5,6 @@ import (
 	"gucooing/lolo/gdconf"
 	"gucooing/lolo/pkg/alg"
 	"gucooing/lolo/protocol/proto"
-	"slices"
 	"time"
 )
 
@@ -23,14 +22,14 @@ func (g *Game) ShopInfo(s *model.Player, msg *alg.GameMsg) {
 		rsp.Status = proto.StatusCode_StatusCode_BadReq
 		return
 	}
-	ids := []uint32{}
-	for id := range gdconf.GetGridsByShopId(req.ShopId) {
+	ordered := gdconf.OrderedShopGridIDs(req.ShopId)
+	ids := make([]uint32, 0, len(ordered))
+	for _, id := range ordered {
 		if !s.CanUseFurnitureRetailGrid(req.ShopId, id) || !s.CanUseReturningRetailGrid(req.ShopId, id, now) {
 			continue
 		}
 		ids = append(ids, id)
 	}
-	slices.Sort(ids)
 	rsp.Grids = s.VisibleShopGrids(req.ShopId, ids, now)
 }
 

@@ -26,7 +26,7 @@ func (s *Player) WeekGiftCount(now time.Time) uint32 { return s.GiftWeeks[giftWe
 
 func (s *Player) GiftOffer(shop, grid, pool uint32, now time.Time) (*excel.ShopPoolConfigureItem, bool) {
 	cfg := gdconf.GetGrid(shop, grid)
-	if cfg == nil || !cfg.IsGift || !s.CanUseShop(shop, now) || !s.shopGridUnlocked(shop, cfg) {
+	if cfg == nil || !cfg.IsGift || !s.CanUseShop(shop, now) || !s.shopGridUnlocked(shop, cfg, now) {
 		return nil, false
 	}
 	state := s.ShopGridState(shop, grid, now)

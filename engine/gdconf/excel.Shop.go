@@ -2,9 +2,12 @@ package gdconf
 
 import (
 	"gucooing/lolo/protocol/excel"
+	"slices"
 )
 
 type Shop struct {
+	wardrobeRetail  map[[2]uint32]bool
+	orderedGrids    map[uint32][]uint32
 	furnitureRetail map[[2]uint32]FurnitureRetailOffer
 	Increasing      map[uint32][]int64
 	all             *excel.AllShopDatas
@@ -60,6 +63,18 @@ func (g *GameConfig) loadShop() {
 	if err := g.appendFurnitureRetail(info); err != nil {
 		panic(err)
 	}
+	info.orderedGrids = make(map[uint32][]uint32, len(info.Grid))
+	for bucket, rows := range info.Grid {
+		ids := make([]uint32, 0, len(rows))
+		for id := range rows {
+			ids = append(ids, id)
+		}
+		slices.Sort(ids)
+		info.orderedGrids[bucket] = ids
+	}
+}
+func OrderedShopGridIDs(shop uint32) []uint32 {
+	return cc.Excel.Shop.orderedGrids[uint32(GetShopInfo(shop).GetGridID())]
 }
 func ShopIncreasingPrice(id uint32, index uint32) (int64, bool) {
 	rows := cc.Excel.Shop.Increasing[id]

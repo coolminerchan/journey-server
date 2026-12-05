@@ -24,7 +24,7 @@ Players connect with the separate [miaomiao Journey client](https://github.com/c
 
 ## Updating
 
-Users of an earlier host package can install this release over their existing directory after stopping the service, closing the manager and backing up the whole directory. The release contains program files only. Keep the original directory path so existing absolute configuration paths continue to resolve. Subsequent versions can be installed from **版本更新**. See the [1.1.4 release notes](docs/RELEASE-1.1.4.md).
+Users of an earlier host package can install this release over their existing directory after stopping the service, closing the manager and backing up the whole directory. The release contains program files only. Keep the original directory path so existing absolute configuration paths continue to resolve. Subsequent versions can be installed from **版本更新**. See the [1.1.5 release notes](docs/RELEASE-1.1.5.md).
 
 ## Source and issues
 

@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"gucooing/lolo/game/model"
+	"gucooing/lolo/gdconf"
 	"gucooing/lolo/protocol/proto"
 )
 
@@ -145,6 +146,21 @@ func (g *Game) prepareLoginInventory(s *model.Player, notice *proto.PackNotice, 
 		return
 	}
 	state := &loginInventory{session: s.LoginUUID, pending: make(map[loginItemKey]bool)}
+	// Sewing checks the actual outfit in the bag when it first builds its
+	// recipe list. Prioritise owned turntable products used as their own
+	// formula. A displayed prize pool by itself never creates inventory.
+	recipeOutfits := make(map[uint32]bool)
+	catalog, sewing := gdconf.GetActivityCatalog(), gdconf.GetLifeConfig(proto.LifeType_LifeType_Sewing)
+	if catalog != nil && sewing != nil {
+		for _, pool := range catalog.TurntablePools {
+			for _, slot := range pool.TurntablePoolItem {
+				r := sewing.Recipes[slot.ItemID]
+				if r != nil && r.NeedFormulaItemID == slot.ItemID && r.GetItemID == slot.ItemID {
+					recipeOutfits[slot.ItemID] = true
+				}
+			}
+		}
+	}
 	first := make([]*proto.ItemDetail, 0, loginInventorySmall)
 	seen := make(map[loginItemKey]bool)
 	var collections []loginItemKey
@@ -158,7 +174,7 @@ func (g *Game) prepareLoginInventory(s *model.Player, notice *proto.PackNotice, 
 			seen[k] = true
 		}
 		item := row.GetMainItem()
-		if k.id == 0 || equipped[k] || loginImmediateItem(item) ||
+		if k.id == 0 || equipped[k] || loginImmediateItem(item) || (k.kind == loginOutfit && (recipeOutfits[k.id] || gdconf.OriginalUnavailableOutfit(k.id))) ||
 			item.GetWeapon().GetWearerId() != 0 || item.GetArmor().GetWearerId() != 0 || item.GetPoster().GetWearerId() != 0 ||
 			k.current(s.Item) == nil {
 			first = append(first, row)
@@ -240,6 +256,41 @@ func (g *Game) sendLoginInventoryPage(s *model.Player, state *loginInventory, no
 		delete(g.loginInventories, s)
 	}
 	if len(items) != 0 {
+		g.send(s, 0, &proto.PackNotice{Status: proto.StatusCode_StatusCode_Ok, Items: items})
+	}
+}
+
+// Send remaining owned prerequisite items before the sewing catalogue response.
+func (g *Game) sendSewingPrerequisites(s *model.Player) {
+	state := g.loginInventories[s]
+	if state == nil || state.session != s.LoginUUID {
+		return
+	}
+	cfg := gdconf.GetLifeConfig(proto.LifeType_LifeType_Sewing)
+	if cfg == nil {
+		return
+	}
+	items := []*proto.ItemDetail{}
+	for _, r := range cfg.Recipes {
+		if !r.IsShow {
+			continue
+		}
+		for _, id := range []uint32{r.NeedFormulaItemID, r.NeedShowbookItemID} {
+			if id == 0 {
+				continue
+			}
+			for _, kind := range []loginItemKind{loginBase, loginOutfit} {
+				key := loginItemKey{kind, id}
+				if state.pending[key] {
+					if row := key.current(s.Item); row != nil {
+						items = append(items, row.ItemDetail())
+						delete(state.pending, key)
+					}
+				}
+			}
+		}
+	}
+	if len(items) > 0 {
 		g.send(s, 0, &proto.PackNotice{Status: proto.StatusCode_StatusCode_Ok, Items: items})
 	}
 }

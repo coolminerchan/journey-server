@@ -25,6 +25,7 @@ type Player struct {
 	PrologueRewarded        bool                          `json:"prologueRewarded,omitempty"`
 	MonthCard               *LocalMonthCard               `json:"monthCard,omitempty"`
 	Restaurant              map[uint32]*RestaurantState   `json:"restaurant,omitempty"`
+	wardrobeRetailReady     bool
 	fashionRetailReady      bool
 	furnitureRetailReady    bool
 	DailyQuests             *DailyQuestProgress                 `json:"dailyQuests,omitempty"`

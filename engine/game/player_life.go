@@ -35,6 +35,9 @@ func (g *Game) GetLifeAchieve(s *model.Player, msg *alg.GameMsg) {
 
 func (g *Game) GetOneTypeLifePictorialBookCount(s *model.Player, msg *alg.GameMsg) {
 	req := msg.Body.(*proto.GetOneTypeLifePictorialBookCountReq)
+	if req.LifeType == proto.LifeType_LifeType_Sewing {
+		g.sendSewingPrerequisites(s)
+	}
 	counts := s.LifePictorialCounts(req.LifeType)
 	status := proto.StatusCode_StatusCode_Ok
 	if req.LifeType < proto.LifeType_LifeType_Cooking || req.LifeType > proto.LifeType_LifeType_Gathering {

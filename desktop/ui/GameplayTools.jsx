@@ -19,18 +19,32 @@ export default function GameplayTools({ running, instance, resources }) {
 }
 export function WardrobeBulkGrant({ running }) {
   const [busy,setBusy] = useState(false)
+  const [uid,setUid] = useState(''), [stock,setStock] = useState('')
   const [result,setResult] = useState(''), [error,setError] = useState('')
   async function submit() {
-    setBusy(true); setResult(''); setError('')
+    setBusy(true); setResult(''); setError(''); setStock('')
     try {
       const receipt = await act('server-wardrobe-all')
       setResult('已登记 '+receipt.accounts+' 个账号。已有服饰会自动跳过。')
+    } catch (e) { setError(e.message) } finally { setBusy(false) }
+  }
+  async function check(event) {
+    event.preventDefault()
+    setBusy(true); setStock(''); setError('')
+    try {
+      const info = await act('server-wardrobe-status', { uid })
+      setStock(`UID ${info.uid} · 衣柜已保存 ${info.owned}/${info.eligible} 款 · ${info.pending ? '等待上线发放或同步' : '当前无待发记录'}`)
     } catch (e) { setError(e.message) } finally { setBusy(false) }
   }
   return <section className="card" aria-label="服饰补领">
     <div className="card-head"><div><h2>服饰补领</h2><p>仅补本版本原版无获取途径的款式。在线玩家依次到账，离线玩家下次上线到账。</p></div>
       <button type="button" className="button primary online-refresh" disabled={!running || busy} onClick={submit}>全服一键补领服饰</button></div>
     {result && <p role="status">{result}</p>}
+    <form onSubmit={check}>
+      <label>玩家 UID <input inputMode="numeric" pattern="[0-9]+" required value={uid} onChange={e => {setUid(e.target.value);setStock('')}} /></label>
+      <button type="submit" className="button" disabled={!running || busy || !uid}>核对到账</button>
+    </form>
+    {stock && <p role="status">{stock}</p>}
     {error && <p role="alert">{error}</p>}
   </section>
 }

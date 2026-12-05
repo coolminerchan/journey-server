@@ -40,6 +40,64 @@ func (g *Game) dyeChange(s *model.Player, change func(*model.Player) ([]*proto.I
 	}
 	return items, code
 }
+
+// The paid button sends the outfit ID only. Its callback selects the next
+// slot in order. An existing, unactivated slot uses OutfitDyeUnlockIndex.
+func (g *Game) buyDyeScheme(s *model.Player, msg *alg.GameMsg, req *proto.GenericGameAReq) {
+	rsp := &proto.GenericGameARsp{Status: proto.StatusCode_StatusCode_BadReq, GenericMsgId: req.GenericMsgId}
+	g.runRewardRequest(s, msg, rsp, func() {
+		if len(req.Params) != 1 || len(req.ParamMap) != 0 || req.Params[0] == nil {
+			return
+		}
+		arg := req.Params[0]
+		if (arg.ParamType != proto.CommonParamType_CommonParamType_None && arg.ParamType != proto.CommonParamType_CommonParamType_Int) ||
+			arg.IntValue <= 0 || arg.IntValue > math.MaxUint32 || arg.BoolValue || arg.StringValue != "" || arg.FloatValue != 0 || arg.DoubleValue != 0 {
+			return
+		}
+		_, rsp.Status = g.dyeChange(s, func(p *model.Player) ([]*proto.ItemDetail, proto.StatusCode) {
+			f := p.OwnedDyeOutfit(uint32(arg.IntValue))
+			if f == nil || !f.GetDyeScheme(0).GetUnlocked() {
+				return nil, proto.StatusCode_StatusCode_NotDye
+			}
+			limit := model.GiftGlobalLimit("Fashion_ColoringPlan_Count", 0)
+			slot := uint32(1)
+			for slot < limit && f.GetDyeScheme(slot).GetUnlocked() {
+				slot++
+			}
+			if slot >= limit || f.GetDyeScheme(slot) != nil {
+				return nil, proto.StatusCode_StatusCode_BadReq
+			}
+			id, price, ok := gdconf.DyePrice("Fashion_ColoringPlan_Price")
+			if !ok {
+				return nil, proto.StatusCode_StatusCode_CfgNotFound
+			}
+			costs := map[uint32]int64{id: price}
+			if id == 102 {
+				var stars int64
+				if stock := p.GetItemModel().GetItemBaseInfo(id); stock != nil {
+					stars = stock.Num
+				}
+				if stars < 0 {
+					return nil, proto.StatusCode_StatusCode_SysErr
+				}
+				if stars < price {
+					delete(costs, id)
+					if stars > 0 {
+						costs[id] = stars
+					}
+					costs[108] = price - stars
+				}
+			}
+			_, dirty, code := p.LifeTransaction(costs, nil, nil)
+			if code != proto.StatusCode_StatusCode_Ok {
+				return nil, code
+			}
+			f.DyeSchemes[slot] = &model.OutfitDyeScheme{SchemeIndex: slot, IsUnLock: true}
+			return append(dirty, f.ItemDetail()), proto.StatusCode_StatusCode_Ok
+		})
+	})
+}
+
 func (g *Game) OutfitDyeUnlockIndex(s *model.Player, msg *alg.GameMsg) {
 	req := msg.Body.(*proto.OutfitDyeUnlockIndexReq)
 	rsp := &proto.OutfitDyeUnlockIndexRsp{Status: 3}
@@ -49,27 +107,15 @@ func (g *Game) OutfitDyeUnlockIndex(s *model.Player, msg *alg.GameMsg) {
 			if f == nil || req.Index >= model.GiftGlobalLimit("Fashion_ColoringPlan_Count", 0) {
 				return nil, 3
 			}
-			if f.GetDyeScheme(req.Index).GetUnlocked() {
+			slot := f.GetDyeScheme(req.Index)
+			if slot == nil {
+				return nil, proto.StatusCode_StatusCode_OutfitSchemeIndexNotUnlock
+			}
+			if slot.GetUnlocked() {
 				return nil, proto.StatusCode_StatusCode_OutfitSchemeIndexHasUnlocked
 			}
-			id, qty, ok := gdconf.DyePrice("Fashion_ColoringPlan_Price")
-			if !ok {
-				return nil, proto.StatusCode_StatusCode_CfgNotFound
-			}
-			_, dirty, code := p.LifeTransaction(map[uint32]int64{id: qty}, nil, nil)
-			if code != 1 {
-				return nil, code
-			}
-			if f.DyeSchemes == nil {
-				f.DyeSchemes = map[uint32]*model.OutfitDyeScheme{}
-			}
-			for i := uint32(0); i <= req.Index; i++ {
-				if f.DyeSchemes[i] == nil {
-					f.DyeSchemes[i] = &model.OutfitDyeScheme{SchemeIndex: i, IsUnLock: i == 0}
-				}
-			}
-			f.DyeSchemes[req.Index].IsUnLock = true
-			return append(dirty, f.ItemDetail()), 1
+			slot.IsUnLock = true
+			return []*proto.ItemDetail{f.ItemDetail()}, proto.StatusCode_StatusCode_Ok
 		})
 	})
 }
