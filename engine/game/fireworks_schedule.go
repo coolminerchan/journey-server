@@ -180,25 +180,29 @@ func (g *Game) scheduledFireworks(now time.Time) {
 	if g.fireworks == nil || g.worldTask == nil {
 		return
 	}
+	manual := g.hostFireworksTick(now)
 	shows, err := g.fireworks.tick(now, g.worldTask.Hour())
 	if err != nil {
 		log.Game.Warnf("烟花调度记录保存失败，未触发燃放: %v", err)
+	}
+	// The host panel advertises the main plaza. A customized legacy auto-show
+	// destination must not redirect an explicitly booked plaza show.
+	if manual && (len(shows) == 0 || g.fireworks.config.SceneID != 9999 || g.fireworks.config.FireworksID != 10005) {
+		g.playPublicFireworks(9999, &proto.FireworksInfo{FireworksId: 10005, FireworksStartTime: now.Unix(), FireworksDurationTime: 30})
+	}
+	for _, info := range shows {
+		g.playPublicFireworks(g.fireworks.config.SceneID, info)
+	}
+}
+
+func (g *Game) playPublicFireworks(sceneID uint32, info *proto.FireworksInfo) {
+	scene := g.getWordInfo().getAllSceneInfo()[sceneID]
+	if scene == nil {
 		return
 	}
-	if len(shows) == 0 {
-		return
-	}
-	for _, scene := range g.getWordInfo().getAllSceneInfo() {
-		if scene.SceneId != g.fireworks.config.SceneID {
-			continue
-		}
-		for _, channel := range scene.allChannel {
-			if channel.channelType != model.ChannelTypePublic {
-				continue
-			}
-			for _, info := range shows {
-				channel.notify(&proto.FireworksStartNotice{Status: 1, FireworksInfo: info})
-			}
+	for _, channel := range scene.allChannel {
+		if channel.channelType == model.ChannelTypePublic {
+			channel.notify(&proto.FireworksStartNotice{Status: 1, FireworksInfo: info})
 		}
 	}
 }

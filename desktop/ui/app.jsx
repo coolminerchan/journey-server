@@ -12,12 +12,13 @@ import ClientUpdate from './client-update.jsx'
 import Activities from './activities.jsx'
 import BatchImportPanel from './BatchImportPanel.jsx'
 import OnlinePlayersPanel from './OnlinePlayersPanel.jsx'
+import HostEvents from './HostEvents.jsx'
 import ServerMailPanel from './ServerMailPanel.jsx'
 import { artwork, roleArt, portraits, ArtHero, ArtLink, ArtHeading } from './artwork.jsx'
 
 const ROLE = 'server'
 const ROLE_INFO = {
-  server: { name: '服务端管理', icon: Server, tabs: [['overview', '运行概览', Activity], ['online', '在线玩家', Users], ['mail', '全服邮件', Mail], ['activities', '活动档期', CalendarDays], ['releases', '资源发布', Layers], ['storage', '账号与存档', Archive], ['updates', '版本更新', Settings]] },
+  server: { name: '服务端管理', icon: Server, tabs: [['overview', '运行概览', Activity], ['online', '在线玩家', Users], ['mail', '全服邮件', Mail], ['events', '烟花与公告', Radio], ['activities', '活动档期', CalendarDays], ['releases', '资源发布', Layers], ['storage', '账号与存档', Archive], ['updates', '版本更新', Settings]] },
   client: { name: '游戏启动器', icon: Box, tabs: [['single', '单机游玩', Gamepad2], ['overview', '连接与启动', Play], ['settings', '客户端设置', FolderOpen]] },
   capture: { name: '账号采集工具', icon: Radio, tabs: [['overview', '采集与核对', ScanLine], ['gardens', '装修采集', Library], ['scenes', '本人场景', Layers], ['exploration', '探索证据', Activity], ['settings', '工具设置', FolderOpen]] }
 }
@@ -135,7 +136,8 @@ function App() {
   const serverViews = {
     updates: <ClientUpdate state={state} busy={busy || state.running} act={act} />,
     online: <OnlinePlayersPanel running={Boolean(state.running)} instance={config?.path} />,
-    mail: <ServerMailPanel running={Boolean(state.running)} instance={config?.path} />,
+    events: <HostEvents key={String(config?.path)+Boolean(state.running)} running={Boolean(state.running)} instance={config?.path}/>,
+    mail: <ServerMailPanel key={String(config?.path)+'/'+Boolean(state.running)} running={Boolean(state.running)} instance={config?.path} />,
     overview: <>
       <ArtHero art={artwork.morning} eyebrow="属于大家的开放空间" title="服务端总览" description="让每一段旅程，都有安心停靠的地方。">
         <div className="actions">

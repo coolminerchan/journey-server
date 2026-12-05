@@ -32,6 +32,7 @@ type adminRedemptionDefinition struct {
 }
 
 type mailAdminRequest struct {
+	Event       eventInput                `json:"event,omitempty"`
 	Redemption  adminRedemptionDefinition `json:"redemption,omitempty"`
 	UID         uint32                    `json:"uid,omitempty"`
 	WardrobeSHA string                    `json:"wardrobe_sha256,omitempty"`
@@ -188,6 +189,9 @@ func (b *mailAdminBridge) scan() {
 	}
 }
 func (b *mailAdminBridge) execute(req mailAdminRequest, now time.Time) (any, string) {
+	if strings.HasPrefix(req.Operation, "events-") {
+		return b.hostEventCommand(req.Operation, req.Event)
+	}
 	if req.Operation == "wardrobe-all" {
 		if gdconf.GetWardrobeCatalog() == nil {
 			return nil, "服饰目录未加载，未提交补领"
@@ -239,12 +243,19 @@ func (b *mailAdminBridge) execute(req mailAdminRequest, now time.Time) (any, str
 		}
 		return result, ""
 	}
+	if req.Operation == "discard-preview" {
+		delivered, err := db.DiscardBroadcastPreview(req.BatchID)
+		if err != nil {
+			return nil, err.Error()
+		}
+		return map[string]any{"id": req.BatchID, "delivered": delivered}, ""
+	}
 	if req.Operation == "receipts" {
-		ids, err := db.DeliveredBroadcastIDs(req.BatchIDs)
+		outcomes, err := db.BroadcastBatchOutcomes(req.BatchIDs)
 		if err != nil {
 			return nil, "无法核对邮件发送结果：" + err.Error()
 		}
-		return map[string]any{"delivered_ids": ids}, ""
+		return outcomes, ""
 	}
 	if req.Operation == "catalog" {
 		rows, err := db.RecentBroadcastMails()

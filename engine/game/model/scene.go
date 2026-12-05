@@ -43,8 +43,18 @@ func (w *WorldTask) Tick() {
 	}
 }
 
+// The client displays TodTime in seconds of the day (timeline = TodTime / 3600).
+// The wire cycle is shorter than 24 hours. Use its actual wrap for scheduling.
+const SceneClockPeriod int64 = 28 * 61
+const SceneClockEvening int64 = 19 * 3600 / 48
+
+func (w *WorldTask) SceneClock() (int64, time.Duration) {
+	return w.tickCount / OneSTickCount, ChannelTick * time.Duration(OneSTickCount)
+}
+
 func (w *WorldTask) TodTime() uint32 {
-	return uint32(w.tickCount/OneSTickCount*48) % (28 * 61 * 48)
+	elapsed, _ := w.SceneClock()
+	return uint32((elapsed % SceneClockPeriod) * 48)
 }
 
 func (w *WorldTask) Hour() int64 {

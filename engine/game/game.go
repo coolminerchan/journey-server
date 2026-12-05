@@ -42,6 +42,7 @@ type Game struct {
 	wordInfo            *WordInfo
 	worldTask           *model.WorldTask
 	fireworks           *fireworksScheduler
+	hostEvents          *hostEvents
 	chatInfo            *ChatInfo
 	checkPlayerTimer    *time.Timer
 	gmChan              chan bool
@@ -133,6 +134,14 @@ func NewGame(router *gin.Engine) *Game {
 	model.ChannelTick = time.Duration(alg.MaxInt(int(model.ChannelTick.Milliseconds()), gdconf.GetConstant().ChannelTick)) * time.Millisecond
 	model.OneSTickCount = int64(time.Second / model.ChannelTick)
 
+	if g.mailAdmin != nil {
+		clock, step := g.worldTask.SceneClock()
+		var err error
+		g.hostEvents, err = openHostEvents(filepath.Join(config.GetResources().DataPath, "HostEvents.json"), time.Now().Unix(), clock, step)
+		if err != nil {
+			log.Game.Errorf("烟花与公告操作台未启动: %v", err)
+		}
+	}
 	g.dailyMailTick(time.Now())
 	go g.gameMainLoop()
 	return g
@@ -245,6 +254,8 @@ func (g *Game) gateTask(task GateTask) {
 		g.donePlayer(t)
 	case *FuncTask:
 		g.funcTask(t)
+	case *eventTask:
+		g.eventCommand(t)
 	case *adminMailNotice:
 		for _, row := range t.Rows {
 			if p := g.userMap[row.UserID]; p != nil && p.Online && !p.NetFreeze {

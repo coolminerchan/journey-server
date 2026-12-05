@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
-import { lstat, mkdir, open, readFile, readdir, realpath, rename } from 'node:fs/promises'
+import { lstat, mkdir, open, readFile, readdir, realpath, rename, unlink } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 
@@ -77,6 +77,8 @@ export class ServerMail {
       } catch (error) { if (error.code !== 'ENOENT') throw error }
       await delay(100)
     } while (this.now() < end)
+    if (operation.startsWith('events-')) throw new Error('暂未收到操作回执，请刷新烟花与公告核对结果')
+    if (operation === 'discard-preview') throw new Error('暂未收到删除回执，请刷新待处理预览或重试删除')
     throw new Error('暂未收到发送结果。请保留此批次并点「继续／重试」，不会重复发信。')
   }
   async createCode(input, context) {
@@ -107,21 +109,29 @@ export class ServerMail {
     const names = (await readdir(cur.drafts)).filter(n => n.endsWith('.json') && uuid.test(n.slice(0, -5)))
     for (const name of names) {
       if (delivered.has(name.slice(0, -5))) continue
-      const row = await jsonFile(join(cur.drafts, name))
+      let row
+      try { row = await jsonFile(join(cur.drafts, name)) }
+      catch (error) { if (error.code === 'ENOENT') continue; throw error }
       if (row.config !== cur.config || row.receipt) continue
       if (row.id !== name.slice(0, -5)) throw new Error('邮件预览批次号与文件不符')
       drafts.push({ id: row.id, content: row.content, title: row.content.title,
-        recipients: row.recipients, attempted: Boolean(row.attempted), previewed_at_ms: row.previewed_at_ms })
+        recipients: row.recipients, attempted: Boolean(row.attempted), discarding: Boolean(row.discarding), previewed_at_ms: row.previewed_at_ms })
     }
-    const attempted = drafts.filter(row => row.attempted).map(row => row.id)
+    const attempted = drafts.filter(row => row.attempted || row.discarding).map(row => row.id)
+    const discarded = new Set()
     for (let i = 0; i < attempted.length; i += 100) {
       const batch = attempted.slice(i, i + 100)
-      const { delivered_ids } = await this.request(cur, 'receipts', { batch_ids: batch })
+      const { delivered_ids, discarded_ids = [] } = await this.request(cur, 'receipts', { batch_ids: batch })
       if (!Array.isArray(delivered_ids) || delivered_ids.some(id => !batch.includes(id))) throw new Error('邮件批次核对结果无效')
+      if (!Array.isArray(discarded_ids) || discarded_ids.some(id => !batch.includes(id) || delivered_ids.includes(id))) throw new Error('邮件批次核对结果无效')
       for (const id of delivered_ids) delivered.add(id)
+      for (const id of discarded_ids) discarded.add(id)
     }
     if (this.current !== cur) throw new Error('服务会话已改变，请刷新当前实例')
-    const pending = drafts.filter(row => !delivered.has(row.id))
+    for (const id of discarded) {
+      try { await unlink(join(cur.drafts, id + '.json')) } catch (error) { if (error.code !== 'ENOENT') throw error }
+    }
+    const pending = drafts.filter(row => !delivered.has(row.id) && !discarded.has(row.id))
     pending.sort((a, b) => b.previewed_at_ms - a.previewed_at_ms || a.id.localeCompare(b.id))
     const pages = Math.ceil(pending.length / 100)
     const current = Math.min(page, Math.max(0, pages - 1))
@@ -142,10 +152,27 @@ export class ServerMail {
     const file = join(cur.drafts,id+'.json'), row = await jsonFile(file)
     if (row.id !== id || row.config !== cur.config) throw new Error('此预览属于另一个实例')
     if (row.receipt) return row.receipt
+    if (row.discarding) throw new Error('此预览已请求删除，请刷新或重试删除')
     const content = mailContent(row.content)
     row.attempted = true; await save(file,row)
     const receipt = await this.request(cur,'send',{ batch_id:row.id, audience_sha256:row.audience_sha256, previewed_at_ms:row.previewed_at_ms, content })
     if (receipt.id !== id || receipt.delivered !== true || receipt.recipients !== row.recipients) throw new Error('邮件回执不完整，请保留原批次重试核对')
     row.receipt = receipt; await save(file,row); return receipt
+  }
+  async discard(id, context) {
+    if (typeof id !== 'string' || !uuid.test(id)) throw new Error('无效的邮件预览批次号')
+    const cur = this.active(context)
+    await this.directory(cur.drafts)
+    const file = join(cur.drafts, id + '.json')
+    let row
+    try { row = await jsonFile(file) }
+    catch (error) { if (error.code === 'ENOENT') return { id, absent:true }; throw error }
+    if (row.id !== id || row.config !== cur.config) throw new Error('此预览属于另一个实例')
+    await save(file, { ...row, discarding:true })
+    const result = await this.request(cur, 'discard-preview', { batch_id:id })
+    if (result.id !== id || typeof result.delivered !== 'boolean') throw new Error('未能核对删除结果，请刷新后重试')
+    if (this.current !== cur) throw new Error('服务会话已改变，请在原实例刷新')
+    try { await unlink(file) } catch (error) { if (error.code !== 'ENOENT') throw error }
+    return result
   }
 }

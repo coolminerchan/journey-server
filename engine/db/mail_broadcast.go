@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 	"gucooing/lolo/pkg/upgradematerials"
 	"regexp"
 	"slices"
@@ -34,6 +35,7 @@ type BroadcastContent struct {
 }
 type OFMailBroadcast struct {
 	ID          string `gorm:"primaryKey;size:36" json:"id"`
+	Discarded   bool   `gorm:"not null;default:false" json:"-"`
 	PayloadSHA  string `gorm:"size:64;not null" json:"-"`
 	AudienceSHA string `gorm:"size:64;not null" json:"-"`
 	SentAt      int64  `json:"sent_at"`
@@ -117,6 +119,9 @@ func SendBroadcastMail(id string, c BroadcastContent, audienceSHA string, now ti
 		var old OFMailBroadcast
 		err := tx.Where("id = ?", id).Take(&old).Error
 		if err == nil {
+			if old.Discarded {
+				return errors.New("此预览已删除，请重新预览")
+			}
 			if old.PayloadSHA != payloadSHA || old.AudienceSHA != audienceSHA {
 				return errors.New("邮件批次内容已改变，请重新预览")
 			}
@@ -177,31 +182,67 @@ func SendBroadcastMail(id string, c BroadcastContent, audienceSHA string, now ti
 	}
 	return receipt, issued, repeated, nil
 }
+
+// The unique batch ID is shared with SendBroadcastMail. Whichever transaction
+// commits first determines whether a delayed send can deliver anything.
+func DiscardBroadcastPreview(id string) (delivered bool, err error) {
+	if db == nil || !broadcastID.MatchString(id) {
+		return false, errors.New("邮件批次无效")
+	}
+	err = db.Transaction(func(tx *gorm.DB) error {
+		marker := OFMailBroadcast{ID: id, Discarded: true}
+		if err := tx.Clauses(clause.OnConflict{DoNothing: true}).Create(&marker).Error; err != nil {
+			return err
+		}
+		var batch OFMailBroadcast
+		if err := tx.Select("discarded").Where("id = ?", id).Take(&batch).Error; err != nil {
+			return err
+		}
+		delivered = !batch.Discarded
+		return nil
+	})
+	return delivered, err
+}
+
 func RecentBroadcastMails() ([]OFMailBroadcast, error) {
 	var rows []OFMailBroadcast
 	if db == nil {
 		return nil, errors.New("邮件数据库不可用")
 	}
-	err := db.Order("sent_at DESC,id DESC").Limit(20).Find(&rows).Error
+	err := db.Where("discarded = ?", false).Order("sent_at DESC,id DESC").Limit(20).Find(&rows).Error
 	return rows, err
 }
 
-// DeliveredBroadcastIDs checks the durable receipts for a single page of draft IDs.
-func DeliveredBroadcastIDs(ids []string) ([]string, error) {
+type BroadcastOutcomes struct {
+	Delivered []string `json:"delivered_ids"`
+	Discarded []string `json:"discarded_ids"`
+}
+
+func BroadcastBatchOutcomes(ids []string) (BroadcastOutcomes, error) {
+	out := BroadcastOutcomes{Delivered: []string{}, Discarded: []string{}}
 	if db == nil {
-		return nil, errors.New("邮件数据库不可用")
+		return out, errors.New("邮件数据库不可用")
 	}
 	if len(ids) == 0 || len(ids) > 100 {
-		return nil, errors.New("每次可核对1至100个邮件批次")
+		return out, errors.New("每次可核对1至100个邮件批次")
 	}
 	for _, id := range ids {
 		if !broadcastID.MatchString(id) {
-			return nil, errors.New("邮件批次无效")
+			return out, errors.New("邮件批次无效")
 		}
 	}
-	found := make([]string, 0, len(ids))
-	err := db.Model(&OFMailBroadcast{}).Where("id IN ?", ids).Pluck("id", &found).Error
-	return found, err
+	var batches []OFMailBroadcast
+	if err := db.Select("id", "discarded").Where("id IN ?", ids).Find(&batches).Error; err != nil {
+		return out, err
+	}
+	for _, batch := range batches {
+		if batch.Discarded {
+			out.Discarded = append(out.Discarded, batch.ID)
+		} else {
+			out.Delivered = append(out.Delivered, batch.ID)
+		}
+	}
+	return out, nil
 }
 
 func BroadcastMailExists(id string) (bool, error) {
@@ -211,4 +252,9 @@ func BroadcastMailExists(id string) (bool, error) {
 	var count int64
 	err := db.Model(&OFMailBroadcast{}).Where("id = ?", id).Count(&count).Error
 	return count == 1, err
+}
+
+func DeliveredBroadcastIDs(ids []string) ([]string, error) {
+	outcomes, err := BroadcastBatchOutcomes(ids)
+	return outcomes.Delivered, err
 }

@@ -420,9 +420,15 @@ const actions = {
     async 'server-wardrobe-preview'({ uid }) { return serverMail.wardrobe(uid, null, { running:Boolean(service), config:settings.config }) },
     async 'server-wardrobe-all'() { return serverMail.wardrobeAll({ running:Boolean(service), config:settings.config }) },
     async 'server-wardrobe-apply'({ uid, sha256 }) { return serverMail.wardrobe(uid, sha256, { running:Boolean(service), config:settings.config }) },
+    async 'server-host-events'({ operation, target, id, text } = {}) {
+      if (!['state','preview','schedule','cancel','announce'].includes(operation)) throw new Error('未知的操作')
+      const cur = serverMail.active({running:Boolean(service),config:settings.config})
+      return serverMail.request(cur, 'events-'+operation, {event:{target,id,text}})
+    },
     async 'server-mail-state'({ page = 0 } = {}) { return serverMail.state({ running:Boolean(service), config:settings.config }, page) },
     async 'server-mail-preview'(content) { return serverMail.preview(content,{ running:Boolean(service), config:settings.config }) },
     async 'server-mail-send'({ id } = {}) { return serverMail.send(id,{ running:Boolean(service), config:settings.config }) },
+    async 'server-mail-discard'({ id } = {}) { return serverMail.discard(id,{ running:Boolean(service), config:settings.config }) },
     async 'server-online-players'() {
       return onlinePlayers.read({ running: Boolean(service), config: settings.config })
     },
