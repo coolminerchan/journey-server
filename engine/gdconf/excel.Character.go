@@ -91,6 +91,9 @@ func GetCharacterAllMap() map[uint32]*CharacterAllInfo {
 }
 
 func GetCharacterAll(id uint32) *CharacterAllInfo {
+	if cc == nil || cc.Excel == nil || cc.Excel.Character == nil {
+		return nil
+	}
 	return cc.Excel.Character.CharacterAllMap[id]
 }
 

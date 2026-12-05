@@ -8,11 +8,11 @@ import (
 	"gucooing/lolo/gdconf"
 )
 
-type retailClientBuild struct{ program, base, content string }
+type retailClientBuild struct{ program, base, content, fashion string }
 
 var retailBuilds = []retailClientBuild{
-	{"2026-10-21-14-05-50", "2026-11-25-19-54-41", "2026-12-02-20-00-41"},
-	{"2026-10-21-14-06-13", "2026-11-25-19-54-31", "2026-12-02-20-00-31"},
+	{"2026-10-21-14-05-50", "2026-11-25-19-54-41", "2026-12-02-20-00-41", "2026-12-05-12-00-41"},
+	{"2026-10-21-14-06-13", "2026-11-25-19-54-31", "2026-12-02-20-00-31", "2026-12-05-12-00-31"},
 }
 
 func retailBuildFor(program, configured string) (retailClientBuild, bool) {
@@ -41,7 +41,11 @@ func retailContentInfo(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"version": ""})
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"version": b.content})
+	version := b.content
+	if c.Query("catalog") == b.fashion {
+		version = b.fashion
+	}
+	c.JSON(http.StatusOK, gin.H{"version": version})
 }
 
 // The updated launcher supplies its own loopback content listener only after
@@ -49,7 +53,8 @@ func retailContentInfo(c *gin.Context) {
 // keep their configured game version and standard asset origin.
 func negotiatedRetailContent(c *gin.Context, program, configured string) (string, string) {
 	b, found := supportedRetailBuild(program, configured)
-	if !found || c.GetHeader("X-Journey-Shop-Version") != b.content {
+	version := c.GetHeader("X-Journey-Shop-Version")
+	if !found || (version != b.content && version != b.fashion) {
 		return "", ""
 	}
 	raw := c.GetHeader("X-Journey-Shop-Port")
@@ -58,5 +63,5 @@ func negotiatedRetailContent(c *gin.Context, program, configured string) (string
 		return "", ""
 	}
 	c.Header("Cache-Control", "no-store")
-	return b.program + "_" + b.content, "http://127.0.0.1:" + raw + "/Resources"
+	return b.program + "_" + version, "http://127.0.0.1:" + raw + "/Resources"
 }

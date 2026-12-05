@@ -13,7 +13,7 @@ import (
 func bindOfflineWardrobe(c *offlineContext) error {
 	raw, err := os.ReadFile(filepath.Join(c.DataPath, "GameplayRules.json"))
 	if os.IsNotExist(err) {
-		return fmt.Errorf("当前存档尚未启用未上架服饰补领")
+		return fmt.Errorf("当前存档尚未启用原版无获取途径的服饰补领")
 	}
 	if err != nil {
 		return err
@@ -23,7 +23,7 @@ func bindOfflineWardrobe(c *offlineContext) error {
 		return err
 	}
 	if !rules.WardrobeClaimEnabled {
-		return fmt.Errorf("当前存档尚未启用未上架服饰补领")
+		return fmt.Errorf("当前存档尚未启用原版无获取途径的服饰补领")
 	}
 	c.Wardrobe, err = gdconf.ReadWardrobeCatalog(c.Resource)
 	if err != nil {

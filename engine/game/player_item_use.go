@@ -45,6 +45,51 @@ func (g *Game) ItemUse(s *model.Player, msg *alg.GameMsg) {
 	}
 	resource := uint32(0)
 	switch proto.EBagItemTag(item.NewBagItemTag) {
+	case proto.EBagItemTag_EBagItemTag_TeleportKey:
+		dungeon := keyedResourceDungeons[req.ItemId]
+		if req.Num != 1 || dungeon == 0 || item.RelateID != int32(req.ItemId) {
+			return
+		}
+		sp := g.getWordInfo().getScenePlayer(s)
+		if sp == nil || sp.CurScene == nil {
+			return
+		}
+		if _, world := sp.CurScene.(*model.ScenePlayerInfo); !world {
+			return
+		}
+		if sp.CurScene.GetSceneId() != 1 && !s.CanEnterScene(1) {
+			rsp.Status = proto.StatusCode_StatusCode_DungeonUnlock
+			return
+		}
+		scene := gdconf.GetDungeonSceneInfo(dungeon)
+		if gdconf.GetDungeonConfigure(dungeon) == nil || scene == nil || len(scene.Info.GetBorn()) == 0 {
+			rsp.Status = proto.StatusCode_StatusCode_CfgNotFound
+			return
+		}
+		_, _, rsp.Status = s.WorldRewardSnapshot(func(p *model.Player) ([]*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
+			owned := p.GetItemModel().GetItemBaseInfo(req.ItemId)
+			if owned == nil || owned.Num < 1 {
+				return nil, nil, proto.StatusCode_StatusCode_ItemNotEnough
+			}
+			p.PendingResourceKey = req.ItemId
+			return nil, nil, proto.StatusCode_StatusCode_Ok
+		})
+		if rsp.Status == 1 {
+			rsp.DungeonId = dungeon
+		}
+		return
+	case proto.EBagItemTag_EBagItemTag_Agentia:
+		now := time.Now()
+		if item.RelateID != int32(req.ItemId) {
+			return
+		}
+		_, changed, rsp.Status = s.WorldRewardSnapshot(func(p *model.Player) ([]*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
+			return p.UseFashionPotion(req.ItemId, req.Num, now)
+		})
+		if rsp.Status == 1 {
+			g.send(s, 0, &proto.PlayerBuffNotice{Status: 1, PlayerBuffs: s.PlayerFoodBuffs(now)})
+		}
+		return
 	case proto.EBagItemTag_EBagItemTag_PetGrid:
 		changed, rsp.Status = g.expandPetBag(s, req.ItemId, req.Num)
 		return
@@ -88,4 +133,16 @@ func (g *Game) ItemUse(s *model.Player, msg *alg.GameMsg) {
 	if status == 1 {
 		changed = updates
 	}
+}
+
+// The four seasonal keys identify their destinations in the shipped item descriptions.
+var keyedResourceDungeons = map[uint32]uint32{711: 9710301, 712: 9720301, 713: 9730301, 714: 9740301}
+
+func resourceDungeonKey(id uint32) uint32 {
+	for key, destination := range keyedResourceDungeons {
+		if id == destination {
+			return key
+		}
+	}
+	return 0
 }

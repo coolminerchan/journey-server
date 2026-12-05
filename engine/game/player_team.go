@@ -27,6 +27,12 @@ func (g *Game) UpdateTeam(s *model.Player, msg *alg.GameMsg) {
 	upChar(&teamInfo.Char1, req.Char1)
 	upChar(&teamInfo.Char2, req.Char2)
 	upChar(&teamInfo.Char3, req.Char3)
+	// Refresh the public scene's view even when a saved snapshot replaced TeamInfo.
+	if sp := g.getWordInfo().getScenePlayer(s); sp != nil {
+		if world, ok := sp.CurScene.(*model.ScenePlayerInfo); ok {
+			world.SetTeam(*teamInfo)
+		}
+	}
 	// 更新基础信息
 	if err := s.UpBasicByTeam(); err != nil {
 		log.Game.Errorf("UserId:%v UpBasicByTeam err:%s", s.UserId, err.Error())

@@ -106,6 +106,7 @@ func NewDB(option *Option) error {
 		&OFGardenLike{},
 		&OFMail{},
 		&OFMailBroadcast{},
+		&OFWardrobePending{},
 		&OFReferralPresence{}, &OFReferralCode{}, &OFReferralLink{}, &OFReferralDay{}, &OFReferralClaim{}, &OFSandbagDay{},
 		&OFEventAnchor{}, &OFKoiNumber{},
 		&OFRedemptionCode{}, &OFRedemptionReceipt{},

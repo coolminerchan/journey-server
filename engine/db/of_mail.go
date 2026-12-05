@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
+	"gucooing/lolo/pkg/upgradematerials"
 	"math"
 	"slices"
 	"strings"
@@ -46,7 +47,8 @@ func (m *OFMail) Awards() ([]MailAward, error) {
 	}
 	for _, row := range result {
 		wishStone := row.ItemID == 125 && strings.HasPrefix(m.SourceKey, "wish-rollover:")
-		if (!MailAwardSupported(row.ItemID) && !wishStone) || row.Num < 1 || row.Num > 1000000 {
+		legacy := strings.HasPrefix(m.SourceKey, "broadcast:") && upgradematerials.LegacyStarToken(row.ItemID)
+		if (!MailAwardSupported(row.ItemID) && !wishStone && !legacy) || row.Num < 1 || row.Num > 1000000 {
 			return nil, errors.New("unsupported mail attachment")
 		}
 	}

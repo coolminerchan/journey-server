@@ -51,10 +51,27 @@ func (s *Player) PlayerFoodBuffs(now time.Time) []*proto.PlayerBuff {
 		b := s.FoodBuffs[int32(id)]
 		buffs = append(buffs, &proto.Buff{BuffId: b.ID, EndTime: b.Ends})
 	}
-	return []*proto.PlayerBuff{{SystemType: proto.BuffSystemType_BuffSystemType_Life, BuffLst: buffs}}
+	result := []*proto.PlayerBuff{{SystemType: proto.BuffSystemType_BuffSystemType_Life, BuffLst: buffs}}
+	global := &proto.PlayerBuff{SystemType: proto.BuffSystemType_BuffSystemType_Global}
+	for _, id := range []uint32{481, 491} {
+		if end := s.FashionBuffs[id]; end > now.Unix() {
+			global.BuffLst = append(global.BuffLst, &proto.Buff{BuffId: id, EndTime: end})
+		}
+	}
+	// Include the empty global group after the last effect expires to clear the client cache.
+	if s.FashionBuffs != nil {
+		result = append(result, global)
+	}
+	return result
 }
 func (s *Player) ExpireFoodBuffs(now time.Time) bool {
 	changed := false
+	for id, end := range s.FashionBuffs {
+		if end <= now.Unix() {
+			delete(s.FashionBuffs, id)
+			changed = true
+		}
+	}
 	for kind, b := range s.FoodBuffs {
 		if b == nil || b.Ends <= now.Unix() {
 			delete(s.FoodBuffs, kind)
@@ -65,4 +82,27 @@ func (s *Player) ExpireFoodBuffs(now time.Time) bool {
 		s.SetActiveTime()
 	}
 	return changed
+}
+
+// Fashion potions share their family's global effect and extend its remaining duration.
+func (s *Player) UseFashionPotion(id, num uint32, now time.Time) ([]*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
+	days := [...]int64{1, 3, 7, 30, 15}
+	base := uint32(481)
+	if id >= 491 {
+		base = 491
+	}
+	if id < base || id-base >= uint32(len(days)) || num == 0 || num > 1000 {
+		return nil, nil, proto.StatusCode_StatusCode_BadReq
+	}
+	seconds := days[id-base] * 86400 * int64(num)
+	end := max(now.Unix(), s.FashionBuffs[base])
+	if end > math.MaxInt64-seconds {
+		return nil, nil, proto.StatusCode_StatusCode_BadReq
+	}
+	return s.LifeTransaction(map[uint32]int64{id: int64(num)}, nil, func() {
+		if s.FashionBuffs == nil {
+			s.FashionBuffs = map[uint32]int64{}
+		}
+		s.FashionBuffs[base] = end + seconds
+	})
 }

@@ -25,6 +25,7 @@ type Player struct {
 	PrologueRewarded        bool                          `json:"prologueRewarded,omitempty"`
 	MonthCard               *LocalMonthCard               `json:"monthCard,omitempty"`
 	Restaurant              map[uint32]*RestaurantState   `json:"restaurant,omitempty"`
+	fashionRetailReady      bool
 	furnitureRetailReady    bool
 	DailyQuests             *DailyQuestProgress                 `json:"dailyQuests,omitempty"`
 	DailyQuestSent          string                              `json:"-"`
@@ -83,6 +84,8 @@ type Player struct {
 	CraftSession            *CraftSession                `json:"-"`
 	Abilities               map[uint32]uint32            `json:"abilities,omitempty"`
 	PictorialMinimums       map[uint32]map[uint32]uint64 `json:"pictorialMinimums,omitempty"`
+	PendingResourceKey      uint32                       `json:"pendingResourceKey,omitempty"`
+	FashionBuffs            map[uint32]int64             `json:"fashionBuffs,omitempty"`
 	FoodBuffs               map[int32]*FoodBuff          `json:"foodBuffs,omitempty"`
 	SupplyBoxNextRewardTime int64                        `json:"supplyBoxNextRewardTime,omitempty"`
 	Activities              *ActivityModel               `json:"activities,omitempty"`

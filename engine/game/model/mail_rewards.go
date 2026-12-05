@@ -26,7 +26,9 @@ func (s *Player) ClaimMailAttachments(rows []*db.OFMail, now time.Time) ([]*prot
 		for _, award := range awards {
 			item := gdconf.GetItemConfigure(award.ItemID)
 			material, isMaterial := upgradematerials.Lookup(award.ItemID)
-			if item == nil || (item.NewBagItemTag != int32(proto.EBagItemTag_EBagItemTag_Currency) && (!isMaterial || material.Tag != item.NewBagItemTag)) {
+			legacy := upgradematerials.LegacyStarToken(award.ItemID) && item.GetNewBagItemTag() == 4
+			ticket := award.ItemID == 6044 && item.GetNewBagItemTag() == 12
+			if item == nil || (item.NewBagItemTag != int32(proto.EBagItemTag_EBagItemTag_Currency) && !legacy && !ticket && (!isMaterial || material.Tag != item.NewBagItemTag)) {
 				return nil, nil, proto.StatusCode_StatusCode_CfgNotFound
 			}
 			rewards = append(rewards, LifeBalance{ID: award.ItemID, Count: award.Num, Tag: proto.EBagItemTag(item.NewBagItemTag)})

@@ -17,6 +17,13 @@ func (g *Game) wardrobeGrant(p *model.Player, apply bool, digest string) (Wardro
 	if !gdconf.GetGameplayRules().WardrobeClaimEnabled {
 		return preview, fmt.Errorf("当前实例尚未启用服饰补领")
 	}
+	return g.applyWardrobe(p, apply, &digest)
+}
+
+// The single-player preview requires a matching digest. A server bulk grant
+// plans on the game loop at delivery time, using the player's current wardrobe.
+func (g *Game) applyWardrobe(p *model.Player, apply bool, digest *string) (WardrobeGrantPreview, error) {
+	var preview WardrobeGrantPreview
 	catalog := gdconf.GetWardrobeCatalog()
 	plan, err := p.PlanWardrobeGrant(catalog)
 	if err != nil {
@@ -26,7 +33,7 @@ func (g *Game) wardrobeGrant(p *model.Player, apply bool, digest string) (Wardro
 	if !apply {
 		return preview, nil
 	}
-	if digest != preview.SHA {
+	if digest != nil && *digest != preview.SHA {
 		return preview, fmt.Errorf("角色或衣橱已变化，请重新预览")
 	}
 	if len(plan.Missing) == 0 {
@@ -34,7 +41,7 @@ func (g *Game) wardrobeGrant(p *model.Player, apply bool, digest string) (Wardro
 	}
 	_, status := g.dyeChange(p, func(copy *model.Player) ([]*proto.ItemDetail, proto.StatusCode) {
 		checked, e := copy.PlanWardrobeGrant(catalog)
-		if e != nil || checked.Digest(p.UserId) != digest {
+		if e != nil || checked.Digest(p.UserId) != preview.SHA {
 			return nil, 3
 		}
 		items := make([]*proto.ItemDetail, 0, len(checked.Missing))

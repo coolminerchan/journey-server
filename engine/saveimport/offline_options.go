@@ -29,12 +29,15 @@ type offlineResource struct {
 }
 
 var offlineResources = map[string]offlineResource{
-	"coins":          {101, 1000000, "金币"},
-	"starstones":     {102, 10000, "星石"},
-	"diamonds":       {108, 10000, "菱石"},
-	"capsule-tokens": {126, 100, "扭蛋币"},
-	"meow-coins":     {109, 10000, "喵币"},
-	"rota-points":    {119, 10000, "ROTA点数（积分商店用）"},
+	"coins":               {101, 1000000, "金币"},
+	"starstones":          {102, 10000, "星石"},
+	"diamonds":            {108, 10000, "菱石"},
+	"capsule-tokens":      {126, 100, "扭蛋币"},
+	"anniversary-coins":   {134, 100, "周年币"},
+	"anniversary-tickets": {6044, 10, "抽奖券"},
+	"doll-tickets":        {114, 10, "玩偶服兑换券"},
+	"meow-coins":          {109, 10000, "喵币"},
+	"rota-points":         {119, 10000, "ROTA点数（积分商店用）"},
 }
 
 const offlineResourceLimit int64 = 2000000000
@@ -219,7 +222,11 @@ func offlineOptionContext(database, instance string, uid uint32) (*offlineContex
 		}
 	}
 	for _, preset := range offlineResources {
-		if types[preset.ID] != int32(proto.EBagItemTag_EBagItemTag_Currency) {
+		tag := int32(proto.EBagItemTag_EBagItemTag_Currency)
+		if preset.ID == 6044 {
+			tag = 12
+		}
+		if types[preset.ID] != tag {
 			return nil, errors.New("单机补给物品类型不匹配")
 		}
 	}

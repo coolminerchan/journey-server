@@ -191,6 +191,9 @@ func (g *Game) gameMainLoop() {
 			g.tickLoginInventories(time.Now())
 			syncWorldTimer.Reset(model.ChannelTick)
 		case now := <-gameplayTimer.C:
+			if g.mailAdmin != nil {
+				g.mailAdmin.deliverWardrobes(now)
+			}
 			if g.onlineStatus != nil {
 				g.onlineStatus.publish(g.onlineStatusSample(now))
 			}

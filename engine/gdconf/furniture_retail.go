@@ -14,6 +14,9 @@ import (
 //go:embed FurnitureRetailPlan.json
 var furnitureRetailManifest []byte
 
+//go:embed CommissionPassFashion.json
+var commissionPassFashion []byte
+
 type FurnitureRetailOffer struct {
 	Shop     int32 `json:"shop_id"`
 	Grid     int32 `json:"grid_id"`
@@ -46,6 +49,15 @@ func (g *GameConfig) appendFurnitureRetail(shop *Shop) error {
 	if len(plan.Add) != 436 || len(plan.Grant) != 155 {
 		return fmt.Errorf("invalid furniture retail manifest counts")
 	}
+	var fashionIDs []int32
+	if err := json.Unmarshal(commissionPassFashion, &fashionIDs); err != nil {
+		return err
+	}
+	fashion := make(map[int32]bool, len(fashionIDs))
+	for _, id := range fashionIDs {
+		fashion[id] = true
+		plan.Add = append(plan.Add, FurnitureRetailOffer{Shop: 18000, Grid: id + 1000000, Pool: id + 10000000, Index: 1, Item: id, Amount: 1, Currency: 109, Price: 100, Limit: 1, Order: id + 1000000})
+	}
 	ids := map[uint32]bool{}
 	for _, id := range plan.Grant {
 		if id == 0 || ids[id] {
@@ -61,17 +73,21 @@ func (g *GameConfig) appendFurnitureRetail(shop *Shop) error {
 	}
 	for _, v := range plan.Add {
 		header := shop.Info[uint32(v.Shop)]
-		if header == nil || currencies[v.Shop] != v.Currency || v.Currency <= 0 || v.Price <= 0 || v.Amount != 1 || v.Limit != -1 || v.Index != 1 || v.Item <= 0 || v.Grid != v.Item+1000000 || v.Pool != v.Item+10000000 || v.Order != v.Grid || ids[uint32(v.Item)] {
+		tag, limit := int32(34), int32(-1)
+		if fashion[v.Item] {
+			tag, limit = 21, 1
+		}
+		if header == nil || currencies[v.Shop] != v.Currency || v.Currency <= 0 || v.Price <= 0 || v.Amount != 1 || v.Limit != limit || v.Index != 1 || v.Item <= 0 || v.Grid != v.Item+1000000 || v.Pool != v.Item+10000000 || v.Order != v.Grid || ids[uint32(v.Item)] {
 			return fmt.Errorf("invalid furniture offer shop=%d grid=%d", v.Shop, v.Grid)
 		}
 		gid := uint32(header.GridID)
 		item := g.Excel.Item.ItemMap[uint32(v.Item)]
-		if item == nil || item.NewBagItemTag != 34 || item.GetRelateID() != v.Item || gridBuckets[gid] == nil || shop.Grid[gid] == nil || shop.Grid[gid][uint32(v.Grid)] != nil || shop.Pool[uint32(v.Pool)] != nil {
+		if item == nil || item.NewBagItemTag != tag || item.GetRelateID() != v.Item || gridBuckets[gid] == nil || shop.Grid[gid] == nil || shop.Grid[gid][uint32(v.Grid)] != nil || shop.Pool[uint32(v.Pool)] != nil {
 			return fmt.Errorf("invalid furniture resource binding for %d", v.Item)
 		}
 		ids[uint32(v.Item)] = true
 		grid := &excel.ShopGridConfigureItem{GridID: v.Grid, Index: v.Order, ShopPoolID: v.Pool, BuyMaxCount: v.Limit}
-		pool := &excel.ShopPoolConfigureItem{ItemID: v.Item, ItemNum: v.Amount, Index: v.Index, IsRepeatedInBag: true, MinLevel: 1, MaxLevel: 100, Discount: 1, ShowDiscount: 1, ShopCurrencyItem: []*excel.ShopCurrencyItems{{CurrencyID: v.Currency, Price: v.Price}}}
+		pool := &excel.ShopPoolConfigureItem{ItemID: v.Item, ItemNum: v.Amount, Index: v.Index, IsRepeatedInBag: !fashion[v.Item], MinLevel: 1, MaxLevel: 100, Discount: 1, ShowDiscount: 1, ShopCurrencyItem: []*excel.ShopCurrencyItems{{CurrencyID: v.Currency, Price: v.Price}}}
 		gridBuckets[gid].Items = append(gridBuckets[gid].Items, grid)
 		shop.all.Pool.Datas = append(shop.all.Pool.Datas, &excel.ShopPoolConfigure{ID: v.Pool, Items: []*excel.ShopPoolConfigureItem{pool}})
 		shop.Grid[gid][uint32(v.Grid)] = grid
@@ -93,4 +109,11 @@ func IsFurnitureRetailGrid(shop, grid uint32) bool {
 	}
 	_, ok := cc.Excel.Shop.furnitureRetail[[2]uint32{shop, grid}]
 	return ok
+}
+
+func IsCommissionPassFashionGrid(shop, grid uint32) bool {
+	if !IsFurnitureRetailGrid(shop, grid) {
+		return false
+	}
+	return cc.Excel.Shop.furnitureRetail[[2]uint32{shop, grid}].Limit == 1
 }

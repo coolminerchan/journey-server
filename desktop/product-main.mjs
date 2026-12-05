@@ -418,6 +418,7 @@ const actions = {
     },
     async 'server-redemption-create'(definition) { return serverMail.createCode(definition,{ running:Boolean(service), config:settings.config }) },
     async 'server-wardrobe-preview'({ uid }) { return serverMail.wardrobe(uid, null, { running:Boolean(service), config:settings.config }) },
+    async 'server-wardrobe-all'() { return serverMail.wardrobeAll({ running:Boolean(service), config:settings.config }) },
     async 'server-wardrobe-apply'({ uid, sha256 }) { return serverMail.wardrobe(uid, sha256, { running:Boolean(service), config:settings.config }) },
     async 'server-mail-state'({ page = 0 } = {}) { return serverMail.state({ running:Boolean(service), config:settings.config }, page) },
     async 'server-mail-preview'(content) { return serverMail.preview(content,{ running:Boolean(service), config:settings.config }) },

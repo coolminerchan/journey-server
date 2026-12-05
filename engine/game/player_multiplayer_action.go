@@ -33,6 +33,9 @@ func (g *Game) inviteMultiplayerAction(s *model.Player, action uint32, now time.
 	if g.multiplayerActions == nil {
 		g.multiplayerActions = map[uint32]*multiplayerInvitation{}
 	}
+	if invite := g.multiplayerActions[s.UserId]; invite != nil && !invite.Completed && invite.ActionID == action && invite.Login == s.LoginUUID && invite.Channel == sp.channelInfo && invite.SceneID == sp.CurScene.GetSceneId() && invite.Expires > now.Unix() {
+		return proto.StatusCode_StatusCode_Ok
+	}
 	if len(g.multiplayerActions) > 10000 {
 		for id, old := range g.multiplayerActions {
 			if old.Expires < now.Unix() {

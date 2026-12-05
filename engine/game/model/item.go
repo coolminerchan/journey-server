@@ -79,6 +79,10 @@ func (c *AddItemCtx) AddItemDetail() *proto.ItemDetail {
 }
 
 func (s *Player) AddAllTypeItem(id uint32, num int64) *AddItemCtx {
+	return s.addInventoryItem(id, num, false)
+}
+
+func (s *Player) addInventoryItem(id uint32, num int64, fromDraw bool) *AddItemCtx {
 	i := s.GetItemModel()
 	conf := gdconf.GetItemConfigure(id)
 	if conf == nil {
@@ -137,7 +141,7 @@ func (s *Player) AddAllTypeItem(id uint32, num int64) *AddItemCtx {
 		proto.EBagItemTag_EBagItemTag_PetMmaterials: // 宠物材料
 		ctx.EBagItemTag = i.AddItemBase(id, num)
 	case proto.EBagItemTag_EBagItemTag_Card: // 角色
-		ctx.EBagItemTag = s.AddCharacter(id)
+		ctx.EBagItemTag = s.addCharacter(id, fromDraw)
 	case proto.EBagItemTag_EBagItemTag_PlayerExp:
 		next, accepted, valid := s.levelAfterRewards([]LifeBalance{{ID: id, Count: num, Tag: tag}})
 		if !valid {

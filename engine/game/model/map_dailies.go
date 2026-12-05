@@ -307,6 +307,14 @@ func (s *Player) latestMapDailyHistoryAt(id uint32, now time.Time) (*proto.Quest
 		if !ordinaryQuest(q) || q.QuestId != id {
 			continue
 		}
+		if key == today && q.Status == proto.QuestStatus_QuestStatus_InProgress && !day.Claims[id] {
+			if def, known := gdconf.GetMapDailyDefinitions()[id]; known {
+				if selected, pinned := day.Selections[def.SceneID]; pinned && !slices.Contains(selected, id) {
+					// An inactive preview row cannot supersede an earlier dated completion.
+					continue
+				}
+			}
+		}
 		latest, row = key, q
 		claimed = day.Claims[id] || q.Status == proto.QuestStatus_QuestStatus_Finish
 	}

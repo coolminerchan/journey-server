@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -56,7 +57,7 @@ type mailResource struct {
 	Name string `json:"name"`
 }
 
-var mailResources = []mailResource{{108, "菱石"}, {102, "星石"}, {126, "扭蛋币"}, {109, "喵币"}, {119, "ROTA点数（积分商店用）"}, {104, "招募券（104）"}, {110, "招募券（110）"}, {114, "招募券（114）"}, {101, "金币"}}
+var mailResources = []mailResource{{108, "菱石"}, {102, "星石"}, {126, "扭蛋币"}, {109, "喵币"}, {119, "ROTA点数（积分商店用）"}, {104, "招募券（104）"}, {110, "招募券（110）"}, {114, "玩偶服兑换券"}, {134, "周年币"}, {6044, "抽奖券"}, {101, "金币"}}
 
 type adminMailNotice struct{ Rows []*db.OFMail }
 
@@ -67,6 +68,9 @@ type mailAdminBridge struct {
 	stop, done         chan struct{}
 	once               sync.Once
 	game               *Game
+	wardrobeReload     atomic.Bool
+	pendingWardrobe    map[uint32]time.Time // game loop only
+	wardrobeRetryAt    time.Time
 }
 
 func mailAdminTarget(directory, session string) error {
@@ -184,6 +188,17 @@ func (b *mailAdminBridge) scan() {
 	}
 }
 func (b *mailAdminBridge) execute(req mailAdminRequest, now time.Time) (any, string) {
+	if req.Operation == "wardrobe-all" {
+		if gdconf.GetWardrobeCatalog() == nil {
+			return nil, "服饰目录未加载，未提交补领"
+		}
+		count, err := db.QueueWardrobeGrants()
+		if err != nil {
+			return nil, err.Error()
+		}
+		b.wardrobeReload.Store(true)
+		return map[string]int{"accounts": count}, ""
+	}
 	if req.Operation == "redemption-create" {
 		if !gdconf.GetGameplayRules().RedemptionCodesEnabled {
 			return nil, "请先启用此实例的兑换码功能"
@@ -247,7 +262,8 @@ func (b *mailAdminBridge) execute(req mailAdminRequest, now time.Time) (any, str
 	for _, a := range req.Content.Awards {
 		item := gdconf.GetItemConfigure(a.ItemID)
 		material, isMaterial := upgradematerials.Lookup(a.ItemID)
-		if item == nil || (item.NewBagItemTag != int32(proto.EBagItemTag_EBagItemTag_Currency) && (!isMaterial || material.Tag != item.NewBagItemTag)) {
+		ticket := a.ItemID == 6044 && item.GetNewBagItemTag() == 12
+		if item == nil || (item.NewBagItemTag != int32(proto.EBagItemTag_EBagItemTag_Currency) && !ticket && (!isMaterial || material.Tag != item.NewBagItemTag)) {
 			return nil, "奖励资源配置不可用"
 		}
 	}

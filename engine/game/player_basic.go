@@ -238,6 +238,15 @@ func (g *Game) PlayerMainData(s *model.Player, msg *alg.GameMsg) {
 }
 
 func (g *Game) loginGame(s *model.Player) {
+	// Seed the profession counters before the first crafting page asks for its full snapshot.
+	if s.Progress != nil {
+		for kind := proto.LifeType_LifeType_Cooking; kind <= proto.LifeType_LifeType_Gathering; kind++ {
+			base := s.Progress.Life[uint32(kind)].GetLifeBaseInfo()
+			if base != nil && base.LifeType == kind {
+				g.send(s, 0, &proto.LifeProficiencyNotice{Status: 1, LifeProficiency: &proto.LifeProficiency{LifeType: kind, ProficiencyValue: base.ProficiencyValue}})
+			}
+		}
+	}
 	g.send(s, 0, &proto.IntimacyGiftDayCountNotice{Status: 1, Count: s.IntimacyGiftsToday(time.Now())})
 	g.send(s, 0, &proto.PetWarehouseLimitNotice{Status: 1, WarehouseLimit: petCapacity(s)})
 	now := time.Now()

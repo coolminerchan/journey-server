@@ -105,6 +105,10 @@ func (c *ChannelInfo) PlayerNum() int64 {
 }
 
 func (c *ChannelInfo) sendAllPlayer(packetId uint32, payloadMsg pb.Message) {
+	c.sendAllExcept(0, packetId, payloadMsg)
+}
+
+func (c *ChannelInfo) sendAllExcept(exclude, packetId uint32, payloadMsg pb.Message) {
 	cmdId := cmd.Get().GetCmdIdByProtoObj(payloadMsg)
 	bodyByte, err := pb.Marshal(payloadMsg)
 	if err != nil {
@@ -112,7 +116,7 @@ func (c *ChannelInfo) sendAllPlayer(packetId uint32, payloadMsg pb.Message) {
 		return
 	}
 	for _, player := range c.getAllPlayer() {
-		if player.NetFreeze { // 网络冻结排除
+		if player.NetFreeze || player.UserId == exclude { // 网络冻结排除
 			continue
 		}
 		player.Conn.SendBin(packetId, cmdId, bodyByte)
@@ -320,7 +324,8 @@ func (c *ChannelInfo) serverSceneSync(ctx *ServerSceneSyncCtx) {
 		proto.SceneActionType_SceneActionType_UpdateTeam,       /*更新队伍*/
 		proto.SceneActionType_SceneActionType_UpdateAppearance: /*更新外观*/
 		serverData.Player = &proto.ScenePlayer{
-			Team: ctx.ScenePlayer.CurScene.GetScenePlayerInfo().GetPbSceneTeam(),
+			PlayerId: ctx.ScenePlayer.UserId,
+			Team:     ctx.ScenePlayer.CurScene.GetScenePlayerInfo().GetPbSceneTeam(),
 		}
 	case proto.SceneActionType_SceneActionType_UpdateNickname: // 更新昵称
 		basic, ok := db.GetGameBasic(ctx.ScenePlayer.UserId)
@@ -558,7 +563,7 @@ func (c *ChannelInfo) releaseFurnitureSeats(id int64) {
 }
 
 func (c *ChannelInfo) SceneChairSync(ctx *ChairSyncCtx) {
-	defer c.sendAllPlayer(0, ctx.SyncMsg)
+	defer c.sendAllExcept(ctx.PlayerId, 0, ctx.SyncMsg)
 	if ctx.IsSit { // 坐？
 		c.chaiInfoMap[ctx.PlayerId] = &proto.ChairInfo{
 			ChairId:  ctx.ChairId,

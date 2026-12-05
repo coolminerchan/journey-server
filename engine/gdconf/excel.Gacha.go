@@ -4,7 +4,6 @@ import (
 	"sort"
 	"time"
 
-	"gucooing/lolo/pkg/alg"
 	"gucooing/lolo/pkg/log"
 	"gucooing/lolo/protocol/excel"
 	"gucooing/lolo/protocol/proto"
@@ -21,7 +20,7 @@ import (
 type Gacha struct {
 	all           *excel.AllGachaDatas
 	GachaDatas    map[uint32]*GachaData
-	OpenList      []*GachaData
+	banners       [][]*GachaData
 	poolMap       map[int32]*excel.GachaPoolConfigure
 	rewardPoolMap map[int32]*excel.GachaRewardPoolConfigure
 }
@@ -31,13 +30,13 @@ type GachaData struct {
 	Pools    map[int32]*excel.GachaRewardPoolConfigure
 	BigPool  *excel.GachaRewardPoolConfigure
 	WishPool *excel.GachaRewardPoolConfigure
+	rerunIDs []uint32
 }
 
 func (g *GameConfig) loadGacha() {
 	info := &Gacha{
 		all:           new(excel.AllGachaDatas),
 		GachaDatas:    make(map[uint32]*GachaData),
-		OpenList:      make([]*GachaData, 0),
 		poolMap:       make(map[int32]*excel.GachaPoolConfigure),
 		rewardPoolMap: make(map[int32]*excel.GachaRewardPoolConfigure),
 	}
@@ -68,9 +67,6 @@ func (g *GameConfig) loadGacha() {
 		data := getGacha(uint32(conf.ID))
 		data.Conf = conf
 		data.WishPool = info.rewardPoolMap[conf.OptionalPoolID]
-		if isOpenGacha(conf) {
-			alg.AddList(&info.OpenList, data)
-		}
 		if len(conf.CardPoolRange) == 0 { // 自选卡池
 			data.BigPool = info.rewardPoolMap[conf.BigGuaranteePoolID]
 			method, ok := info.poolMap[conf.Method1ID]
@@ -92,6 +88,7 @@ func (g *GameConfig) loadGacha() {
 			// 这里代表是自选卡池
 		}
 	}
+	info.indexBanners()
 }
 
 func (c *GachaData) IsOptional() bool {
@@ -144,21 +141,15 @@ func GetAllGacha() *excel.AllGachaDatas {
 }
 
 func GetOpenGachas() []*GachaData {
-	return cc.Excel.Gacha.OpenList
+	return cc.Excel.Gacha.openBannersAt(time.Now())
 }
 
-func isOpenGacha(g *excel.GachaInfoConfigure) bool {
+func isOpenGachaAt(g *excel.GachaInfoConfigure, now time.Time) bool {
 	if proto.EUIGachaType(g.NewUIGachaType) != proto.EUIGachaType_EUIGachaType_Limit {
 		return true
 	}
-	openTime, err := time.Parse("2006-01-02 15:04:05", g.OpeningTime)
-	// closTime, err := time.Parse("2006-01-02 15:04:05", g.ClosingTime)
-	if err != nil {
-		return false
-	}
-	curTime := time.Now().In(time.FixedZone("UTC+8", 8*60*60))
-	// return curTime.After(openTime) && curTime.Before(closTime)
-	return curTime.After(openTime)
+	openTime, err := time.ParseInLocation("2006-01-02 15:04:05", g.OpeningTime, time.FixedZone("UTC+8", 8*60*60))
+	return err == nil && !now.Before(openTime)
 }
 
 func GetGachaData(gachaId uint32) *GachaData {
@@ -209,18 +200,12 @@ func (c *GachaData) CategoryPool(preferred int32, tag proto.EBagItemTag, quality
 
 func rewardWeaponAllowed(id uint32) bool { ok, _ := WeaponRewardAllowed(id); return ok }
 
-// Current dated entries explicitly reuse the same self-named Method1ID row.
-// Query that known legacy identity as well, never an optional selected subpool.
+// Keep original pool IDs on stored draws. A displayed rerun reads all of
+// its equivalent editions, but an optional banner has its own history.
 func GachaHistoryIDs(id uint32) []uint32 {
-	out := []uint32{id}
 	c := GetGachaData(id)
-	if c == nil || c.IsOptional() || c.Conf.Method1ID <= 0 {
-		return out
+	if c != nil && len(c.rerunIDs) > 1 {
+		return c.rerunIDs
 	}
-	alias := uint32(c.Conf.Method1ID)
-	other := GetGachaData(alias)
-	if alias != id && other != nil && other.Conf.Method1ID == int32(alias) && other.Conf.NewUIGachaType == c.Conf.NewUIGachaType {
-		out = append(out, alias)
-	}
-	return out
+	return []uint32{id}
 }

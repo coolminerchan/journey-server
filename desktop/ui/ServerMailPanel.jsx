@@ -1,8 +1,8 @@
-import GameplayTools from './GameplayTools.jsx'
+import GameplayTools, { WardrobeBulkGrant } from './GameplayTools.jsx'
 import React, { useCallback, useEffect, useState } from 'react'
 import { Mail, RefreshCw, Send, Eye, Plus, X } from 'lucide-react'
 
-const defaults = [{ id:108,name:'菱石' },{ id:102,name:'星石' },{ id:126,name:'扭蛋币' },{ id:109,name:'喵币' },{ id:119,name:'ROTA点数（积分商店用）' },{ id:104,name:'招募券（104）' },{ id:110,name:'招募券（110）' },{ id:114,name:'招募券（114）' },{ id:101,name:'金币' }]
+const defaults = [{ id:108,name:'菱石' },{ id:102,name:'星石' },{ id:126,name:'扭蛋币' },{ id:109,name:'喵币' },{ id:119,name:'ROTA点数（积分商店用）' },{ id:104,name:'招募券（104）' },{ id:110,name:'招募券（110）' },{ id:114,name:'玩偶服兑换券' },{ id:134,name:'周年币' },{ id:6044,name:'抽奖券' },{ id:101,name:'金币' }]
 const time = value => new Date(value).toLocaleString('zh-CN',{ hour12:false })
 export default function ServerMailPanel({ running, instance }) {
   const [sender,setSender] = useState('服主'), [title,setTitle] = useState(''), [content,setContent] = useState('')
@@ -40,6 +40,7 @@ export default function ServerMailPanel({ running, instance }) {
     catch(e) { setError(e.message) } finally { setBusy(false) }
   }
   return <div className="server-mail-page">
+    <WardrobeBulkGrant key={String(instance)+'/'+running} running={running} />
     <section className="card" aria-label="全服邮件">
       <div className="card-head"><div className="card-icon"><Mail size={19}/></div><div><h2>全服邮件</h2><p>给当前已建立角色的账号发信，包含在线和离线玩家。</p></div>
         <button className="button secondary online-refresh" type="button" onClick={() => refresh(state?.pending_page || 0)} disabled={!running || busy}><RefreshCw size={16}/>刷新</button></div>

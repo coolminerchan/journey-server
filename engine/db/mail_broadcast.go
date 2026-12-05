@@ -17,7 +17,7 @@ import (
 
 // Only stackable resources with a proven currency inventory path are offered.
 // This does not turn arbitrary equipment/paid subscription IDs into grants.
-var mailCurrencyIDs = [...]uint32{101, 102, 104, 108, 109, 110, 114, 119, 126}
+var mailCurrencyIDs = [...]uint32{101, 102, 104, 108, 109, 110, 114, 119, 126, 134, 6044}
 
 func MailAwardSupported(id uint32) bool {
 	_, material := upgradematerials.Lookup(id)

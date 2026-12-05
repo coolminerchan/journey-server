@@ -7,6 +7,7 @@ import (
 	"gucooing/lolo/pkg/constant"
 	"gucooing/lolo/pkg/log"
 	"gucooing/lolo/protocol/proto"
+	"math"
 )
 
 func (g *Game) GetAllCharacterEquip(s *model.Player, msg *alg.GameMsg) {
@@ -17,115 +18,108 @@ func (g *Game) GetAllCharacterEquip(s *model.Player, msg *alg.GameMsg) {
 	defer g.send(s, msg.PacketId, rsp)
 }
 
+func levelMaterialCosts(ids []string, nums []int64) (map[uint32]int64, int32, bool) {
+	if len(nums) > len(ids) {
+		return nil, 0, false
+	}
+	costs := make(map[uint32]int64)
+	var exp int64
+	for i, n := range nums {
+		if n == 0 {
+			continue
+		}
+		id := alg.S2U32(ids[i])
+		unit := int64(constant.ItemAddExp[id])
+		if n < 0 || unit == 0 || n > (math.MaxInt32-exp)/unit {
+			return nil, 0, false
+		}
+		costs[id] += n
+		exp += n * unit
+	}
+	if gold := exp / 50; gold > 0 {
+		costs[constant.CurrencyGold] += gold
+	}
+	return costs, int32(exp), exp > 0
+}
+
 func (g *Game) CharacterLevelUp(s *model.Player, msg *alg.GameMsg) {
 	req := msg.Body.(*proto.CharacterLevelUpReq)
-	rsp := &proto.CharacterLevelUpRsp{
-		Status: proto.StatusCode_StatusCode_Ok,
-		CharId: req.CharId,
-		Level:  0,
-		Exp:    0,
-	}
-	defer func() {
-		g.send(s, msg.PacketId, rsp)
-		g.SceneActionCharacterUpdate(s, proto.SceneActionType_SceneActionType_UpdateCharacterLv, req.CharId)
-	}()
-	characterInfo := s.GetCharacterModel().GetCharacterInfo(req.CharId)
-	if characterInfo == nil {
-		rsp.Status = proto.StatusCode_StatusCode_CharacterPlaced
-		log.Game.Warnf("保存角色升级失败,角色%v不存在", req.CharId)
+	rsp := &proto.CharacterLevelUpRsp{Status: proto.StatusCode_StatusCode_BadReq, CharId: req.CharId}
+	if g.mpReplay(s, msg, rsp) {
 		return
 	}
-	// 申请事务
-	tx, err := s.GetItemModel().Begin()
-	if err != nil {
-		rsp.Status = proto.StatusCode_StatusCode_ItemNotEnough
-		log.Game.Errorf("玩家:%v申请背包事务失败:%s", s.UserId, err.Error())
+	defer g.mpActionReply(s, msg, rsp)
+	ids := gdconf.GetGlobalConfigConfigure(constant.CharacterLevelUpNeedItem)
+	if ids == nil {
 		return
 	}
-	// 物品消耗
-	itemList := gdconf.GetGlobalConfigConfigure(constant.CharacterLevelUpNeedItem)
-	itemExp := uint32(0)
-	for index, num := range req.Nums {
-		itemId := alg.S2U32(itemList.Values[index])
-		if tx.DelBaseItem(itemId, num).Error != nil {
-			tx.Rollback()
-			rsp.Status = proto.StatusCode_StatusCode_ExploreNumLimit
-			log.Game.Errorf("玩家:%v扣除背包物品失败:%s", s.UserId, tx.Error.Error())
-			return
+	costs, gain, ok := levelMaterialCosts(ids.Values, req.Nums)
+	if !ok {
+		return
+	}
+	var changed []*proto.ItemDetail
+	_, changed, rsp.Status = s.WorldRewardSnapshot(func(p *model.Player) ([]*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
+		c := p.GetCharacterModel().GetCharacterInfo(req.CharId)
+		conf := gdconf.GetCharacterAll(req.CharId)
+		if c == nil || conf == nil || conf.CharacterInfo == nil {
+			return nil, nil, proto.StatusCode_StatusCode_CharacterPlaced
 		}
-		itemExp += constant.ItemAddExp[itemId] * uint32(num)
+		c.UpMaxLevel()
+		if c.Level >= c.MaxLevel || c.Exp > uint32(math.MaxInt32-gain) {
+			return nil, nil, proto.StatusCode_StatusCode_BadReq
+		}
+		growth := conf.CharacterInfo.GetGrowthLevelID()
+		if gdconf.GetCharacterLevelMap(growth)[c.Level] == nil {
+			return nil, nil, proto.StatusCode_StatusCode_CfgNotFound
+		}
+		level, exp := gdconf.AddCharacterExp(growth, int32(c.Exp)+gain, c.Level, c.MaxLevel)
+		return p.LifeTransaction(costs, nil, func() { c.Level, c.Exp = level, exp })
+	})
+	if rsp.Status == proto.StatusCode_StatusCode_Ok {
+		c := s.GetCharacterModel().GetCharacterInfo(req.CharId)
+		rsp.Level, rsp.Exp = c.Level, c.Exp
+		g.PackNoticeByItems(s, changed)
+		g.SceneActionCharacterUpdate(s, proto.SceneActionType_SceneActionType_UpdateCharacterLv, req.CharId)
 	}
-	level, exp := gdconf.AddCharacterExp(
-		gdconf.GetCharacterAll(characterInfo.CharacterId).CharacterInfo.GetGrowthLevelID(),
-		int32(characterInfo.Exp+itemExp),
-		characterInfo.Level,
-		characterInfo.MaxLevel,
-	)
-	if tx.DelBaseItem(constant.CurrencyGold, int64(itemExp/50)).Error != nil {
-		tx.Rollback()
-		rsp.Status = proto.StatusCode_StatusCode_ExploreNumLimit
-		log.Game.Errorf("玩家:%v扣除金币失败:%s", s.UserId, tx.Error.Error())
-		return
-	}
-	// 给予经验
-	characterInfo.Level = level
-	characterInfo.Exp = exp
-
-	// 提交事务
-	tx.Commit()
-	g.send(s, 0, tx.PackNotice)
-
-	rsp.Level = characterInfo.Level
-	rsp.Exp = characterInfo.Exp
 }
 
 func (g *Game) CharacterLevelBreak(s *model.Player, msg *alg.GameMsg) {
 	req := msg.Body.(*proto.CharacterLevelBreakReq)
-	rsp := &proto.CharacterLevelBreakRsp{
-		Status:   proto.StatusCode_StatusCode_Ok,
-		CharId:   req.CharId,
-		Level:    0,
-		Exp:      0,
-		MaxLevel: 0,
-	}
-	defer func() {
-		g.send(s, msg.PacketId, rsp)
-		g.SceneActionCharacterUpdate(s, proto.SceneActionType_SceneActionType_UpdateCharacterBreakLv, req.CharId)
-	}()
-	characterInfo := s.GetCharacterModel().GetCharacterInfo(req.CharId)
-	if characterInfo == nil {
-		rsp.Status = proto.StatusCode_StatusCode_CharacterPlaced
-		log.Game.Warnf("保存角色升级失败,角色%v不存在", req.CharId)
+	rsp := &proto.CharacterLevelBreakRsp{Status: proto.StatusCode_StatusCode_BadReq, CharId: req.CharId}
+	if g.mpReplay(s, msg, rsp) {
 		return
 	}
-	conf := gdconf.GetCharacterAll(characterInfo.CharacterId)
-	if len(conf.LevelRules) < int(characterInfo.BreakLevel) {
-		rsp.Status = proto.StatusCode_StatusCode_CharacterPlaced
-		return
-	}
-	// 申请事务
-	tx, err := s.GetItemModel().Begin()
-	if err != nil {
-		rsp.Status = proto.StatusCode_StatusCode_ItemNotEnough
-		log.Game.Errorf("玩家:%v申请背包事务失败:%s", s.UserId, err.Error())
-		return
-	}
-	for _, itemInfo := range conf.LevelRules[int(characterInfo.BreakLevel)].RuleNeedItem {
-		if tx.DelBaseItem(uint32(itemInfo.NeedItemID), int64(itemInfo.NeedItemCount)).Error != nil {
-			tx.Rollback()
-			rsp.Status = proto.StatusCode_StatusCode_ExploreNumLimit
-			log.Game.Errorf("玩家:%v扣除背包物品失败:%s", s.UserId, tx.Error.Error())
-			return
+	defer g.mpActionReply(s, msg, rsp)
+	var changed []*proto.ItemDetail
+	_, changed, rsp.Status = s.WorldRewardSnapshot(func(p *model.Player) ([]*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
+		c := p.GetCharacterModel().GetCharacterInfo(req.CharId)
+		conf := gdconf.GetCharacterAll(req.CharId)
+		if c == nil || conf == nil {
+			return nil, nil, proto.StatusCode_StatusCode_CharacterPlaced
 		}
+		c.UpMaxLevel()
+		if int(c.BreakLevel) >= len(conf.LevelRules) || c.Level != c.MaxLevel {
+			return nil, nil, proto.StatusCode_StatusCode_BadReq
+		}
+		rule := conf.LevelRules[c.BreakLevel]
+		if uint32(rule.GetTopLevel()) != c.MaxLevel || uint32(rule.GetTopMaxLevel()) <= c.MaxLevel {
+			return nil, nil, proto.StatusCode_StatusCode_BadReq
+		}
+		costs := make(map[uint32]int64)
+		for _, need := range rule.RuleNeedItem {
+			if need.GetNeedItemID() <= 0 || need.GetNeedItemCount() <= 0 {
+				return nil, nil, proto.StatusCode_StatusCode_CfgNotFound
+			}
+			costs[uint32(need.NeedItemID)] += int64(need.NeedItemCount)
+		}
+		return p.LifeTransaction(costs, nil, func() { c.BreakLevel++; c.MaxLevel = uint32(rule.GetTopMaxLevel()) })
+	})
+	if rsp.Status == proto.StatusCode_StatusCode_Ok {
+		c := s.GetCharacterModel().GetCharacterInfo(req.CharId)
+		rsp.Level, rsp.Exp, rsp.MaxLevel = c.Level, c.Exp, c.MaxLevel
+		g.PackNoticeByItems(s, changed)
+		g.SceneActionCharacterUpdate(s, proto.SceneActionType_SceneActionType_UpdateCharacterBreakLv, req.CharId)
 	}
-	tx.Commit()
-	g.send(s, 0, tx.PackNotice)
-
-	characterInfo.BreakLevel++
-	characterInfo.UpMaxLevel()
-	rsp.MaxLevel = characterInfo.MaxLevel
-	rsp.Level = characterInfo.Level
-	rsp.Exp = characterInfo.Exp
 }
 
 func (g *Game) OutfitPresetUpdate(s *model.Player, msg *alg.GameMsg) {

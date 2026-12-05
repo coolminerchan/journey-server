@@ -5,8 +5,8 @@ import { setTimeout as delay } from 'node:timers/promises'
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 const configKey = value => resolve(value).toLowerCase()
-const allowed = new Set([101,102,104,108,109,110,114,119,126])
-const mailItems = new Set([...allowed, ...[101, 170, 171, 172, 180, 181, 182, 190, 191, 192, 205, 206, 250, 251, 252, 260, 270, 271, 272, 280, 1000, 1001, 1002, 1003, 1010, 1011, 1012, 1013, 1020, 1021, 1022, 1023, 1030, 1031, 1032, 1033, 1101, 1102, 1103, 1104, 1201, 1202, 1203, 1204, 31101, 31102, 31103, 31104, 31201, 31202, 31203, 31204, 31301, 31302, 32101, 32102, 32103, 32201, 32202, 32203, 32204, 33102, 33103, 33104, 33201, 33202, 33203, 33204, 34101, 34102, 34103, 34104, 34105, 34201, 34202, 34203, 34301, 34302, 34303, 34304, 5000001, 5000002, 5000003, 5000004, 5000005, 5000006, 5000007, 5000008, 5000009, 5000010, 5000011, 5000012, 5000013, 5000014, 5000015]])
+const allowed = new Set([101,102,104,108,109,110,114,119,126,134,6044])
+const mailItems = new Set([...allowed, ...[101, 170, 171, 172, 180, 181, 182, 190, 191, 192, 205, 206, 250, 251, 252, 260, 270, 271, 272, 280, 1000, 1001, 1002, 1003, 1010, 1011, 1012, 1013, 1020, 1021, 1022, 1023, 1030, 1031, 1032, 1033, 1101, 1102, 1103, 1104, 1201, 1202, 1203, 1204, 31101, 31102, 31103, 31104, 31201, 31202, 31302, 32101, 32102, 32103, 32201, 32202, 32204, 33102, 33103, 33104, 33202, 33203, 33204, 34101, 34102, 34103, 34104, 34105, 34202, 34203, 34301, 34302, 34304, 5000001, 5000002, 5000003, 5000004, 5000005, 5000006, 5000007, 5000008, 5000009, 5000010, 5000011, 5000012, 5000013, 5000014, 5000015]])
 async function jsonFile(file, maximum = 1024 * 1024) {
   const s = await lstat(file)
   if (!s.isFile() || s.isSymbolicLink() || s.size > maximum) throw new Error('邮件记录文件无效')
@@ -93,6 +93,11 @@ export class ServerMail {
     if (!Number.isSafeInteger(id) || id <= 0 || id > 0xffffffff) throw new Error('请选择有效的玩家 UID')
     if (digest !== null && !/^[a-f0-9]{64}$/.test(digest)) throw new Error('请先预览本次补领')
     return this.request(cur, digest === null ? 'wardrobe-preview' : 'wardrobe-apply', { uid:id, wardrobe_sha256:digest || '' })
+  }
+  async wardrobeAll(context) {
+    const result = await this.request(this.active(context), 'wardrobe-all')
+    if (!Number.isSafeInteger(result.accounts) || result.accounts < 0) throw new Error('服饰补领回执无效')
+    return result
   }
   async state(context, page = 0) {
     if (!Number.isSafeInteger(page) || page < 0) throw new Error('待办页码无效')

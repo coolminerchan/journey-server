@@ -6,6 +6,7 @@ import (
 	"gucooing/lolo/pkg/log"
 	"gucooing/lolo/protocol/proto"
 	"sort"
+	"time"
 )
 
 type CharacterModel struct {
@@ -119,15 +120,27 @@ func (c *CharacterModel) GetCharacterInfo(characterId uint32) *CharacterInfo {
 }
 
 func (s *Player) AddCharacter(characterId uint32) *CharacterInfo {
+	return s.addCharacter(characterId, false)
+}
+
+func (s *Player) addCharacter(characterId uint32, fromDraw bool) *CharacterInfo {
 	list := s.GetCharacterModel().GetCharacterMap()
 	if list == nil {
 		return nil
 	}
 	conf := gdconf.GetCharacterAll(characterId)
-	if conf == nil ||
-		!conf.CharacterInfo.IsShow {
+	if conf == nil || conf.CharacterInfo == nil {
 		log.Game.Warnf("尝试添加不存在的角色:%v", characterId)
 		return nil
+	}
+	if !conf.CharacterInfo.IsShow {
+		if !fromDraw {
+			return nil
+		}
+		opening, err := time.ParseInLocation("2006-01-02 15:04:05", conf.CharacterInfo.OpeningTime, time.FixedZone("UTC+8", 8*60*60))
+		if err != nil || time.Now().Before(opening) {
+			return nil
+		}
 	}
 	if characterInfo, ok := list[characterId]; ok {
 		characterInfo.IsNew = false
@@ -176,16 +189,35 @@ func (c *CharacterModel) GetAllPbCharacter() []*proto.Character {
 
 func (c *CharacterInfo) UpMaxLevel() {
 	conf := gdconf.GetCharacterAll(c.CharacterId)
-	if c.BreakLevel < 1 ||
-		len(conf.LevelRules) < int(c.BreakLevel) {
-		c.MaxLevel = 20
+	if conf == nil || len(conf.LevelRules) == 0 {
 		return
 	}
-	levelRule := conf.LevelRules[c.BreakLevel-1]
-	c.MaxLevel = uint32(levelRule.GetTopMaxLevel())
+	c.reconcileLevelCap(conf)
+}
+
+// Older exports include level and cap but omit the breakthrough stage.
+// Reconcile against the configured caps without granting the next breakthrough.
+func (c *CharacterInfo) reconcileLevelCap(conf *gdconf.CharacterAllInfo) {
+	if len(conf.LevelRules) == 0 {
+		return
+	}
+	minimum := min(c.BreakLevel, uint32(len(conf.LevelRules)))
+	var stage uint32
+	observed := max(c.Level, c.MaxLevel)
+	cap := uint32(conf.LevelRules[0].GetTopLevel())
+	for i, rule := range conf.LevelRules {
+		if uint32(i) >= minimum && cap >= observed {
+			break
+		}
+		cap = uint32(rule.GetTopMaxLevel())
+		stage = uint32(i + 1)
+	}
+	c.BreakLevel = stage
+	c.MaxLevel = max(observed, cap)
 }
 
 func (c *CharacterInfo) Character() *proto.Character {
+	c.UpMaxLevel()
 	pbInfo := &proto.Character{
 		CharacterId:               c.CharacterId,
 		Level:                     c.Level,

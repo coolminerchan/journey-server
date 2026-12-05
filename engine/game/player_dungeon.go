@@ -74,7 +74,8 @@ func (g *Game) enterDungeon(s *model.Player, req *proto.DungeonEnterReq, repeat 
 	if cfg == nil || scene == nil || len(scene.Info.GetBorn()) == 0 {
 		return rsp
 	}
-	if !s.CanEnterDungeon(parent, req.DungeonId) {
+	key := resourceDungeonKey(req.DungeonId)
+	if (key != 0 && (repeat || s.PendingResourceKey != key)) || (key == 0 && !s.CanEnterDungeon(parent, req.DungeonId)) {
 		rsp.Status = proto.StatusCode_StatusCode_DungeonUnlock
 		return rsp
 	}
@@ -83,7 +84,7 @@ func (g *Game) enterDungeon(s *model.Player, req *proto.DungeonEnterReq, repeat 
 		rsp.Status = proto.StatusCode_StatusCode_PlayerLevelLimit
 		return rsp
 	}
-	if req.CostItemId != 0 && req.CostItemId != uint32(cfg.ItemID) {
+	if req.CostItemId != 0 && req.CostItemId != uint32(cfg.ItemID) && req.CostItemId != key {
 		rsp.Status = proto.StatusCode_StatusCode_BadReq
 		return rsp
 	}
@@ -120,35 +121,45 @@ func (g *Game) enterDungeon(s *model.Player, req *proto.DungeonEnterReq, repeat 
 		}
 	}
 	info := s.GetDungeonModel().EnsureDungeonInScene(parent, req.DungeonId)
-	if !cfg.CanRePlay && info.FinishTimes > 0 && !model.FullAccess() {
+	if key == 0 && !cfg.CanRePlay && info.FinishTimes > 0 && !model.FullAccess() {
 		rsp.Status = proto.StatusCode_StatusCode_DungeonCantReward
 		return rsp
 	}
+	teamInfo := model.TeamInfo{Char1: req.Char1, Char2: req.Char2, Char3: req.Char3}
+	begin := func(p *model.Player) {
+		row := p.GetDungeonModel().EnsureDungeonInScene(parent, req.DungeonId)
+		row.Pos, row.Rot, row.TeamInfo = req.Pos, req.Rot, teamInfo
+		row.RunStartedAt, row.RunEnded, row.TreasureBoxes = 0, false, nil
+		p.EnterDungeonRun(req.DungeonId, parent, time.Now())
+		p.DungeonRun.FeePaid = cfg.NewConsumptionMode == 1 || key != 0
+	}
 	var entryChanges []*proto.ItemDetail
-	if cfg.NewConsumptionMode == 1 {
-		costs, err := dungeonFee(cfg)
-		if err != nil {
-			return rsp
-		}
-		_, entryChanges, rsp.Status = s.GameplayTransaction(costs, nil, nil, func() {})
+	if key != 0 {
+		_, entryChanges, rsp.Status = s.WorldRewardSnapshot(func(p *model.Player) ([]*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
+			return p.LifeTransaction(map[uint32]int64{key: 1}, nil, func() { p.PendingResourceKey = 0; begin(p) })
+		})
 		if rsp.Status != 1 {
 			return rsp
 		}
+	} else {
+		if cfg.NewConsumptionMode == 1 {
+			costs, err := dungeonFee(cfg)
+			if err != nil {
+				return rsp
+			}
+			_, entryChanges, rsp.Status = s.GameplayTransaction(costs, nil, nil, func() {})
+			if rsp.Status != 1 {
+				return rsp
+			}
+		}
+		begin(s)
 	}
-	info.Pos = req.Pos
-	info.Rot = req.Rot
-	info.TeamInfo = model.TeamInfo{Char1: req.Char1, Char2: req.Char2, Char3: req.Char3}
-	info.RunStartedAt = 0
-	info.RunEnded = false
-	info.TreasureBoxes = nil
+	info = s.GetDungeonModel().EnsureDungeonInScene(parent, req.DungeonId)
+	info.RunStartedAt, info.RunEnded = 0, false
 	boxes := info.GetTreasureBoxes()
 	pos, rot := gdconf.GetSceneInfoRandomBorn(scene.Info.GetBorn())
 	newScene := &model.SceneDungeon{ScenePlayerInfo: model.NewScenePlayerInfo(s, new(uint32), &info.TeamInfo, gdconf.ConfigVector3ToProtoVector3(pos), gdconf.ConfigVector4ToProtoVector3(rot)), Info: info}
 	s.CancelFishing()
-	s.EnterDungeonRun(req.DungeonId, parent, time.Now())
-	if cfg.NewConsumptionMode == 1 {
-		s.DungeonRun.FeePaid = true
-	}
 	if repeat {
 		sp.CurScene = newScene
 	} else {

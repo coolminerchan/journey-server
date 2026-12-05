@@ -236,7 +236,7 @@ func (g *Game) BossRushAction(s *model.Player, msg *alg.GameMsg) {
 			if rec.Phase != "fighting" || len(stage.Teams) == 0 {
 				return nil, nil, proto.StatusCode_StatusCode_ChallengeNotStart
 			}
-			if stage.TotalDamageHp > rule.MaxHP || v.TotalDamageHp > rule.MaxHP {
+			if stage.TotalDamageHp > rule.MaxHP || (v.TotalDamageHp > rule.MaxHP && !finishedBossCheckpoint(rec.Checkpoint, v.BattleInfo)) {
 				return nil, nil, bad
 			}
 			if cp := v.BattleInfo; cp != nil {
@@ -295,6 +295,29 @@ func (g *Game) BossRushAction(s *model.Player, msg *alg.GameMsg) {
 		*status = code
 	}
 }
+// Reconcile a finishing hit only when the same previously recorded monsters have fallen.
+func finishedBossCheckpoint(previous, final *proto.BossRushStageBattleInfo) bool {
+	if previous == nil || final == nil || previous.StageIndex != final.StageIndex || len(previous.Monsters) == 0 || len(previous.Monsters) != len(final.Monsters) {
+		return false
+	}
+	known := make(map[uint32]bool, len(previous.Monsters))
+	wasAlive := false
+	for _, m := range previous.Monsters {
+		if m.GetMonsterId() == 0 || known[m.MonsterId] {
+			return false
+		}
+		known[m.MonsterId] = true
+		wasAlive = wasAlive || m.RemainHp > 0
+	}
+	for _, m := range final.Monsters {
+		if m == nil || !known[m.MonsterId] || m.RemainHp != 0 {
+			return false
+		}
+		delete(known, m.MonsterId)
+	}
+	return wasAlive
+}
+
 func bossDigest(req *proto.BossRushLeaveStageReq) string {
 	raw, _ := pb.MarshalOptions{Deterministic: true}.Marshal(req)
 	sum := sha256.Sum256(raw)

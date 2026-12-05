@@ -331,7 +331,7 @@ func (c *GachaCtx) RunWithProgress(progress func(*Player) proto.StatusCode) erro
 		if old := shadow.GetItemModel().GetItemBaseInfo(id); old != nil && old.Num > math.MaxInt64-num {
 			return nil, gachaFailure(proto.StatusCode_StatusCode_GachaCardRewardFail)
 		}
-		item := shadow.AddAllTypeItem(id, num)
+		item := shadow.addInventoryItem(id, num, true)
 		if item == nil || item.EBagItemTag == nil {
 			return nil, gachaFailure(proto.StatusCode_StatusCode_GachaCardRewardFail)
 		}
