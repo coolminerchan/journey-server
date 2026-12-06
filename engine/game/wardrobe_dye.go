@@ -41,21 +41,56 @@ func (g *Game) dyeChange(s *model.Player, change func(*model.Player) ([]*proto.I
 	return items, code
 }
 
+func dyeOutfitArgument(req *proto.GenericGameAReq) (uint32, bool) {
+	if len(req.Params) != 1 || len(req.ParamMap) != 0 || req.Params[0] == nil {
+		return 0, false
+	}
+	arg := req.Params[0]
+	if (arg.ParamType != proto.CommonParamType_CommonParamType_None && arg.ParamType != proto.CommonParamType_CommonParamType_Int) ||
+		arg.IntValue <= 0 || arg.IntValue > math.MaxUint32 || arg.BoolValue || arg.StringValue != "" || arg.FloatValue != 0 || arg.DoubleValue != 0 {
+		return 0, false
+	}
+	return uint32(arg.IntValue), true
+}
+
+// The refresh button sends the outfit ID, then reselects the same dye. Keep
+// the new picture stable for that follow-up and for replayed requests.
+func (g *Game) resetDyePalette(s *model.Player, msg *alg.GameMsg, req *proto.GenericGameAReq) {
+	rsp := &proto.GenericGameARsp{Status: proto.StatusCode_StatusCode_BadReq, GenericMsgId: req.GenericMsgId}
+	g.runRewardRequest(s, msg, rsp, func() {
+		id, ok := dyeOutfitArgument(req)
+		if !ok {
+			return
+		}
+		_, rsp.Status = g.dyeChange(s, func(p *model.Player) ([]*proto.ItemDetail, proto.StatusCode) {
+			d := p.Wardrobe
+			if d == nil || d.Outfit != id || p.OwnedDyeOutfit(id) == nil || d.Picture < 1 || d.Picture > 4 {
+				return nil, proto.StatusCode_StatusCode_NotDye
+			}
+			row := gdconf.DyeItem(d.Dye)
+			if row == nil || row.NewDyeType != 0 {
+				return nil, proto.StatusCode_StatusCode_RandomDyeStuffNotRandomColor
+			}
+			if stock := p.GetItemModel().GetItemBaseInfo(d.Dye); stock == nil || stock.Num <= 0 {
+				return nil, proto.StatusCode_StatusCode_ItemNotEnough
+			}
+			d.Picture = 1 + (d.Picture+rand.Uint32N(3))%4
+			return nil, proto.StatusCode_StatusCode_Ok
+		})
+	})
+}
+
 // The paid button sends the outfit ID only. Its callback selects the next
 // slot in order. An existing, unactivated slot uses OutfitDyeUnlockIndex.
 func (g *Game) buyDyeScheme(s *model.Player, msg *alg.GameMsg, req *proto.GenericGameAReq) {
 	rsp := &proto.GenericGameARsp{Status: proto.StatusCode_StatusCode_BadReq, GenericMsgId: req.GenericMsgId}
 	g.runRewardRequest(s, msg, rsp, func() {
-		if len(req.Params) != 1 || len(req.ParamMap) != 0 || req.Params[0] == nil {
-			return
-		}
-		arg := req.Params[0]
-		if (arg.ParamType != proto.CommonParamType_CommonParamType_None && arg.ParamType != proto.CommonParamType_CommonParamType_Int) ||
-			arg.IntValue <= 0 || arg.IntValue > math.MaxUint32 || arg.BoolValue || arg.StringValue != "" || arg.FloatValue != 0 || arg.DoubleValue != 0 {
+		id, ok := dyeOutfitArgument(req)
+		if !ok {
 			return
 		}
 		_, rsp.Status = g.dyeChange(s, func(p *model.Player) ([]*proto.ItemDetail, proto.StatusCode) {
-			f := p.OwnedDyeOutfit(uint32(arg.IntValue))
+			f := p.OwnedDyeOutfit(id)
 			if f == nil || !f.GetDyeScheme(0).GetUnlocked() {
 				return nil, proto.StatusCode_StatusCode_NotDye
 			}
@@ -235,7 +270,8 @@ func (g *Game) OutfitDye(s *model.Player, msg *alg.GameMsg) {
 				costs[id] += n
 				color = pb.Clone(c).(*proto.PosColor)
 			case cfg.NewDyeType != 0:
-				if req.AddRateColorIndex != 0 {
+				// The client selects swatch 1 for a single-color dye. Older callers omit it.
+				if req.AddRateColorIndex != 0 && !(cfg.NewDyeType == 1 && req.AddRateColorIndex == 1) {
 					return nil, 3
 				}
 				color = &proto.PosColor{Red: uint32(cfg.ColorR), Green: uint32(cfg.ColorG), Blue: uint32(cfg.ColorB)}

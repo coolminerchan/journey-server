@@ -69,60 +69,16 @@ func (g *Game) FriendAdd(s *model.Player, msg *alg.GameMsg) {
 		rsp.Status = proto.StatusCode_StatusCode_BadReq
 		return
 	}
-	// Either player's block prevents new applications.
-	if ok, err := db.FriendPairBlocked(s.UserId, req.PlayerId); err != nil {
-		rsp.Status = proto.StatusCode_StatusCode_SysErr
-		log.Game.Warnf("UserId:%v db.IsUserBlack:%v", s.UserId, err)
-		return
-	} else if ok {
-		rsp.Status = proto.StatusCode_StatusCode_FriendBlack
-		return
-	}
-	// 判断是否存在好友关系
-	if conn, err := db.GetIsFiend(s.UserId, req.PlayerId); err != nil {
-		rsp.Status = proto.StatusCode_StatusCode_SysErr
-		log.Game.Warnf("UserId:%v db.GetIsFiend:%v", s.UserId, err)
-		return
-	} else if conn != 0 {
-		rsp.Status = proto.StatusCode_StatusCode_FriendAddFail
-		return
-	}
-	// 判断是否已经申请
-	if conn, err := db.GetIsFriendApply(req.PlayerId, s.UserId); err != nil {
-		rsp.Status = proto.StatusCode_StatusCode_SysErr
-		log.Game.Warnf("UserId:%v db.GetIsFriendApply:%v", s.UserId, err)
-		return
-	} else if conn != 0 {
-		// 直接同意好友申请
-		err = db.FriendHandleApply(s.UserId, req.PlayerId, true)
-		if err != nil {
-			rsp.Status = proto.StatusCode_StatusCode_FriendAddFail
-			log.Game.Warnf("UserId:%v db.FriendHandleApply:%v", s.UserId, err)
-			return
-		}
-		if friend := g.GetUser(req.PlayerId); friend != nil {
-			g.send(friend, 0, &proto.FriendHandleNotice{
-				Status:         proto.StatusCode_StatusCode_Ok,
-				Type:           proto.FriendHandleType_FriendHandleType_Add,
-				TargetPlayerId: s.UserId,
-			})
-		}
-		return
-	}
-	// 都没有就写入申请请求
-	err := db.CreateFriendApply(s.UserId, req.PlayerId)
+	status, notice, err := db.ApplyFriend(s.UserId, req.PlayerId)
+	rsp.Status = status
 	if err != nil {
-		rsp.Status = proto.StatusCode_StatusCode_FriendAddFail
-		log.Game.Warnf("UserId:%v db.CreateFriendApply:%v", s.UserId, err)
+		log.Game.Warnf("FriendAdd: %v", err)
 		return
 	}
-	// 如果在线通知对方
-	if friend := g.GetUser(req.PlayerId); friend != nil {
-		g.send(friend, 0, &proto.FriendHandleNotice{
-			Status:         proto.StatusCode_StatusCode_Ok,
-			Type:           proto.FriendHandleType_FriendHandleType_Apply,
-			TargetPlayerId: s.UserId,
-		})
+	if status == proto.StatusCode_StatusCode_Ok {
+		if friend := g.GetUser(req.PlayerId); friend != nil {
+			g.send(friend, 0, &proto.FriendHandleNotice{Status: status, Type: notice, TargetPlayerId: s.UserId})
+		}
 	}
 }
 
@@ -271,11 +227,13 @@ func (g *Game) FriendSearch(s *model.Player, msg *alg.GameMsg) {
 				rsp.Data, rsp.FriendStatus = contact.Info, status
 				return
 			}
-			if archived := model.ArchivedGardenBrief(ref); archived != nil {
-				rsp.Data = archived
-				return
-			}
 			userId = g.resolvePlayerLabel(ref)
+			if archived := model.ArchivedGardenBrief(ref); archived != nil {
+				if _, ok := db.GetGameBasic(userId); !ok {
+					rsp.Data = archived
+					return
+				}
+			}
 		}
 	} else {
 		var err error

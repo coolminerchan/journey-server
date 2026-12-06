@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 // 好友配置表
@@ -50,68 +51,102 @@ func GetAllFriendByStatus(userId uint32, status proto.FriendStatus) ([]*OFFriend
 	return list, err
 }
 
-/*
-判断是否已有好友关系
-requestUserId - 发起人
-recipientId - 接收人
-*/
-func GetIsFriendApply(requestUserId, recipientId uint32) (int64, error) {
+func GetIsFriendApply(sender, recipient uint32) (int64, error) {
 	var count int64
-	err := db.Model(&OFFriend{}).Where("user_id = ? AND friend_id = ?", requestUserId, recipientId).Count(&count).Error
+	err := db.Model(&OFFriend{}).Where("user_id=? AND friend_id=? AND status=?", sender, recipient, proto.FriendStatus_FriendStatus_Apply).Count(&count).Error
 	return count, err
 }
 
-/*
-创建好友申请
-requestUserId - 发起人
-recipientId - 接收人
-*/
-func CreateFriendApply(requestUserId, recipientId uint32) error {
-	return db.Create(&OFFriend{
-		UserId:   requestUserId,
-		FriendId: recipientId,
-		Status:   proto.FriendStatus_FriendStatus_Apply,
-	}).Error
+func CreateFriendApply(sender, recipient uint32) error {
+	return db.Create(&OFFriend{UserId: sender, FriendId: recipient, Status: proto.FriendStatus_FriendStatus_Apply}).Error
 }
 
-/*
-被申请玩家处理好友申请
-requestUserId - 发起人
-recipientId - 接收人
-*/
-func FriendHandleApply(recipientId, requestUserId uint32, isAgree bool) error {
-	return db.Transaction(func(tx *gorm.DB) error {
-		// 获取是否存在该申请
-		request := &OFFriend{}
-		err := tx.
-			Where("user_id = ? AND friend_id = ? AND status = ?", requestUserId, recipientId, proto.FriendStatus_FriendStatus_Apply).
-			First(&request).Error
+// ApplyFriend records the request even when the recipient is offline. Only a
+// pending request in the opposite direction constitutes reciprocal consent.
+func ApplyFriend(sender, recipient uint32) (proto.StatusCode, proto.FriendHandleType, error) {
+	status := proto.StatusCode_StatusCode_Ok
+	notice := proto.FriendHandleType_FriendHandleType_Apply
+	err := db.Transaction(func(tx *gorm.DB) error {
+		var registered int64
+		if err := tx.Model(&OFGameBasic{}).Where("user_id = ?", recipient).Count(&registered).Error; err != nil {
+			return err
+		}
+		if registered == 0 {
+			status = proto.StatusCode_StatusCode_FriendNotExist
+			return nil
+		}
+		blocked, err := friendPairBlocked(tx, sender, recipient)
 		if err != nil {
 			return err
 		}
-		if isAgree {
-			var blocked int64
-			if err := tx.Model(&OFFriendBlack{}).Where("(user_id=? AND black_id=?) OR (user_id=? AND black_id=?)", requestUserId, recipientId, recipientId, requestUserId).Count(&blocked).Error; err != nil {
-				return err
-			}
-			if blocked > 0 {
-				return errors.New("friendship is blocked")
-			}
-			// 同意好友
-			request.Status = proto.FriendStatus_FriendStatus_Friend
-			if err := tx.Save(request).Error; err != nil {
-				return err
-			}
-			if err := tx.Create(&OFFriend{
-				UserId:   request.FriendId,
-				FriendId: request.UserId,
-				Status:   proto.FriendStatus_FriendStatus_Friend,
-			}).Error; err != nil {
-				return err
-			}
+		if blocked {
+			status = proto.StatusCode_StatusCode_FriendBlack
 			return nil
 		}
-		return tx.Delete(request).Error
+
+		var rows []OFFriend
+		if err := tx.Where("(user_id=? AND friend_id=?) OR (user_id=? AND friend_id=?)", sender, recipient, recipient, sender).Find(&rows).Error; err != nil {
+			return err
+		}
+		var outgoing, incoming proto.FriendStatus
+		for _, row := range rows {
+			if row.UserId == sender {
+				outgoing = row.Status
+			} else {
+				incoming = row.Status
+			}
+		}
+		switch {
+		case outgoing == proto.FriendStatus_FriendStatus_Friend:
+			status = proto.StatusCode_StatusCode_FriendExist
+		case incoming == proto.FriendStatus_FriendStatus_Apply:
+			notice = proto.FriendHandleType_FriendHandleType_Add
+			return acceptFriendPair(tx, sender, recipient)
+		case outgoing == proto.FriendStatus_FriendStatus_Apply:
+			status = proto.StatusCode_StatusCode_FriendApplyExist
+		default:
+			return saveFriendStatus(tx, sender, recipient, proto.FriendStatus_FriendStatus_Apply)
+		}
+		return nil
+	})
+	if err != nil {
+		status = proto.StatusCode_StatusCode_SysErr
+	}
+	return status, notice, err
+}
+
+func saveFriendStatus(tx *gorm.DB, user, friend uint32, status proto.FriendStatus) error {
+	return tx.Clauses(clause.OnConflict{
+		Columns:   []clause.Column{{Name: "user_id"}, {Name: "friend_id"}},
+		DoUpdates: clause.AssignmentColumns([]string{"status", "updated_at"}),
+	}).Create(&OFFriend{UserId: user, FriendId: friend, Status: status}).Error
+}
+
+func acceptFriendPair(tx *gorm.DB, recipient, sender uint32) error {
+	if err := saveFriendStatus(tx, sender, recipient, proto.FriendStatus_FriendStatus_Friend); err != nil {
+		return err
+	}
+	return saveFriendStatus(tx, recipient, sender, proto.FriendStatus_FriendStatus_Friend)
+}
+
+func FriendHandleApply(recipientId, requestUserId uint32, isAgree bool) error {
+	return db.Transaction(func(tx *gorm.DB) error {
+		var request OFFriend
+		err := tx.Where("user_id = ? AND friend_id = ? AND status = ?", requestUserId, recipientId, proto.FriendStatus_FriendStatus_Apply).First(&request).Error
+		if err != nil {
+			return err
+		}
+		if !isAgree {
+			return tx.Delete(&request).Error
+		}
+		blocked, err := friendPairBlocked(tx, recipientId, requestUserId)
+		if err != nil {
+			return err
+		}
+		if blocked {
+			return errors.New("friendship is blocked")
+		}
+		return acceptFriendPair(tx, recipientId, requestUserId)
 	})
 }
 
@@ -191,8 +226,17 @@ func CreateFriendBlack(userId, blackId uint32, isRemove bool) error {
 }
 
 func FriendPairBlocked(a, b uint32) (bool, error) {
+	return friendPairBlocked(db, a, b)
+}
+
+func friendPairBlocked(tx *gorm.DB, a, b uint32) (bool, error) {
 	var n int64
-	err := db.Model(&OFFriendBlack{}).Where("(user_id=? AND black_id=?) OR (user_id=? AND black_id=?)", a, b, b, a).Count(&n).Error
+	err := tx.Model(&OFFriendBlack{}).Where("(user_id=? AND black_id=?) OR (user_id=? AND black_id=?)", a, b, b, a).Count(&n).Error
+	if err != nil || n != 0 {
+		return n != 0, err
+	}
+	// Some restored lists store the block as a relationship status.
+	err = tx.Model(&OFFriend{}).Where("status=? AND ((user_id=? AND friend_id=?) OR (user_id=? AND friend_id=?))", proto.FriendStatus_FriendStatus_Black, a, b, b, a).Count(&n).Error
 	return n != 0, err
 }
 
