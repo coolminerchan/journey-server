@@ -105,6 +105,12 @@ func (g *Game) SendChatMsg(s *model.Player, msg *alg.GameMsg) {
 			g.send(s, msg.PacketId, rsp)
 		}
 	}()
+	if handled, valid := g.studioPair(s, req.Text); handled {
+		if !valid {
+			rsp.Status = proto.StatusCode_StatusCode_BadReq
+		}
+		return
+	}
 	chatMsg := &db.OFChatMsg{
 		SendTime:   time.Now().UnixMilli(),
 		Text:       req.Text,

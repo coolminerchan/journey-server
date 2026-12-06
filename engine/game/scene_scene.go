@@ -33,7 +33,8 @@ type SceneInfo struct {
 // 场景中玩家对象
 
 type ScenePlayer struct {
-	likeLimit uint32 // atomic snapshot, published by the game loop
+	studioVisit uint64
+	likeLimit   uint32 // atomic snapshot, published by the game loop
 	*model.Player
 	// 基础信息
 	CurScene  PlayerSceneInterface // 当前所在场景

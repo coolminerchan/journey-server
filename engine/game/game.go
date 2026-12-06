@@ -26,6 +26,7 @@ import (
 )
 
 type Game struct {
+	studio              studioSessions
 	sandbagDirty        map[uint32]string
 	rankSeasonsCache    map[uint32]rankCacheEntry
 	loginInventories    map[*model.Player]*loginInventory
@@ -115,6 +116,7 @@ func NewGame(router *gin.Engine) *Game {
 		botCache:     cache.New[uint32, BotInterface](0),
 	}
 	g.newRouter()
+	router.POST("/dispatch/studio/v1", g.studioHTTP)
 	if publisher, err := onlineStatusFromEnvironment(); err != nil {
 		log.Game.Errorf("本地在线玩家视图未启用: %v", err)
 	} else {
@@ -384,6 +386,7 @@ func (g *Game) kickPlayer(player *model.Player) {
 		return
 	}
 	g.mpRemove(player.UserId, false)
+	g.studio.logout(player)
 	player.Online = false
 	// 退出世界
 	g.getWordInfo().killScenePlayer(player)

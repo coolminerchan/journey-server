@@ -19,6 +19,8 @@ import (
 )
 
 type ChannelInfo struct {
+	crews                map[uint32]*studioCrew
+	studio               studioRoom
 	chessTables          map[int64]*chessTable
 	publicFurnitureState plazaFurnitureState
 	plazaRequests        chan *plazaFurnitureRequest
@@ -210,6 +212,8 @@ func (c *ChannelInfo) addPlayer(scenePlayer *ScenePlayer) bool {
 		c.playerNum++
 	} else if previous != scenePlayer {
 		c.removePublicFurniture(previous)
+		c.dropStudio(previous.UserId)
+		previous.studioVisit = 0
 		// A new connection may arrive before the queued old leave. Peers must
 		// replace the avatar in leave/enter order, while the room count stays one.
 		c.serverSceneSync(&ServerSceneSyncCtx{ScenePlayer: previous, ActionType: proto.SceneActionType_SceneActionType_Leave})
@@ -248,6 +252,8 @@ func (c *ChannelInfo) delPlayer(scenePlayer *ScenePlayer) {
 	c.leaveChess(scenePlayer.UserId)
 	delete(list, scenePlayer.UserId)
 	c.removePublicFurniture(scenePlayer)
+	c.dropStudio(scenePlayer.UserId)
+	scenePlayer.studioVisit = 0
 	c.serverSceneSync(&ServerSceneSyncCtx{
 		ScenePlayer: scenePlayer,
 		ActionType:  proto.SceneActionType_SceneActionType_Leave,
@@ -517,7 +523,7 @@ func (c *ChannelInfo) gardenFurnitureSnapshot(playerID uint32) *proto.GardenFurn
 		Status:            proto.StatusCode_StatusCode_Ok,
 		PlayerId:          playerID,
 		FurniturePointNum: c.sceneGardenData.FurniturePoints(),
-		NewFurnitureList:  c.sceneGardenData.NewFurnitureList(),
+		NewFurnitureList:  c.studioList(),
 	}
 }
 
@@ -648,6 +654,7 @@ func (c *ChannelInfo) GetPbSceneData(scenePlayer *ScenePlayer) (info *proto.Scen
 	}
 	// 添加资源点
 	c.publicFurnitureState.appendSnapshot(info.SceneGardenData.OtherPlayerFurnitureInfoMap)
+	c.studioSnapshot(info.SceneGardenData.GardenFurnitureInfoMap)
 	info.SceneGardenData.LeftLikeNum = scenePlayer.snapshotLikesLeft(time.Now())
 	for _, gather := range scenePlayer.GetSceneModel().GetSceneInfo(c.SceneInfo.SceneId).GetGatherLimits() {
 		alg.AddList(&info.GatherLimits, gather.GatherLimit())
