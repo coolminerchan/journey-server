@@ -230,6 +230,13 @@ func (state *plazaFurnitureState) hasPlacements() bool {
 	return false
 }
 
+func (state *plazaFurnitureState) isHolding(member *ScenePlayer) bool {
+	state.mu.RLock()
+	defer state.mu.RUnlock()
+	slot := state.slots[member.UserId]
+	return slot != nil && slot.member == member && slot.heldID != 0
+}
+
 func (c *ChannelInfo) removePublicFurniture(member *ScenePlayer) {
 	state := &c.publicFurnitureState
 	state.mu.Lock()

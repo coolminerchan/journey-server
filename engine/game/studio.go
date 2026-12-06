@@ -101,10 +101,13 @@ func (r studioRoom) count() int {
 	}
 	return n
 }
-func (c *ChannelInfo) studioSnapshot(target map[int64]*proto.FurnitureDetailsInfo) {
+
+// Studio furniture has no inventory owner. The scene initializer reads the
+// per-instance owner from this map, unlike the permanent garden layout.
+func (c *ChannelInfo) studioSnapshot(target map[int64]*proto.SceneGardenOtherPlayerData) {
 	for _, s := range c.studio {
 		for _, o := range s.objects {
-			target[o.info.FurnitureId] = o.info
+			target[o.info.FurnitureId] = &proto.SceneGardenOtherPlayerData{FurnitureInfo: o.info}
 		}
 	}
 }
@@ -116,6 +119,53 @@ func (c *ChannelInfo) studioList() []*proto.FurnitureDetailsInfo {
 		}
 	}
 	return list
+}
+
+// The stock game creates placed models from the complete furniture batch or
+// the scene snapshot. Its single-furniture update does not create a model.
+// A batch attributes every entry to one player and replaces all settled
+// objects. Use the normal per-viewer scene data when other ownership exists.
+func (c *ChannelInfo) refreshStudioModels() {
+	if len(c.allPlayer) == 0 {
+		return
+	}
+	c.studioRenderPending = true
+	for _, member := range c.allPlayer {
+		member.studioRefreshPending = true
+	}
+	c.flushStudioModels()
+}
+
+func (c *ChannelInfo) flushStudioModels() {
+	if !c.studioRenderPending {
+		return
+	}
+	c.studioRenderPending = false
+	mixed := len(c.sceneGardenData.GardenFurnitureInfoMap) != 0 ||
+		len(c.sceneGardenData.OtherPlayerFurnitureInfoMap) != 0 || c.publicFurnitureState.hasPlacements()
+	var batch *proto.GardenFurnitureBatchUpdateNotice
+	for _, member := range c.allPlayer {
+		if !member.studioRefreshPending {
+			continue
+		}
+		if member.NetFreeze || member.Player.NetFreeze || c.chaiInfoMap[member.UserId] != nil ||
+			member.studioHolding || c.publicFurnitureState.isHolding(member) {
+			c.studioRenderPending = true
+			continue
+		}
+		if mixed {
+			c.SceneDataNotice(member)
+			if c.channelType == model.ChannelTypePublic {
+				c.syncPublicHands(member)
+			}
+		} else {
+			if batch == nil {
+				batch = c.gardenFurnitureSnapshot(0)
+			}
+			c.sendPlayer(member, 0, batch)
+		}
+		member.studioRefreshPending = false
+	}
 }
 func (c *ChannelInfo) dropStudio(uid uint32) {
 	c.exitCrew(uid)
@@ -159,6 +209,7 @@ func (c *ChannelInfo) replaceStudio(uid uint32, revision uint64, props []studioP
 		c.studio = make(studioRoom)
 	}
 	changed := false
+	rebuild := false
 	for k, o := range prior.objects {
 		if next[k].info != o.info {
 			changed = true
@@ -169,7 +220,7 @@ func (c *ChannelInfo) replaceStudio(uid uint32, revision uint64, props []studioP
 	for k, o := range next {
 		if prior.objects[k].info != o.info {
 			changed = true
-			c.broadcast(&proto.SceneGardenFurnitureUpdateNotice{Status: 1, FurnitureInfo: o.info})
+			rebuild = true
 		}
 	}
 	if changed {
@@ -186,6 +237,9 @@ func (c *ChannelInfo) replaceStudio(uid uint32, revision uint64, props []studioP
 			}
 		}
 		c.studio[uid] = &studioSet{prior.rev + 1, next}
+		if rebuild {
+			c.refreshStudioModels()
+		}
 	}
 	return nil
 }

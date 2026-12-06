@@ -21,6 +21,7 @@ import (
 type ChannelInfo struct {
 	crews                map[uint32]*studioCrew
 	studio               studioRoom
+	studioRenderPending  bool
 	chessTables          map[int64]*chessTable
 	publicFurnitureState plazaFurnitureState
 	plazaRequests        chan *plazaFurnitureRequest
@@ -162,6 +163,7 @@ func (c *ChannelInfo) collectSync(data *proto.SceneSyncData) {
 func (c *ChannelInfo) broadcast(msg pb.Message) { c.sendAllPlayer(0, msg) }
 
 func (c *ChannelInfo) channelTick() {
+	c.flushStudioModels()
 	c.tickChess(time.Now())
 	if removed := c.expireCampFires(time.Now()); len(removed) > 0 {
 		c.sendAllPlayer(0, &proto.RemoveCampFireNotice{Status: 1, CampFireId: removed})
@@ -219,16 +221,21 @@ func (c *ChannelInfo) addPlayer(scenePlayer *ScenePlayer) bool {
 		c.serverSceneSync(&ServerSceneSyncCtx{ScenePlayer: previous, ActionType: proto.SceneActionType_SceneActionType_Leave})
 	}
 	scenePlayer.channelInfo = c
+	if previous := list[scenePlayer.UserId]; previous != scenePlayer {
+		scenePlayer.studioHolding = false
+		scenePlayer.studioRefreshPending = false
+	}
 	list[scenePlayer.UserId] = scenePlayer
 	// 通知包
 	// The owner-only batch resets settled objects under one owner. In a
 	// public room with visitor objects the per-player snapshot must be last.
 	hasVisitors := c.channelType == model.ChannelTypePublic && c.publicFurnitureState.hasPlacements()
-	if c.SceneInfo.SceneId == 9999 && hasVisitors {
+	hasStudio := c.studio.count() > 0
+	if c.SceneInfo.SceneId == 9999 && hasVisitors && !hasStudio {
 		c.sendPlayer(scenePlayer, 0, c.gardenFurnitureSnapshot(scenePlayer.UserId))
 	}
 	c.SceneDataNotice(scenePlayer)
-	if c.SceneInfo.SceneId == 9999 && !hasVisitors {
+	if c.SceneInfo.SceneId == 9999 && !hasVisitors && !hasStudio {
 		c.sendPlayer(scenePlayer, 0, c.gardenFurnitureSnapshot(scenePlayer.UserId))
 	}
 	if c.channelType == model.ChannelTypePublic {
@@ -528,6 +535,10 @@ func (c *ChannelInfo) gardenFurnitureSnapshot(playerID uint32) *proto.GardenFurn
 }
 
 func (c *ChannelInfo) GardenFurnitureBatchUpdateNotice(player *ScenePlayer) {
+	if c.studio.count() != 0 {
+		c.refreshStudioModels()
+		return
+	}
 	c.sendAllPlayer(0, c.gardenFurnitureSnapshot(player.UserId))
 }
 
@@ -607,6 +618,14 @@ type InterActionCtx struct {
 }
 
 func (c *ChannelInfo) SceneInterActionPlayStatusNotice(ctx *InterActionCtx) {
+	if ctx.ActionStatus.GetId() == 7001 {
+		switch ctx.PushType {
+		case proto.InterActionPushType_InterActionPushType_AddKeepingStatus:
+			ctx.ScenePlayer.studioHolding = true
+		case proto.InterActionPushType_InterActionPushType_RemovingStatus:
+			ctx.ScenePlayer.studioHolding = false
+		}
+	}
 	notice := &proto.SceneInterActionPlayStatusNotice{
 		Status:       proto.StatusCode_StatusCode_Ok,
 		ActionStatus: ctx.ActionStatus,
@@ -654,7 +673,7 @@ func (c *ChannelInfo) GetPbSceneData(scenePlayer *ScenePlayer) (info *proto.Scen
 	}
 	// 添加资源点
 	c.publicFurnitureState.appendSnapshot(info.SceneGardenData.OtherPlayerFurnitureInfoMap)
-	c.studioSnapshot(info.SceneGardenData.GardenFurnitureInfoMap)
+	c.studioSnapshot(info.SceneGardenData.OtherPlayerFurnitureInfoMap)
 	info.SceneGardenData.LeftLikeNum = scenePlayer.snapshotLikesLeft(time.Now())
 	for _, gather := range scenePlayer.GetSceneModel().GetSceneInfo(c.SceneInfo.SceneId).GetGatherLimits() {
 		alg.AddList(&info.GatherLimits, gather.GatherLimit())

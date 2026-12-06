@@ -347,6 +347,9 @@ func (g *Game) GetGardenInfo(s *model.Player, msg *alg.GameMsg) {
 
 func (g *Game) HandingFurniture(s *model.Player, msg *alg.GameMsg) {
 	// req := msg.Body.(*proto.HandingFurnitureReq)
+	if sp := g.getWordInfo().getScenePlayer(s); sp != nil && sp.channelInfo != nil {
+		sp.studioHolding = true
+	}
 	rsp := &proto.HandingFurnitureRsp{
 		Status:      proto.StatusCode_StatusCode_Ok,
 		FurnitureId: model.NextFurnitureId(),
@@ -392,6 +395,7 @@ func (g *Game) PlaceFurniture(s *model.Player, msg *alg.GameMsg) {
 
 	if rsp.Status == 1 {
 		rsp.FurnitureDetailsInfo = info
+		scenePlayer.studioHolding = false
 	}
 }
 
@@ -414,10 +418,16 @@ func (g *Game) TakeOutHandingFurniture(s *model.Player, msg *alg.GameMsg) {
 		ScenePlayer: scenePlayer,
 		FurnitureId: req.FurnitureId,
 	})
+	if rsp.Status == proto.StatusCode_StatusCode_Ok {
+		scenePlayer.studioHolding = false
+	}
 }
 
 func (g *Game) TakeOutFurniture(s *model.Player, msg *alg.GameMsg) {
 	req := msg.Body.(*proto.TakeOutFurnitureReq)
+	if sp := g.getWordInfo().getScenePlayer(s); sp != nil && sp.channelInfo != nil {
+		sp.studioHolding = !req.IsPutInPackage
+	}
 	rsp := &proto.TakeOutFurnitureRsp{
 		Status:      proto.StatusCode_StatusCode_Ok,
 		FurnitureId: req.FurnitureId,
