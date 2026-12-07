@@ -41,11 +41,14 @@ func (g *Game) studioPair(p *model.Player, text string) (bool, bool) {
 		return false, false
 	}
 	tag := strings.TrimSpace(strings.TrimPrefix(text, "/studio "))
+	return true, g.studio.bind(p, tag)
+}
+
+func (ss *studioSessions) bind(p *model.Player, tag string) bool {
 	raw, err := base64.RawURLEncoding.DecodeString(tag)
 	if err != nil || len(raw) != 16 || base64.RawURLEncoding.EncodeToString(raw) != tag || !p.Online {
-		return true, false
+		return false
 	}
-	ss := &g.studio
 	ss.Lock()
 	defer ss.Unlock()
 	if ss.byTag == nil {
@@ -53,12 +56,12 @@ func (g *Game) studioPair(p *model.Player, text string) (bool, bool) {
 		ss.byPlayer = make(map[uint32]string)
 	}
 	if old := ss.byTag[tag]; old != nil && old.uid != p.UserId {
-		return true, false
+		return false
 	}
 	delete(ss.byTag, ss.byPlayer[p.UserId])
 	ss.byTag[tag] = &studioIdentity{uid: p.UserId, login: p.LoginUUID}
 	ss.byPlayer[p.UserId] = tag
-	return true, true
+	return true
 }
 func (ss *studioSessions) logout(p *model.Player) {
 	ss.Lock()
@@ -245,6 +248,14 @@ func (c *ChannelInfo) replaceStudio(uid uint32, revision uint64, props []studioP
 }
 
 func (g *Game) studioHTTP(ctx *gin.Context) {
+	g.pairedHTTP(ctx, &g.studio)
+}
+
+func (g *Game) beachHTTP(ctx *gin.Context) {
+	g.pairedHTTP(ctx, &g.beachPairs)
+}
+
+func (g *Game) pairedHTTP(ctx *gin.Context, ss *studioSessions) {
 	ctx.Header("Cache-Control", "no-store")
 	token, ok := strings.CutPrefix(ctx.GetHeader("Authorization"), "Bearer ")
 	key, err := base64.RawURLEncoding.DecodeString(token)
@@ -254,7 +265,6 @@ func (g *Game) studioHTTP(ctx *gin.Context) {
 	}
 	digest := sha256.Sum256(key)
 	tag := base64.RawURLEncoding.EncodeToString(digest[:16])
-	ss := &g.studio
 	ss.Lock()
 	binding := ss.byTag[tag]
 	if binding == nil {
@@ -270,9 +280,23 @@ func (g *Game) studioHTTP(ctx *gin.Context) {
 	binding.last = time.Now()
 	ss.Unlock()
 	var q studioRequest
-	dec := json.NewDecoder(http.MaxBytesReader(ctx.Writer, ctx.Request.Body, 32768))
+	isBeach := ss == &g.beachPairs
+	limit := int64(32768)
+	if isBeach {
+		limit = 256
+	}
+	dec := json.NewDecoder(http.MaxBytesReader(ctx.Writer, ctx.Request.Body, limit))
 	dec.DisallowUnknownFields()
-	if dec.Decode(&q) != nil || dec.Decode(new(any)) != io.EOF || (q.Op != "read" && q.Op != "apply" && q.Op != "clear" && q.Op != "crew") || (q.Crew != nil) != (q.Op == "crew") || q.Op != "apply" && len(q.Props) > 0 || q.Op == "apply" && q.Props == nil {
+	if isBeach {
+		var command struct {
+			Op string `json:"op"`
+		}
+		if dec.Decode(&command) != nil || dec.Decode(new(any)) != io.EOF || len(command.Op) == 0 || len(command.Op) > 100 {
+			ctx.AbortWithStatusJSON(400, gin.H{"error": "大屏请求格式有误"})
+			return
+		}
+		q.Op = command.Op
+	} else if dec.Decode(&q) != nil || dec.Decode(new(any)) != io.EOF || (q.Op != "read" && q.Op != "apply" && q.Op != "clear" && q.Op != "crew") || (q.Crew != nil) != (q.Op == "crew") || q.Op != "apply" && len(q.Props) > 0 || q.Op == "apply" && q.Props == nil {
 		ctx.AbortWithStatusJSON(400, gin.H{"error": "片场请求格式有误"})
 		return
 	}
@@ -281,6 +305,15 @@ func (g *Game) studioHTTP(ctx *gin.Context) {
 	job := &FuncTask{UserId: binding.uid, reply: reply, Fn: func(p *model.Player) (any, error) {
 		if requestCtx.Err() != nil {
 			return nil, requestCtx.Err()
+		}
+		if isBeach {
+			ss.Lock()
+			bound := ss.byTag[tag] == binding
+			ss.Unlock()
+			if !bound || !p.Online || p.LoginUUID != binding.login {
+				return nil, errors.New("登录已结束")
+			}
+			return json.RawMessage(g.beachScreenReply(p, beachPrefix+q.Op)), nil
 		}
 		return g.studioCommand(tag, binding, p, q)
 	}}

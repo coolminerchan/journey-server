@@ -19,13 +19,14 @@ A Windows x64 host for miaomiao Journey multiplayer sessions. The desktop manage
 - **资源发布** signs and serves a numbered resource pack.
 - **账号与存档** manages accounts, archive previews, supplements, backups and individual player Keys.
 - **版本更新** checks the server's signed release feed and installs a verified update after shutdown.
+- Garden Plaza and ROTA Grand Stage public channels each have a video screen. Players on Journey Desk 1.1.8 or later can use current-channel chat to select and stop videos. In Garden Plaza, `/传送屏幕` brings the screen in front of the player.
 - Players using a compatible Studio tool can pair through in-game chat and place temporary furniture for others in the same map and channel. Leaving the channel clears the departing player's set.
 
 Players connect with the separate [miaomiao Journey client](https://github.com/coolminerchan/journey-desk). Keep local accounts, access codes, signing keys and saves private.
 
 ## Updating
 
-Users of an earlier host package can install this release over their existing directory after stopping the service, closing the manager and backing up the whole directory. The release contains program files only. Keep the original directory path so existing absolute configuration paths continue to resolve. Subsequent versions can be installed from **版本更新**. See the [1.1.8 release notes](docs/RELEASE-1.1.8.md).
+Users of an earlier host package can install this release over their existing directory after stopping the service, closing the manager and backing up the whole directory. The release contains program files only. Keep the original directory path so existing absolute configuration paths continue to resolve. Subsequent versions can be installed from **版本更新**. See the [1.1.9 release notes](docs/RELEASE-1.1.9.md).
 
 ## Source and issues
 

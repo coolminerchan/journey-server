@@ -3,6 +3,7 @@ package game
 import (
 	"crypto/sha256"
 	"fmt"
+	"strings"
 	"time"
 
 	"gucooing/lolo/db"
@@ -100,11 +101,35 @@ func (g *Game) SendChatMsg(s *model.Player, msg *alg.GameMsg) {
 		Status: proto.StatusCode_StatusCode_Ok,
 		Text:   req.Text,
 	}
+	if req.Type == proto.ChatChannelType_ChatChannelType_ChatChannelDefault && req.Expression == 0 {
+		fields := strings.Fields(req.Text)
+		if len(fields) > 0 && (fields[0] == "/点播" || fields[0] == "/停播" || fields[0] == "/大屏" || fields[0] == "/传送屏幕") {
+			if msg.PacketId != 0 && g.mpReplay(s, msg, &proto.SendChatMsgRsp{Status: proto.StatusCode_StatusCode_BadReq}) {
+				return
+			}
+			rsp.Text = "【广场大屏】" + beachHelp
+			if len(req.Text) <= 2048 {
+				rsp.Text = "【广场大屏】" + g.plazaChat(s, fields, time.Now())
+			}
+			if msg.PacketId != 0 {
+				s.RememberLifeAction(msg.PacketId, req, rsp)
+			}
+			g.send(s, msg.PacketId, rsp)
+			return
+		}
+	}
 	defer func() {
 		if !isBot {
 			g.send(s, msg.PacketId, rsp)
 		}
 	}()
+	if req.Type == proto.ChatChannelType_ChatChannelType_ChatChannelDefault && strings.HasPrefix(req.Text, beachPrefix) {
+		tag := strings.TrimPrefix(req.Text, beachPrefix)
+		if !g.beachPairs.bind(s, tag) {
+			rsp.Status = proto.StatusCode_StatusCode_BadReq
+		}
+		return
+	}
 	if handled, valid := g.studioPair(s, req.Text); handled {
 		if !valid {
 			rsp.Status = proto.StatusCode_StatusCode_BadReq

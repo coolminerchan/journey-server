@@ -19,6 +19,7 @@ import (
 )
 
 type ChannelInfo struct {
+	beachScreen          channelScreen
 	crews                map[uint32]*studioCrew
 	studio               studioRoom
 	studioRenderPending  bool
@@ -256,6 +257,9 @@ func (c *ChannelInfo) delPlayer(scenePlayer *ScenePlayer) {
 		return
 	}
 	c.playerNum--
+	if c.playerNum == 0 {
+		c.beachScreen = channelScreen{}
+	}
 	c.leaveChess(scenePlayer.UserId)
 	delete(list, scenePlayer.UserId)
 	c.removePublicFurniture(scenePlayer)
