@@ -1,0 +1,14 @@
+*{box-sizing:border-box} :root{color-scheme:light;font-family:"DM Sans","Microsoft YaHei UI",sans-serif;color:#16262f;background:#eef3f2}
+body{margin:0} main{width:min(1060px,calc(100% - 36px));margin:48px auto} .player-layout{max-width:520px;margin-top:10vh}
+header{padding-bottom:18px} .brand{color:#176859;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-weight:700}.brand span{width:12px;height:12px;border:2px solid;border-radius:50%}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em;margin:16px 0 6px} h2{font-size:19px;margin:0 0 10px} p{line-height:1.55;color:#475d60;margin:8px 0 14px}
+.panel{background:white;border:1px solid #d8e3e1;border-radius:16px;padding:22px;box-shadow:0 4px 12px #193c3710} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+form{display:grid;gap:14px} form.inline,.access form{display:flex;align-items:end;flex-wrap:wrap;margin:14px 0 0}.access form{margin:0}.access label{flex:1;min-width:min(100%,220px)}
+label{display:grid;gap:6px;font-weight:600;font-size:14px} input{font:inherit;padding:10px 11px;border:1px solid #aec2be;border-radius:8px;min-width:0;width:100%;color:inherit;background:#fbfdfc}
+button,.button{border:1px solid #155a4c;background:#155a4c;color:white;padding:9px 14px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600;text-decoration:none;white-space:nowrap}
+button:disabled{opacity:.5;cursor:default} button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #da9a44;outline-offset:2px} button.subtle{background:#f2f7f6;color:#18584f;border-color:#c7d9d5}
+a{color:#155a4c} .buttons,.metrics,.section-heading{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.section-heading{justify-content:space-between}.metrics{gap:18px;margin:0 0 14px;color:#475d60}
+.metrics strong{color:#16262f;margin-left:6px} .badge{color:#155a4c;background:#e4f3ed;border-radius:12px;padding:3px 10px;font-size:13px}
+.success{background:#eaf6f2;border:1px solid #c1e2d7;padding:14px;border-radius:9px;margin-top:12px}.success a.button{display:inline-block;margin-top:10px}.success button{margin-top:10px}
+ul{padding:0;list-style:none;margin:18px 0 0} li{border-top:1px solid #e1ebea;padding:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px} #players p{border-bottom:1px solid #e1ebea;padding:6px 0;margin:0}
+[hidden]{display:none!important} #status{min-height:1em} @media(max-width:720px){.grid{grid-template-columns:1fr} main{margin:24px auto}.panel{padding:17px}}

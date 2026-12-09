@@ -13,6 +13,7 @@ A Windows x64 host for miaomiao Journey multiplayer sessions. The desktop manage
 
 - **运行概览** starts, checks and stops the gateway and engine.
 - **在线玩家** shows connected players for the selected instance.
+- **远程管理** enables invite-based web registration and a separate administration panel for player status, service controls, and signed updates. See the [remote management guide](docs/remote-management.md).
 - **全服邮件** previews a message, its recipients and attachments before sending.
 - **烟花与公告** schedules plaza fireworks for in-game 19:00 and sends scrolling notices to online players. Enter dates in Beijing time and preview the actual show time before confirming.
 - **活动档期** controls the events available to players.
@@ -26,7 +27,7 @@ Players connect with the separate [miaomiao Journey client](https://github.com/c
 
 ## Updating
 
-Users of an earlier host package can install this release over their existing directory after stopping the service, closing the manager and backing up the whole directory. The release contains program files only. Keep the original directory path so existing absolute configuration paths continue to resolve. Subsequent versions can be installed from **版本更新**. See the [1.1.10 release notes](docs/RELEASE-1.1.10.md).
+Users of an earlier host package can install this release from **版本更新**, or extract the full package over the same directory after stopping the service, closing the manager and backing up the whole directory. Keep the original directory path so existing absolute configuration paths continue to resolve. See the [1.1.11 release notes](docs/RELEASE-1.1.11.md).
 
 ## Source and issues
 

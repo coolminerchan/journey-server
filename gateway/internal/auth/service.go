@@ -11,6 +11,7 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"os"
 	"strconv"
 	"strings"
 	"sync"
@@ -29,8 +30,12 @@ type ticket struct {
 }
 
 type Service struct {
-	accounts map[[sha256.Size]byte]uint32
-	now      func() time.Time
+	accountsPath string
+	accountsFile os.FileInfo
+	accountMu    sync.Mutex
+	accounts     map[[sha256.Size]byte]uint32
+	accountUIDs  map[uint32]struct{}
+	now          func() time.Time
 
 	mu               sync.Mutex
 	pending          map[uint32]ticket
@@ -39,28 +44,74 @@ type Service struct {
 	transportIssued  map[uint32]time.Time
 }
 
-// New loads the accounts configured at service start. Admin changes take effect
-// on the next restart. All outstanding tickets last only for this process.
+// New opens the private accounts registry. Replacements are validated before
+// new authentications can use them. Tickets live only in this process.
 func New(accountsPath string) (*Service, error) {
-	accounts, err := loadAccounts(accountsPath)
-	if err != nil {
-		return nil, fmt.Errorf("load accounts: %w", err)
-	}
 	service := &Service{
-		accounts:         make(map[[sha256.Size]byte]uint32, len(accounts)),
+		accountsPath:     accountsPath,
 		now:              time.Now,
 		pending:          make(map[uint32]ticket),
 		lastIssued:       make(map[uint32]time.Time),
 		transportPending: make(map[uint32]ticket),
 		transportIssued:  make(map[uint32]time.Time),
 	}
+	if err := service.refreshAccounts(); err != nil {
+		return nil, fmt.Errorf("load accounts: %w", err)
+	}
+	return service, nil
+}
+
+// The caller holds accountMu, except during construction.
+func (s *Service) refreshAccounts() error {
+	info, err := os.Stat(s.accountsPath)
+	if err != nil {
+		return err
+	}
+	if s.accountsFile != nil && os.SameFile(info, s.accountsFile) && info.ModTime().Equal(s.accountsFile.ModTime()) &&
+		info.Size() == s.accountsFile.Size() {
+		return nil
+	}
+	accounts, err := loadAccounts(s.accountsPath)
+	if err != nil {
+		return err
+	}
+	after, err := os.Stat(s.accountsPath)
+	if err != nil {
+		return err
+	}
+	if !os.SameFile(info, after) || info.Size() != after.Size() || !info.ModTime().Equal(after.ModTime()) {
+		return errors.New("account registry changed during read")
+	}
+	byDigest := make(map[[sha256.Size]byte]uint32, len(accounts))
+	byUID := make(map[uint32]struct{}, len(accounts))
 	for _, entry := range accounts {
 		var digest [sha256.Size]byte
 		// loadAccounts validated these digests.
 		_, _ = hex.Decode(digest[:], []byte(entry.InviteSHA256))
-		service.accounts[digest] = entry.UID
+		byDigest[digest] = entry.UID
+		byUID[entry.UID] = struct{}{}
 	}
-	return service, nil
+	s.accounts, s.accountUIDs, s.accountsFile = byDigest, byUID, after
+	return nil
+}
+
+func (s *Service) account(digest [sha256.Size]byte) uint32 {
+	s.accountMu.Lock()
+	defer s.accountMu.Unlock()
+	if s.refreshAccounts() != nil {
+		return 0
+	}
+	return s.accounts[digest]
+}
+
+func (s *Service) hasAccount(uid uint32) bool {
+	s.accountMu.Lock()
+	defer s.accountMu.Unlock()
+	if s.refreshAccounts() != nil {
+		return false
+	}
+	_, ok := s.accountUIDs[uid]
+	return ok
 }
 
 type sessionResponse struct {
@@ -91,7 +142,7 @@ func (s *Service) issueHTTP(w http.ResponseWriter, r *http.Request, transport bo
 		scheme, code, found := strings.Cut(headers[0], " ")
 		if found && strings.EqualFold(scheme, "Bearer") {
 			if digest, valid := secretDigest(strings.TrimSpace(code)); valid {
-				uid = s.accounts[digest]
+				uid = s.account(digest)
 			}
 		}
 	}
@@ -191,14 +242,7 @@ func (s *Service) GameTicketForTransport(uid string) (string, error) {
 	if err != nil || value == 0 || strconv.FormatUint(value, 10) != uid {
 		return "", errors.New("invalid transport identity")
 	}
-	allowed := false
-	for _, accountUID := range s.accounts {
-		if accountUID == uint32(value) {
-			allowed = true
-			break
-		}
-	}
-	if !allowed {
+	if !s.hasAccount(uint32(value)) {
 		return "", errors.New("unknown transport identity")
 	}
 	response, status := s.issueScoped(uint32(value), false, true)

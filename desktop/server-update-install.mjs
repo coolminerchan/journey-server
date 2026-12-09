@@ -26,7 +26,7 @@ export async function digest(path) {
 export async function atomicJSON(path, value) {
   const pending = path + '.' + randomUUID() + '.tmp'
   try {
-    const handle = await open(pending, 'wx')
+    const handle = await open(pending, 'wx', 0o600)
     try { await handle.writeFile(JSON.stringify(value)); await handle.sync() } finally { await handle.close() }
     await rename(pending, path)
   } finally { await rm(pending, { force: true }).catch(() => {}) }

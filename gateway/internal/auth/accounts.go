@@ -67,6 +67,20 @@ func loadAccounts(path string) ([]account, error) {
 // CreateAccount creates a persistent access code for a new UID and returns it once.
 // Only its digest is written to accountsPath.
 func CreateAccount(accountsPath string, uid uint32) (inviteCode string, err error) {
+	return createAccount(accountsPath, uid, "")
+}
+
+// RegisterAccount applies a preallocated credential once. Retrying a remote
+// registration can recover a lost response without resetting an existing key.
+func RegisterAccount(accountsPath string, uid uint32, credential string) error {
+	if _, ok := secretDigest(credential); !ok {
+		return errors.New("invalid registration credential")
+	}
+	_, err := createAccount(accountsPath, uid, credential)
+	return err
+}
+
+func createAccount(accountsPath string, uid uint32, credential string) (inviteCode string, err error) {
 	if accountsPath == "" || uid == 0 {
 		return "", errors.New("account file path and nonzero UID are required")
 	}
@@ -91,24 +105,35 @@ func CreateAccount(accountsPath string, uid uint32) (inviteCode string, err erro
 	if err != nil && !errors.Is(err, os.ErrNotExist) {
 		return "", err
 	}
+	digest, supplied := secretDigest(credential)
+	encoded := hex.EncodeToString(digest[:])
 	for _, entry := range accounts {
 		if entry.UID == uid {
+			if supplied && entry.InviteSHA256 == encoded {
+				return credential, nil
+			}
 			return "", fmt.Errorf("UID %d already has an account", uid)
+		}
+		if supplied && entry.InviteSHA256 == encoded {
+			return "", errors.New("registration credential already belongs to another account")
 		}
 	}
 	if len(accounts) >= maxAccounts {
 		return "", errors.New("account limit reached")
 	}
 
-	code, digest, err := newSecret()
-	if err != nil {
-		return "", err
+	if !supplied {
+		credential, digest, err = newSecret()
+		if err != nil {
+			return "", err
+		}
+		encoded = hex.EncodeToString(digest[:])
 	}
-	accounts = append(accounts, account{UID: uid, InviteSHA256: hex.EncodeToString(digest[:])})
+	accounts = append(accounts, account{UID: uid, InviteSHA256: encoded})
 	if err := writeAccounts(dir, accountsPath, accounts); err != nil {
 		return "", err
 	}
-	return code, nil
+	return credential, nil
 }
 
 func writeAccounts(dir, path string, accounts []account) error {

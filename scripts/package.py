@@ -46,6 +46,7 @@ for src in (repo/'desktop').iterdir():
     if src.is_file() and src.suffix in ('.py','.mjs','.js','.json') and src.name not in {'vite.config.mjs','package-lock.json','package.json'}:copy(src,app/src.name)
 (app/'package.json').write_text(json.dumps({'name':'miaomiao-journey-server','version':version,'type':'module','main':'main.mjs'})+'\n','utf8')
 tree(repo/'desktop/capturelib',app/'capturelib');tree(opt.renderer,app/'rendered')
+tree(repo/'desktop/remote-ui',app/'remote-ui')
 for n in ['initialize_player.py','save_snapshot.py']:copy(repo/'scripts'/n,r/n)
 tree(repo/'defaults',game);copy(repo/'engine/LICENSE',game/'LICENSE.txt')
 files=sorted(p for p in (repo/'engine').rglob('*') if p.is_file())

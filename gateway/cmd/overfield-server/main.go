@@ -30,7 +30,7 @@ func main() {
 
 func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	if len(args) == 0 {
-		return errors.New("usage: overfield-server <serve|doctor|keygen|publish|account-add> [flags]")
+		return errors.New("usage: overfield-server <serve|doctor|keygen|publish|account-add|account-register> [flags]")
 	}
 	flags := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	flags.SetOutput(stderr)
@@ -69,7 +69,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 		}
 		release := packs.Release{Channel: *channel, ClientVersion: *clientVersion, Version: *version}
 		return packs.Publish(*source, *target, *key, release)
-	case "account-add":
+	case "account-add", "account-register":
 		accounts := flags.String("accounts", "", "private accounts JSON file")
 		uid := flags.Uint("uid", 0, "numeric SDK UID")
 		if err := parse(); err != nil {
@@ -77,6 +77,13 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 		}
 		if *accounts == "" || *uid == 0 || uint64(*uid) > uint64(^uint32(0)) {
 			return errors.New("account-add requires --accounts and a nonzero 32-bit --uid")
+		}
+		if args[0] == "account-register" {
+			body, err := io.ReadAll(io.LimitReader(os.Stdin, 65))
+			if err != nil || len(body) > 64 {
+				return errors.New("invalid registration input")
+			}
+			return auth.RegisterAccount(*accounts, uint32(*uid), strings.TrimSpace(string(body)))
 		}
 		code, err := auth.CreateAccount(*accounts, uint32(*uid))
 		if err != nil {
@@ -127,7 +134,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 		}
 		return serve(ctx, cfg, stderr)
 	case "-h", "--help":
-		fmt.Fprintln(stdout, "usage: overfield-server <serve|doctor|keygen|publish|account-add> [flags]")
+		fmt.Fprintln(stdout, "usage: overfield-server <serve|doctor|keygen|publish|account-add|account-register> [flags]")
 		return nil
 	default:
 		return fmt.Errorf("unknown command %q", args[0])
