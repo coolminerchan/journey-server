@@ -48,7 +48,7 @@ func (m *OFMail) Awards() ([]MailAward, error) {
 	for _, row := range result {
 		wishStone := row.ItemID == 125 && strings.HasPrefix(m.SourceKey, "wish-rollover:")
 		legacy := strings.HasPrefix(m.SourceKey, "broadcast:") && upgradematerials.LegacyStarToken(row.ItemID)
-		if (!MailAwardSupported(row.ItemID) && !wishStone && !legacy) || row.Num < 1 || row.Num > 1000000 {
+		if (!MailAwardSupported(row.ItemID) && !wishStone && !legacy && !m.IsWelcomeBadgeAward(row)) || row.Num < 1 || row.Num > 1000000 {
 			return nil, errors.New("unsupported mail attachment")
 		}
 	}
@@ -184,12 +184,17 @@ func CommitMailRewardSnapshot(userID uint32, ids []uint32, before, after []byte,
 				return ErrMailChanged
 			}
 			totals := map[uint32]int64{}
+			uniqueBadges := map[uint32]bool{}
 			for _, mail := range rows {
 				awards, err := mail.Awards()
 				if err != nil {
 					return err
 				}
 				for _, award := range awards {
+					if mail.IsWelcomeBadgeAward(award) {
+						uniqueBadges[award.ItemID] = true
+						continue
+					}
 					if totals[award.ItemID] > math.MaxInt64-award.Num {
 						return errors.New("mail amount overflow")
 					}
@@ -208,6 +213,17 @@ func CommitMailRewardSnapshot(userID uint32, ids []uint32, before, after []byte,
 			updated, err := readMailInventory(after)
 			if err != nil {
 				return err
+			}
+			for id := range uniqueBadges {
+				balance, err := original.balance(id)
+				if err != nil {
+					return err
+				}
+				if balance == 0 {
+					totals[id] = 1
+				} else {
+					totals[id] = 0
+				}
 			}
 			for id := range totals {
 				expected, err := original.balance(id)

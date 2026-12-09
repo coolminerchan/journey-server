@@ -191,10 +191,80 @@ func TestBeachChatStageAndPlaza(t *testing.T) {
 	if view(plaza, "read").BV == "" || view(stage, "read").BV != "" {
 		t.Fatal("stop crossed rooms")
 	}
+	if got := call(stage, "/直播 https://live.bilibili.com/23058/?from=search"); !strings.Contains(got, "23058") {
+		t.Fatal(got)
+	}
+	live := view(stage, "read")
+	if live.LiveRoom != "23058" || live.Part != 0 || live.BV != "" || view(plaza, "read").LiveRoom != "" || view(other, "read").LiveRoom != "" {
+		t.Fatal("isolated live room", live)
+	}
+	if !strings.Contains(call(stage, "/大屏"), "直播间 23058") {
+		t.Fatal("room info")
+	}
+	late := view(stage, "ended "+strconv.FormatUint(live.Room, 10)+" "+strconv.FormatUint(live.Playback, 10))
+	if late.LiveRoom != live.LiveRoom || late.Revision != live.Revision {
+		t.Fatal("local end interrupted everyone")
+	}
+	if got := call(stage, "/点播 BV1B7411m7LV 2"); !strings.Contains(got, "P2") || view(stage, "read").LiveRoom != "" {
+		t.Fatal("switch back to VOD", got)
+	}
+	call(stage, "/直播 6")
+	call(stage, "/停播")
+	if v := view(stage, "read"); v.LiveRoom != "" || v.BV != "" || v.Started != 0 {
+		t.Fatal("live did not stop", v)
+	}
+
 	for _, m := range []member{plaza, stage} {
 		m.ch.channelType = model.ChannelTypePrivate
 		if call(m, "/点播 BV1B7411m7LV") != plazaOnly {
 			t.Fatal("private")
 		}
+	}
+}
+
+func TestBeachLiveRoomInput(t *testing.T) {
+	for _, raw := range []string{"0001", "0", "-1", "1234567890123", "https://live.bilibili.com.evil.test/6", "https://live.bilibili.com@other.test/6", "https://other@live.bilibili.com/6", "https://live.bilibili.com:8080/6", "https://live.bilibili.com/6/7", "https://live.bilibili.com/%36"} {
+		if _, ok := beachLiveRoom(raw); ok {
+			t.Fatal(raw)
+		}
+	}
+	if id, ok := beachLiveRoom("https://live.bilibili.com/123/?from=share"); !ok || id != "123" {
+		t.Fatal(id)
+	}
+}
+
+func TestBeachQueueAndNextPart(t *testing.T) {
+	var screen, other channelScreen
+	now := time.Unix(1700000000, 0)
+	const a = "BV1B7411m7LV"
+	const b = "BV1CAxaeHEeH"
+	screen.command([]string{"read"}, nil, now)
+	other.command([]string{"read"}, nil, now)
+	call := func(verb string, params ...string) string {
+		now = now.Add(time.Second)
+		revision := screen.Revision
+		if verb == "ended" {
+			revision = screen.Playback
+		}
+		return screen.command(append([]string{verb, strconv.FormatUint(screen.Room, 10), strconv.FormatUint(revision, 10)}, params...), nil, now)
+	}
+	if call("enqueue", a, "1") != "" || call("enqueue", b, "3") != "" || screen.BV != a || len(screen.Queue) != 1 {
+		t.Fatal(screen)
+	}
+	if call("enqueue", b, "3") == "" || len(other.Queue) != 0 {
+		t.Fatal("duplicate or cross-channel queue")
+	}
+	if call("ended", "2") != "" || screen.BV != b || screen.Part != 3 || len(screen.Queue) != 0 {
+		t.Fatal("queue precedence", screen)
+	}
+	if call("ended", "4") != "" || screen.BV != b || screen.Part != 4 {
+		t.Fatal("next part", screen)
+	}
+	if call("enqueue", a, "1") != "" || call("live", "6") != "" || call("ended") != "" || screen.LiveRoom != "6" {
+		t.Fatal("live skipped before finishing manually", screen)
+	}
+	if call("next") != "" || screen.BV != a || screen.LiveRoom != "" || call("enqueue", b, "2") != "" ||
+		call("stop") != "" || len(screen.Queue) != 0 || screen.BV != "" {
+		t.Fatal("manual skip or stop", screen)
 	}
 }

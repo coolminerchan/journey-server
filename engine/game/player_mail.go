@@ -6,6 +6,7 @@ import (
 	"gucooing/lolo/game/model"
 	"gucooing/lolo/gdconf"
 	"gucooing/lolo/pkg/alg"
+	"gucooing/lolo/pkg/log"
 	"gucooing/lolo/protocol/proto"
 	"strconv"
 	"time"
@@ -37,6 +38,17 @@ func (g *Game) receiveMailNotice(s *model.Player, row *db.OFMail) {
 	}
 }
 
+func (g *Game) ensureWelcomeBadgeMail(s *model.Player, now time.Time) {
+	letters, err := db.IssueWelcomeBadgeMails(s.UserId, now)
+	if err != nil {
+		log.Game.Warnf("玩家%v的入服徽章邮件暂未发送：%v", s.UserId, err)
+		return
+	}
+	for _, letter := range letters {
+		g.receiveMailNotice(s, letter)
+	}
+}
+
 func mailBriefs(rows []*db.OFMail) ([]*proto.MailBriefData, error) {
 	result := make([]*proto.MailBriefData, 0, len(rows))
 	for _, row := range rows {
@@ -56,6 +68,7 @@ func (g *Game) GetMails(s *model.Player, msg *alg.GameMsg) {
 	rsp := &proto.GetMailsRsp{Status: proto.StatusCode_StatusCode_SysErr, Mails: []*proto.MailBriefData{}}
 	defer g.send(s, msg.PacketId, rsp)
 	now := time.Now()
+	g.ensureWelcomeBadgeMail(s, now)
 	if err := g.ensureDailyMail(s, now); err != nil {
 		return
 	}

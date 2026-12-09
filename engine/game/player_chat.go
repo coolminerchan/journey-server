@@ -103,7 +103,7 @@ func (g *Game) SendChatMsg(s *model.Player, msg *alg.GameMsg) {
 	}
 	if req.Type == proto.ChatChannelType_ChatChannelType_ChatChannelDefault && req.Expression == 0 {
 		fields := strings.Fields(req.Text)
-		if len(fields) > 0 && (fields[0] == "/点播" || fields[0] == "/停播" || fields[0] == "/大屏" || fields[0] == "/传送屏幕") {
+		if len(fields) > 0 && (fields[0] == "/点播" || fields[0] == "/停播" || fields[0] == "/大屏" || fields[0] == "/直播" || fields[0] == "/传送屏幕" || fields[0] == "/排队" || fields[0] == "/下一条") {
 			if msg.PacketId != 0 && g.mpReplay(s, msg, &proto.SendChatMsgRsp{Status: proto.StatusCode_StatusCode_BadReq}) {
 				return
 			}

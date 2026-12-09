@@ -258,6 +258,7 @@ func (g *Game) loginGame(s *model.Player) {
 	if err := g.ensureDailyMail(s, time.Now()); err != nil {
 		log.Game.Errorf("玩家%v当天测试邮件暂未发送：%v", s.UserId, err)
 	}
+	g.ensureWelcomeBadgeMail(s, now)
 	g.send(s, 0, s.ActionUnlockNotice())
 	// 资源点采集
 	g.GatherSceneLimitRecoveryNotice(s)

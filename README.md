@@ -1,6 +1,6 @@
 # miaomiao Journey Server
 
-A Windows x64 host for miaomiao Journey multiplayer sessions. The desktop manager runs the game engine, serves signed resource manifests and issues individual connection Keys for invited players.
+A Windows x64 host for miaomiao Journey multiplayer sessions. The desktop manager runs the game engine, serves signed resource manifests and issues individual connection Keys for invited players. The engine supports live rooms and video queues on channel screens and delivers a one-time name badge gift on login.
 
 ## Setup
 
@@ -26,7 +26,7 @@ Players connect with the separate [miaomiao Journey client](https://github.com/c
 
 ## Updating
 
-Users of an earlier host package can install this release over their existing directory after stopping the service, closing the manager and backing up the whole directory. The release contains program files only. Keep the original directory path so existing absolute configuration paths continue to resolve. Subsequent versions can be installed from **版本更新**. See the [1.1.9 release notes](docs/RELEASE-1.1.9.md).
+Users of an earlier host package can install this release over their existing directory after stopping the service, closing the manager and backing up the whole directory. The release contains program files only. Keep the original directory path so existing absolute configuration paths continue to resolve. Subsequent versions can be installed from **版本更新**. See the [1.1.10 release notes](docs/RELEASE-1.1.10.md).
 
 ## Source and issues
 
