@@ -3,7 +3,6 @@ package model
 import (
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
 	"fmt"
 	"math"
 	"slices"
@@ -26,7 +25,16 @@ type DailyQuestRound struct {
 	Created             int64        `json:"created"`
 	PaidAt              int64        `json:"paid_at,omitempty"`
 }
+type DailyReceipt struct {
+	Round            uint64
+	Quest            uint32
+	Created, PaidAt  int64
+	Bonus, Completed uint32
+}
 type DailyQuestProgress struct {
+	PaidHistory []DailyReceipt `json:"paidHistory,omitempty"`
+	Revision    uint64         `json:"revision,omitempty"`
+
 	Version     uint32                      `json:"version"`
 	NextRound   uint64                      `json:"next_round"`
 	Initialized bool                        `json:"initialized"`
@@ -239,6 +247,7 @@ func (s *Player) EnsureDailyQuestsAt(now time.Time) proto.StatusCode {
 	if len(p.DayUsed) > 4000 || len(p.WeekUsed) > 800 {
 		return proto.StatusCode_StatusCode_SysErr
 	}
+	p.compactSettled()
 	p.ActiveDay, p.ActiveWeek = DailyQuestDayKey(now), DailyQuestWeekKey(now)
 	for id, q := range source {
 		p.Totals[id] = max(p.Totals[id], q.CompleteCount)
@@ -294,6 +303,7 @@ func (s *Player) RecordDailyQuestEventAt(kind int32, param uint32, n uint64, now
 		if row == nil || row.ConditionId != d.ConditionID || row.Status != 1 || p.Totals[d.QuestID] == math.MaxUint32 {
 			continue
 		}
+		p.Revision++
 		row.Progress = uint32(min(d.Target, uint64(row.Progress)+min(n, uint64(math.MaxUint32))))
 		if uint64(row.Progress) >= d.Target {
 			row.Status = 2
@@ -366,12 +376,44 @@ func (s *Player) DailyQuestNoticeAt(now time.Time) *proto.QuestNotice {
 	n.DailyQuestDayBonusInfo, _ = s.DailyQuestBonusAt(now)
 	return n
 }
-func (s *Player) DailyQuestDigestAt(now time.Time) string {
-	raw, _ := json.Marshal(s.DailyQuests)
-	sum := sha256.Sum256(raw)
-	return DailyQuestDayKey(now) + ":" + DailyQuestWeekKey(now) + ":" + hex.EncodeToString(sum[:])
-}
 
+// Keep the latest paid projection for each quest. Older receipts remain auditable.
+func (p *DailyQuestProgress) compactSettled() {
+	if len(p.Rounds) < 128 {
+		return
+	}
+	held := map[uint64]bool{}
+	for _, id := range p.Slots {
+		held[id] = true
+	}
+	latest := map[uint32]uint64{}
+	for id, r := range p.Rounds {
+		if r != nil && r.Paid && r.Quest != nil && r.ID == id {
+			latest[r.Quest.QuestId] = max(latest[r.Quest.QuestId], id)
+		}
+	}
+	var ids []uint64
+	for id, r := range p.Rounds {
+		if !held[id] && r != nil && r.Paid && r.Quest != nil && r.ID == id && r.Quest.Status == 3 && latest[r.Quest.QuestId] != id {
+			ids = append(ids, id)
+		}
+	}
+	slices.Sort(ids)
+	for _, id := range ids {
+		r := p.Rounds[id]
+		p.PaidHistory = append(p.PaidHistory, DailyReceipt{id, r.Quest.QuestId, r.Created, r.PaidAt, r.Quest.BonusTimes, r.Quest.CompleteCount})
+		delete(p.Rounds, id)
+	}
+}
+func (s *Player) DailyQuestDigestAt(now time.Time) string {
+	p := s.DailyQuests
+	if p == nil {
+		return ""
+	}
+	day, week := DailyQuestDayKey(now), DailyQuestWeekKey(now)
+	// The active projection changes only on activation, progress, payout or rollover.
+	return fmt.Sprintf("%s/%s/%d/%d/%v/%v", day, week, p.Revision, p.NextRound, p.DayUsed[day], p.WeekUsed[week])
+}
 func (s *Player) ClaimDailyQuestAt(id uint32, now time.Time) (*proto.Quest, []*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
 	var claimed *proto.Quest
 	items, notice, code := s.QuestRewardSnapshot(func(p *Player) ([]*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
@@ -422,6 +464,7 @@ func (s *Player) ClaimDailyQuestAt(id uint32, now time.Time) (*proto.Quest, []*p
 				state.DayUsed[DailyQuestDayKey(now)] = du
 				state.WeekUsed[DailyQuestWeekKey(now)] = wu
 			}
+			state.Revision++
 			current.Paid = true
 			current.PaidAt = now.UnixMilli()
 			current.Quest.Status = 3
@@ -436,6 +479,7 @@ func (s *Player) ClaimDailyQuestAt(id uint32, now time.Time) (*proto.Quest, []*p
 				return code
 			}
 			q.assignDailyQuestMultipliers(now)
+			state.compactSettled()
 			return 1
 		})
 	})

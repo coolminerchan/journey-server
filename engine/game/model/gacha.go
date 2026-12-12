@@ -341,6 +341,8 @@ func (c *GachaCtx) RunWithProgress(progress func(*Player) proto.StatusCode) erro
 	if err = work.draw(grant); err != nil {
 		return err
 	}
+	// Preserve the pull count separately from the once-per-request story step.
+	shadow.RecordActivityEvent(38, c.req.GachaId, uint64(len(work.ItemDetails)))
 	if progress != nil {
 		if status := progress(&shadow); status != 1 {
 			return gachaFailure(status)

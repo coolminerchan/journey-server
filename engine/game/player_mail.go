@@ -170,7 +170,14 @@ func (g *Game) OperateMails(s *model.Player, msg *alg.GameMsg) {
 		var eligible []*db.OFMail
 		for _, row := range rows {
 			if !row.Claimed && (req.OperateType == proto.MailOperateType_MailOperateType_ClaimAll || row.ID == req.MailId) {
-				eligible = append(eligible, row)
+				awards, err := row.Awards()
+				if err != nil {
+					rsp.Status = proto.StatusCode_StatusCode_CfgNotFound
+					return
+				}
+				if len(awards) > 0 {
+					eligible = append(eligible, row)
+				}
 			}
 		}
 		rsp.ClaimResult, changed, rsp.Status = s.ClaimMailAttachments(eligible, now)

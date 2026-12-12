@@ -14,6 +14,9 @@ import (
 )
 
 type serverConfig struct {
+	SessionLimit  int `json:"session_limit,omitempty"`
+	ResumeSeconds int `json:"resume_seconds,omitempty"`
+
 	Listen       string            `json:"listen"`
 	CheckListen  string            `json:"check_listen"`
 	Accounts     string            `json:"accounts"`
@@ -87,6 +90,9 @@ func listenHost(addr string) (netip.Addr, string, error) {
 }
 
 func (cfg *serverConfig) validate() error {
+	if cfg.SessionLimit < 0 || cfg.SessionLimit > 256 || cfg.ResumeSeconds < 0 || cfg.ResumeSeconds > 240 {
+		return errors.New("session_limit must be 0..256 and resume_seconds 0..240")
+	}
 	publicIP, _, err := listenHost(cfg.Listen)
 	if err != nil {
 		return fmt.Errorf("listen: %w", err)

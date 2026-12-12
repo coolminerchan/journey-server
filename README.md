@@ -27,7 +27,7 @@ Players connect with the separate [miaomiao Journey client](https://github.com/c
 
 ## Updating
 
-Users of an earlier host package can install this release from **版本更新**, or extract the full package over the same directory after stopping the service, closing the manager and backing up the whole directory. Keep the original directory path so existing absolute configuration paths continue to resolve. See the [1.1.11 release notes](docs/RELEASE-1.1.11.md).
+Users of an earlier host package can install this release from **版本更新**, or extract the full package over the same directory after stopping the service, closing the manager and backing up the whole directory. If the manager detects a different instance after a move, compare the database paths and account counts in the overview before selecting one. Keep private migration backups outside the program directory. See the [1.2.0 release notes](docs/RELEASE-1.2.0.md).
 
 ## Source and issues
 

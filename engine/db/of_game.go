@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 type OFGame struct {
@@ -86,7 +87,15 @@ func SaveOFGameBin(userId uint32, bin []byte) error {
 		UserId:  userId,
 		BinData: bin,
 	}
-	return db.Save(info).Error
+	return savePlayerBlob(db, info)
+}
+
+// Only the blob and its modification time are owned by a gameplay save.
+func savePlayerBlob(tx *gorm.DB, info *OFGame) error {
+	return tx.Clauses(clause.OnConflict{
+		Columns:   []clause.Column{{Name: "user_id"}},
+		DoUpdates: clause.AssignmentColumns([]string{"bin_data", "updated_at"}),
+	}).Create(info).Error
 }
 
 // 判断玩家是否存在

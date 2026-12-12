@@ -100,7 +100,7 @@ func (g *Game) ShopBuy(s *model.Player, msg *alg.GameMsg) {
 	if msg.PacketId != 0 {
 		if cached, handled := s.LifeActionReplay(msg.PacketId, req); handled {
 			if v, ok := cached.(*proto.ShopBuyRsp); ok {
-				*rsp = *v
+				restoreReply(rsp, v)
 			} else {
 				rsp.Status = proto.StatusCode_StatusCode_BadReq
 			}

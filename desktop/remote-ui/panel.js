@@ -12,32 +12,59 @@ async function api(path, payload = {}) {
   return value
 }
 if (document.body.dataset.role === 'player') {
-  let retry = null, file
-  $('registration').addEventListener('submit', async event => {
+  const form=$('registration'),slot='journey.pending.v2'
+  let retry, file, generation=0,timer,downloaded=false
+  $('download').addEventListener('click',()=>{downloaded=true;forget()})
+  const clear=()=>{
+    generation++;clearTimeout(timer)
+    if(file)URL.revokeObjectURL(file)
+    file=null;$('download-box').hidden=true
+    $('download').removeAttribute('href');$('download').removeAttribute('download');text('registered','')
+  }
+  function forget(){retry=null;try{sessionStorage.removeItem(slot)}catch{}}
+  form.addEventListener('input',()=>{const warn=!!file&&!downloaded;clear();status(warn?'前一份下载已移除，如未保存请用相同邀请和昵称继续。':'')})
+  $('clear-download').onclick=()=>{clear();forget();form.reset();status('本页领取信息已清除。')}
+  window.addEventListener('pagehide',clear)
+  form.addEventListener('submit',async event=>{
     event.preventDefault()
-    const button = event.currentTarget.querySelector('button')
-    const { invite, name } = Object.fromEntries(new FormData(event.currentTarget))
-    if (retry?.invite !== invite || retry?.name !== name) retry = {invite,name,request:secret()}
-    button.disabled = true
-    status('正在注册…')
-    try {
-      const value = await api('register', retry)
-      if (file) URL.revokeObjectURL(file)
-      file = URL.createObjectURL(new Blob([JSON.stringify(value.key, null, 2)],{type:'application/octet-stream'}))
-      $('download').href = file
-      $('download').download = '联机-' + value.uid + '.key'
-      text('registered','注册成功 · UID ' + value.uid)
-      $('download-box').hidden = false
+    const button=form.querySelector('button')
+    if(button.disabled)return
+    clear();const turn=generation
+    const invite=form.elements.invite.value.trim(),name=form.elements.name.value.trim().normalize('NFC')
+    if(!name||[...name].length>16){status('请填写 1 至 16 个字符的昵称');return}
+    button.disabled=true;status('正在登记…')
+    try{
+      const tag=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(invite+'\\n'+name)))).join('-')
+      if(turn!==generation)return
+      try{retry=JSON.parse(sessionStorage.getItem(slot))||retry}catch{}
+      if(retry?.tag!==tag||retry.until<=Date.now())retry={tag,request:secret(),until:Date.now()+900000}
+      try{sessionStorage.setItem(slot,JSON.stringify(retry))}catch{}
+      const value=await api('register',{name,invite,request:retry.request})
+      if(turn!==generation||form.elements.invite.value.trim()!==invite||form.elements.name.value.trim().normalize('NFC')!==name)return
+      downloaded=false;file=URL.createObjectURL(new Blob([JSON.stringify(value.key,null,2)],{type:'application/octet-stream'}))
+      $('download').href=file;$('download').download='联机-'+value.uid+'.key'
+      text('registered',name+' · UID '+value.uid);text('download','下载 '+value.uid+' 的联机 Key')
+      $('download-box').hidden=false
+      timer=setTimeout(()=>{clear();forget();form.reset();status('领取页已到期。如未保存，请联系服主核实。')},Math.max(1000,retry.until-Date.now()))
       status('')
-    } catch (err) { status(err.message) } finally { button.disabled = false }
+    }catch(err){if(turn===generation)status(err.message)}finally{button.disabled=false}
   })
 } else {
+  let page=1,ticket=0,queryTimer,lastJob='',lastResume=''
+  const filter=()=>{page=1;clearTimeout(queryTimer);queryTimer=setTimeout(()=>refresh().catch(e=>status(e.message)),200)}
+  $('query').oninput=filter;$('stage').onchange=filter
+  for(const id of ['prev','next'])$(id).onclick=()=>{page+=id==='next'?1:-1;refresh().catch(e=>status(e.message))}
   async function refresh() {
     if (refreshing || !key) return
     refreshing = true
     try {
-      const state = await api('state')
-      if (!key) return
+      const identity=key, state=await api('state',{page,query:$('query').value,stage:$('stage').value})
+      if(!key||key!==identity)return
+      page=state.page
+      text('pages',page+' / '+state.pages+' · '+state.total+' 条')
+      $('prev').disabled=page<=1;$('next').disabled=page>=state.pages
+      const t=state.running&&state.transport, s=state.saveStats
+      text('capacity',[t?'连接 '+t.active+' · 保留 '+t.waiting+' / 上限 '+t.capacity+' · 满员拒绝 '+t.rejected:'',s?'停服保存 '+s.saved+' / '+s.total+' · 失败 '+s.failed:'',state.stopFailed?'停服异常，更新已暂停，请在服务端核查。':''].filter(Boolean).join(' · '))
       shown = state
       $('dashboard').hidden = false
       $('login').hidden = true
@@ -56,13 +83,13 @@ if (document.body.dataset.role === 'player') {
           (operation === 'service/start' && state.running) ||
           (['service/stop','service/restart'].includes(operation) && !state.running) ||
           (operation === 'update/download' && update.phase !== 'available') ||
-          (operation === 'update/install' && update.phase !== 'ready')
+          (operation === 'update/install' && (state.stopFailed||update.phase !== 'ready'))
       })
       const invitations = state.invites.map(row => {
         const entry = document.createElement('li'), info = document.createElement('span')
-        info.textContent = row.finished ? '已注册 · UID ' + row.uid : '未完成 · ' + new Date(row.expires).toLocaleString('zh-CN')
+        info.textContent=row.stage+' · '+(row.uid?row.name+' / '+row.uid:new Date(row.expires).toLocaleString('zh-CN'))
         entry.append(info)
-        if (!row.finished) {
+        if (!row.finished && !row.uid) {
           const revoke = document.createElement('button')
           revoke.type = 'button'; revoke.className = 'subtle'; revoke.textContent = '撤销'
           revoke.onclick = () => act('invites/revoke',{id:row.id})
@@ -77,13 +104,19 @@ if (document.body.dataset.role === 'player') {
         return p
       }))
       if (!state.players?.players?.length) text('players',state.players?.reason || '暂无在线玩家')
-      if (state.job?.status === 'failed') status(state.job.message)
+      if(state.job?.status==='failed'&&state.job.message!==lastJob)status(state.job.message)
+      lastJob=state.job?.message||''
       if (state.job?.status === 'done' && $('status').textContent === '正在处理…') status('操作完成')
-      if (state.resume) status(state.resume)
+      if(state.resume && lastResume!==state.resume)status(state.resume);lastResume=state.resume
     } finally { refreshing = false }
   }
   async function act(endpoint, data = {}) {
-    try {status('正在处理…'); const result = await api(endpoint,data);await refresh();return result}
+    const turn=++ticket
+    try {status('正在处理…'); const result = await api(endpoint,data)
+      if(!key||turn!==ticket)return
+      if(result.ok)status('已完成')
+      refresh().catch(()=>status('已提交，状态刷新失败，请稍后查看结果'))
+      return result}
     catch(err) {status(err.message)}
   }
   $('login').addEventListener('submit', async event => {
@@ -94,7 +127,11 @@ if (document.body.dataset.role === 'player') {
   $('logout').onclick = () => {key='';shown={};$('dashboard').hidden=true;$('logout').hidden=true;$('login').hidden=false;$('invite-value').value='';$('new-invite').hidden=true;text('connection','管理面板已断开');status('')}
   $('create-invite').onsubmit = async event => {
     event.preventDefault()
-    const row = await act('invites/create',{hours:Number(new FormData(event.currentTarget).get('hours'))})
+    const form=event.currentTarget,btn=form.querySelector('button')
+    if(btn.disabled)return
+    btn.disabled=true
+    const row=await act('invites/create',{hours:Number(new FormData(form).get('hours'))})
+    btn.disabled=false
     if (row) {$('invite-value').value=row.code;$('new-invite').hidden=false;status('邀请码已生成')}
   }
   $('copy-invite').onclick = async () => {

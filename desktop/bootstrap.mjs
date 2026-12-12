@@ -1,3 +1,4 @@
+import {loadSettings} from './care.mjs'
 import { generateKeyPairSync, randomBytes, randomUUID } from 'node:crypto'
 import { execFile } from 'node:child_process'
 import { access, cp, lstat, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'
@@ -15,7 +16,7 @@ export async function initializeHost(root) {
   process.env.OVERFIELD_APP_DATA = roaming
   const settingsDir = join(roaming,'OverField Desktop','server')
   const settingsPath = join(settingsDir,'settings.json')
-  const settings = await exists(settingsPath) ? await read(settingsPath) : {}
+  const {data:settings}=await loadSettings(settingsPath)
   if (!(await exists(world))) {
     if (settings.config || await exists(join(root,'gui-private-setup.json'))) throw Error('原实例目录缺失，请从备份恢复 world。')
     const stage = await mkdtemp(join(root,'.world-init-'))

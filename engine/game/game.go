@@ -181,11 +181,16 @@ func (g *Game) gameMainLoop() {
 		// writes before taking the final snapshot of every loaded player.
 		g.mpShutdown()
 		db.StopPersist()
+		saved, failed := 0, 0
+		fmt.Printf("[save-progress] %d %d %d\n", saved, failed, len(g.userMap))
 		for _, player := range g.userMap {
 			if err := player.SavePlayerAndWait(); err != nil {
+				failed++
 				g.shutdownErr = errors.Join(g.shutdownErr, fmt.Errorf("save player %d: %w", player.UserId, err))
 				log.Game.Errorf("UserId:%v shutdown save failed:%s", player.UserId, err)
 			}
+			saved++
+			fmt.Printf("[save-progress] %d %d %d\n", saved-failed, failed, len(g.userMap))
 			g.send(player, 0, &proto.PlayerOfflineRsp{
 				Status: proto.StatusCode_StatusCode_Ok,
 				Reason: proto.PlayerOfflineReason_PlayerOfflineReason_ServerShutdown,

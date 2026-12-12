@@ -61,7 +61,7 @@ func (g *Game) Gacha(s *model.Player, msg *alg.GameMsg) {
 	if msg.PacketId != 0 {
 		if cached, handled := s.LifeActionReplay(msg.PacketId, req); handled {
 			if v, ok := cached.(*proto.GachaRsp); ok {
-				*rsp = *v
+				restoreReply(rsp, v)
 			} else {
 				rsp.Status = proto.StatusCode_StatusCode_BadReq
 			}
@@ -91,7 +91,6 @@ func (g *Game) Gacha(s *model.Player, msg *alg.GameMsg) {
 	if msg.PacketId != 0 {
 		s.RememberLifeAction(msg.PacketId, req, rsp)
 	}
-	s.RecordActivityEvent(38, req.GachaId, uint64(len(ctx.ItemDetails)))
 	g.send(s, 0, ctx.ItemTx.PackNotice)
 	g.questNotice(s, questChanged, questItems)
 }

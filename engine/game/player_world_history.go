@@ -76,7 +76,7 @@ func (g *Game) RiddleStateUpdate(s *model.Player, msg *alg.GameMsg) {
 	if msg.PacketId != 0 {
 		if cached, handled := s.LifeActionReplay(msg.PacketId, req); handled {
 			if v, ok := cached.(*proto.RiddleStateUpdateRsp); ok {
-				*rsp = *v
+				restoreReply(rsp, v)
 			}
 			return
 		}

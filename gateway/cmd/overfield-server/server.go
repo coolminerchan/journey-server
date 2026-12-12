@@ -152,7 +152,7 @@ func serve(ctx context.Context, cfg serverConfig, logs io.Writer) error {
 	var transport *resumable.Server
 	var handler http.Handler = publicHandler(packRoot, sessions, gameAddress, channels)
 	if cfg.Lolo != nil {
-		transport, err = resumable.NewServer(ctx, resumable.ServerOptions{Gateway: gameAddress, Verify: sessions.ConsumeTransport, GameTicket: sessions.GameTicketForTransport})
+		transport, err = resumable.NewServer(ctx, resumable.ServerOptions{Gateway: gameAddress, MaxSessions: cfg.SessionLimit, Grace: time.Duration(cfg.ResumeSeconds) * time.Second, Verify: sessions.ConsumeTransport, GameTicket: sessions.GameTicketForTransport})
 		if err != nil {
 			return err
 		}
@@ -202,13 +202,31 @@ func serve(ctx context.Context, cfg serverConfig, logs io.Writer) error {
 		}
 	}()
 
+	monitor, finish := context.WithCancel(ctx)
+	defer finish()
+	if transport != nil {
+		go func() {
+			t := time.NewTicker(2 * time.Second)
+			defer t.Stop()
+			for {
+				select {
+				case <-monitor.Done():
+					return
+				case <-t.C:
+					a, w, n, r := transport.Snapshot()
+					fmt.Fprintf(os.Stdout, "[sessions] %d %d %d %d\n", a, w, n, r)
+				}
+			}
+		}()
+	}
+	progress := make(chan struct{}, 1)
 	var child *exec.Cmd
 	var childDone chan error
 	if cfg.Lolo != nil {
 		child = exec.Command(cfg.Lolo.Executable)
 		child.Dir = cfg.Lolo.WorkingDirectory
 		child.Env = loloEnvironment(os.Environ())
-		child.Stdout, child.Stderr = logs, logs
+		child.Stdout, child.Stderr = &saveProgressWriter{log: logs, progress: progress}, logs
 		if err := configureLoloProcess(child); err != nil {
 			return fmt.Errorf("prepare Lolo: %w", err)
 		}
@@ -234,21 +252,33 @@ func serve(ctx context.Context, cfg serverConfig, logs io.Writer) error {
 		return errors.New("Lolo exited")
 	}
 	if child != nil {
+		finish()
+		_ = publicListener.Close()
 		if transport != nil {
 			transport.Close()
 		}
 		if err := interruptLolo(child); err != nil && !errors.Is(err, os.ErrProcessDone) {
 			fmt.Fprintf(logs, "Could not signal Lolo: %v\n", err)
 		}
-		select {
-		case <-childDone:
-		case <-time.After(12 * time.Second):
-			fmt.Fprintln(logs, "Lolo exceeded the graceful shutdown timeout")
-			if err := child.Process.Kill(); err != nil && !errors.Is(err, os.ErrProcessDone) {
-				return errors.Join(runErr, fmt.Errorf("stop Lolo: %w", err))
+		deadline := time.NewTimer(90 * time.Second)
+		defer deadline.Stop()
+		for {
+			select {
+			case exitErr := <-childDone:
+				if exitErr != nil {
+					return errors.Join(runErr, fmt.Errorf("Lolo shutdown failed, check last save: %w", exitErr))
+				}
+				return runErr
+			case <-progress:
+				deadline.Reset(90 * time.Second)
+			case <-deadline.C:
+				fmt.Fprintln(logs, "Lolo exceeded the graceful shutdown timeout")
+				if err := child.Process.Kill(); err != nil && !errors.Is(err, os.ErrProcessDone) {
+					return errors.Join(runErr, fmt.Errorf("stop Lolo: %w", err))
+				}
+				<-childDone
+				return errors.Join(runErr, errors.New("Lolo required a forced stop"))
 			}
-			<-childDone
-			return errors.Join(runErr, errors.New("Lolo required a forced stop"))
 		}
 	}
 	return runErr
@@ -265,4 +295,31 @@ func loloEnvironment(environment []string) []string {
 		}
 	}
 	return clean
+}
+
+type saveProgressWriter struct {
+	log      io.Writer
+	progress chan struct{}
+	tail     string
+}
+
+var progressLine = regexp.MustCompile(`^\[save-progress\] [0-9]+ [0-9]+ [0-9]+$`)
+
+func (w *saveProgressWriter) Write(p []byte) (int, error) {
+	lines := strings.Split(w.tail+string(p), "\n")
+	w.tail = lines[len(lines)-1]
+	if len(w.tail) > 256 {
+		w.tail = ""
+	}
+	for _, line := range lines[:len(lines)-1] {
+		line = strings.TrimSpace(line)
+		if progressLine.MatchString(line) {
+			fmt.Fprintln(os.Stdout, line)
+			select {
+			case w.progress <- struct{}{}:
+			default:
+			}
+		}
+	}
+	return w.log.Write(p)
 }

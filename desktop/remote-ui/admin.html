@@ -5,11 +5,12 @@
 <section class="panel access"><form id="login"><label>管理密钥<input type="password" name="key" required maxlength="43" autocomplete="off"></label><button>连接管理面板</button></form><button id="logout" class="subtle" hidden>断开管理会话</button></section>
 <p id="status" aria-live="polite"></p>
 <div id="dashboard" hidden><div class="grid">
-<section class="panel"><div class="section-heading"><h2>实例</h2><span id="service-state" class="badge"></span></div><div class="metrics"><span>程序版本 <strong id="version"></strong></span><span>在线 <strong id="online"></strong></span></div><div class="buttons"><button data-op="service/start">启动</button><button data-op="service/restart" class="subtle">重启</button><button data-op="service/stop" class="subtle">停止</button></div></section>
+<section class="panel"><div class="section-heading"><h2>实例</h2><span id="service-state" class="badge"></span></div><div class="metrics"><span>程序版本 <strong id="version"></strong></span><span>在线 <strong id="online"></strong></span></div><p id="capacity"></p><div class="buttons"><button data-op="service/start">启动</button><button data-op="service/restart" class="subtle">重启</button><button data-op="service/stop" class="subtle">停止</button></div></section>
 <section class="panel"><h2>签名更新</h2><p id="update-state"></p><div class="buttons"><button data-op="update/check">检查更新</button><button data-op="update/download" class="subtle">下载并验证</button><button data-op="update/install" class="subtle">安装并重启</button></div></section>
 </div><div class="grid">
 <section class="panel"><h2>注册邀请码</h2><a id="registration-url" target="_blank" rel="noopener">打开玩家注册页</a><form id="create-invite" class="inline"><label>有效期（小时）<input name="hours" type="number" min="1" max="168" value="24" required></label><button>生成邀请码</button></form>
 <div id="new-invite" class="success" hidden><label>邀请码<input id="invite-value" readonly></label><button id="copy-invite" type="button" class="subtle">复制邀请码和注册地址</button></div>
-<ul id="invitations"></ul></section>
+<div class="buttons"><input type="search" id="query" placeholder="搜索 UID / 昵称" aria-label="搜索邀请"><select id="stage" aria-label="登记状态"><option value="">全部登记</option><option>可用</option><option>可继续</option><option>需处理</option><option>完成</option></select></div>
+<div class="buttons"><button id="prev" class="subtle">上一页</button><span id="pages"></span><button id="next" class="subtle">下一页</button></div><ul id="invitations"></ul></section>
 <section class="panel"><h2>在线玩家</h2><div id="players"></div></section>
 </div></div></main></body></html>

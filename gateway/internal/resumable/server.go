@@ -29,6 +29,7 @@ type Server struct {
 	options  ServerOptions
 	mu       sync.Mutex
 	sessions map[string]*serverSession
+	rejected uint64
 	closed   bool
 }
 
@@ -60,7 +61,7 @@ func NewServer(ctx context.Context, options ServerOptions) (*Server, error) {
 		options.BufferBytes = defaultBuffer
 	}
 	if options.MaxSessions <= 0 {
-		options.MaxSessions = 32
+		options.MaxSessions = 64
 	}
 	ctx, cancel := context.WithCancel(ctx)
 	return &Server{ctx: ctx, cancel: cancel, options: options, sessions: make(map[string]*serverSession)}, nil
@@ -70,6 +71,7 @@ func (m *Server) create(uid string) (*serverSession, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	if m.closed || len(m.sessions) >= m.options.MaxSessions {
+		m.rejected++
 		return nil, errors.New("session limit")
 	}
 	id, err := newSecret()
@@ -286,4 +288,27 @@ func (m *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	s.detach(ws, generation)
+}
+
+// Snapshot copies pointers first. Never hold the registry lock while inspecting a stream.
+func (m *Server) Snapshot() (active, waiting, capacity int, rejected uint64) {
+	m.mu.Lock()
+	all := make([]*serverSession, 0, len(m.sessions))
+	for _, s := range m.sessions {
+		all = append(all, s)
+	}
+	rejected = m.rejected
+	m.mu.Unlock()
+	for _, s := range all {
+		s.mu.Lock()
+		if !s.closed {
+			if s.ws != nil {
+				active++
+			} else {
+				waiting++
+			}
+		}
+		s.mu.Unlock()
+	}
+	return active, waiting, m.options.MaxSessions, rejected
 }

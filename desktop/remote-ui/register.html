@@ -2,6 +2,6 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>注册喵喵通行证</title><link rel="stylesheet" href="/panel.css"><script type="module" src="/panel.js"></script></head>
 <body data-role="player"><main class="player-layout">
 <header><a href="/" class="brand"><span></span>喵喵 · Journey</a><h1>注册联机账号</h1><p>使用服主给的邀请码，领取你的联机 Key。</p></header>
-<section class="panel"><form id="registration"><label>游戏昵称<input name="name" required maxlength="24" autocomplete="nickname"></label><label>一次性邀请码<input name="invite" required maxlength="43" spellcheck="false" autocomplete="off"></label><button>注册并生成 Key</button></form>
-<div id="download-box" class="success" hidden><strong id="registered"></strong><a id="download" class="button">下载联机 Key</a><p>在游戏启动器的「连接与启动」导入这份 Key。</p></div>
-<p id="status" aria-live="polite"></p></section></main></body></html>
+<section class="panel"><form id="registration"><label>游戏昵称（最多 16 个字符）<input name="name" required maxlength="32" autocomplete="nickname"></label><label>一次性邀请码<input name="invite" required maxlength="43" spellcheck="false" autocomplete="off"></label><button>注册并生成 Key</button></form>
+<div id="download-box" class="success" hidden><strong id="registered"></strong><a id="download" class="button">下载联机 Key</a><button type="button" id="clear-download" class="subtle">已保存，清除此页</button><p>在游戏启动器的「连接与启动」导入这份 Key。</p></div>
+<p>意外刷新后，请在本标签页用相同昵称和邀请码继续，限 15 分钟。请妥善保管 Key。</p><p id="status" aria-live="polite"></p></section></main></body></html>

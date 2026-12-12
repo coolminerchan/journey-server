@@ -3,7 +3,7 @@ import { createServer } from 'node:http'
 import { mkdir, readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { atomicJSON } from './server-update-install.mjs'
-import { validateConnectionKey } from './connection-key.mjs'
+import { credentialMatches, validateConnectionKey } from './connection-key.mjs'
 
 const tokenPattern = /^[A-Za-z0-9_-]{43}$/
 const secret = () => randomBytes(32).toString('base64url')
@@ -73,7 +73,7 @@ export class RemoteConsole {
     if (this.servers.length) throw Error('请先关闭旧的远程入口')
     this.settings = remoteSettings(settings)
     this.instance = config
-    this.storePath = join(this.context.home, 'web-registration-' + digest(accountsPath) + '.json')
+    this.storePath = this.context.registryPath ? await this.context.registryPath(accountsPath) : join(this.context.home, 'web-registration-' + digest(accountsPath) + '.json')
     this.attempts.clear()
     const store = await this.readStore()
     const paths = new URL('./remote-ui/', import.meta.url)
@@ -109,7 +109,7 @@ export class RemoteConsole {
   async readStore() {
     await mkdir(this.context.home, { recursive: true })
     try {
-      if ((await stat(this.storePath)).size > 1024 * 1024) throw Error('注册记录文件过大')
+      if ((await stat(this.storePath)).size > 8 * 1024 * 1024) throw Error('注册记录文件过大')
       const store = JSON.parse(await readFile(this.storePath, 'utf8'))
       if (store.version !== 1 || !tokenPattern.test(store.seed) || !Array.isArray(store.invites) ||
           typeof store.adminHash !== 'string' || (store.adminHash && !/^[0-9a-f]{64}$/.test(store.adminHash)))
@@ -181,7 +181,7 @@ export class RemoteConsole {
     if (!this.context.isInstance(this.instance)) throw error(409, '远程入口已与当前实例断开')
     if (role === 'player') {
       if (route !== '/api/register') throw error(404, '页面不存在')
-      this.throttle('registration', 40)
+      this.throttle('registration', 120)
       const body = await jsonBody(req)
       return send(res, 200, await this.context.perform(() => this.register(body)))
     }
@@ -201,8 +201,9 @@ export class RemoteConsole {
     if (!Number.isInteger(hours) || hours < 1 || hours > 168) throw error(400, '有效期可设为 1 至 168 小时')
     const store = await this.readStore()
     const now = Date.now()
-    store.invites = store.invites.filter(row => row.expires > now || row.finished > now - 24 * hour || row.retryUntil > now)
-    if (store.invites.length >= 512) throw error(409, '邀请码上限已满')
+    store.invites = store.invites.filter(row => row.uid || (!row.revoked && row.expires > now))
+    if(store.invites.length>=16000)throw error(409,'请先备份并整理注册历史')
+    if (store.invites.filter(row=>!row.uid&&!row.revoked&&row.expires>now).length >= 512) throw error(409, '邀请码上限已满')
     const code = secret()
     const row = { id: randomUUID().replaceAll('-', ''), digest: digest(code), expires: now + hours * hour }
     store.invites.push(row)
@@ -221,6 +222,7 @@ export class RemoteConsole {
     const row = store.invites.find(item => item.digest === digest(invite))
     const now = Date.now()
     const requestHash = digest(request)
+    if(row?.uid&&!row.revoked && (row.request!==requestHash||row.retryUntil<=now||row.name!==name)) throw error(403,'登记已开始，请使用原页面和原昵称继续。超过 15 分钟或丢失原页面时请联系服主核实并换发。')
     if (!row || row.revoked || (row.uid ? row.retryUntil <= now || row.request !== requestHash || row.name !== name : row.expires <= now))
       throw error(403, '邀请码无效、已过期或已使用')
     const prepared = await this.context.prepareRegistration()
@@ -239,6 +241,7 @@ export class RemoteConsole {
       row.finished = Date.now()
       await atomicJSON(this.storePath, store)
     }
+    if (!await credentialMatches(prepared.accountsPath,row.uid,credential)) throw error(409,'此账号凭据已经变更，请联系服主确认')
     const key = validateConnectionKey({ ...prepared.candidate, player: { uid: row.uid, name, access_code: credential } })
     return { uid: row.uid, key }
   }
@@ -246,19 +249,20 @@ export class RemoteConsole {
   async admin(path, args) {
     if (path === '/api/state') {
       const store = await this.readStore()
-      const rows = store.invites.filter(row => !row.revoked && (row.expires > Date.now() || row.finished)).slice(-80).reverse()
-      return {
-        ...await this.context.status(),
-        inviteUrl: this.settings.registerOrigin + '/',
-        invites: rows.map(({ id, expires, uid, finished }) => ({ id, expires, uid, finished })),
-        job: this.job
-      }
+      const now=Date.now(), query=String(args.query||'').trim().slice(0,32)
+      const rows=store.invites.filter(r=>!r.revoked&&(r.uid||r.expires>now))
+       .map(({id,expires,uid,name,finished,retryUntil})=>({id,expires,uid,name,finished,retryUntil,
+         stage:finished?'完成':uid?(retryUntil>now?'可继续':'需处理'):'可用'}))
+       .filter(r=>(!query||String(r.uid||'').includes(query)||(r.name||'').includes(query))&&(!args.stage||args.stage===r.stage)).reverse()
+      const pages=Math.max(1,Math.ceil(rows.length/40)),page=Math.max(1,Math.min(pages,Number.isSafeInteger(args.page)?args.page:1))
+      return {...await this.context.status(),inviteUrl:this.settings.registerOrigin+'/',invites:rows.slice((page-1)*40,page*40),
+        page,pages,total:rows.length,job:this.job}
     }
     if (path === '/api/invites/create') return this.context.perform(() => this.invite(args.hours))
     if (path === '/api/invites/revoke') return this.context.perform(async () => {
       const store = await this.readStore(), row = store.invites.find(item => item.id === args.id)
       if (!row || row.finished) throw error(409, '仅可撤销未完成的邀请码')
-      row.revoked = true
+      row.revoked = true; row.revokedAt=Date.now()
       await atomicJSON(this.storePath, store)
       return { ok: true }
     })

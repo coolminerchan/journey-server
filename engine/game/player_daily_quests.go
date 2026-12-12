@@ -52,7 +52,7 @@ func (g *Game) claimDailyQuest(s *model.Player, msg *alg.GameMsg) {
 	if msg.PacketId != 0 {
 		if cached, ok := s.LifeActionReplay(msg.PacketId, req); ok {
 			if old, valid := cached.(*proto.ClaimQuestRewardRsp); valid {
-				*rsp = *old
+				restoreReply(rsp, old)
 			}
 			return
 		}

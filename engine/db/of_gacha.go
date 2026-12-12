@@ -52,7 +52,7 @@ func CommitRewardSnapshot(user uint32, raw []byte, records []*OFGachaRecord) err
 	}
 	return PersistAndWait(user, func() error {
 		return db.Transaction(func(tx *gorm.DB) error {
-			if e := tx.Save(&OFGame{UserId: user, BinData: GzipBin(raw)}).Error; e != nil {
+			if e := savePlayerBlob(tx, &OFGame{UserId: user, BinData: GzipBin(raw)}); e != nil {
 				return e
 			}
 			if len(records) > 0 {

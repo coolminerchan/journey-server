@@ -831,7 +831,7 @@ func (g *Game) NpcTalk(s *model.Player, msg *alg.GameMsg) {
 	if msg.PacketId != 0 {
 		if cached, ok := s.LifeActionReplay(msg.PacketId, req); ok {
 			if previous, valid := cached.(*proto.NpcTalkRsp); valid {
-				*rsp = *previous
+				restoreReply(rsp, previous)
 			}
 			return
 		}

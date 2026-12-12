@@ -65,7 +65,7 @@ func CommitHomePlacement(user, scene uint32, id uint64, player, layout, resident
 				}
 				removed = removed[n:]
 			}
-			return tx.Save(&OFGame{UserId: user, BinData: player}).Error
+			return savePlayerBlob(tx, &OFGame{UserId: user, BinData: player})
 		})
 	})
 }

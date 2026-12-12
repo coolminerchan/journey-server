@@ -1,3 +1,4 @@
+import Health from './Health.jsx'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -82,7 +83,12 @@ function App() {
   }, [])
 
   useEffect(() => {
-    const sync = () => refresh().catch(() => {})
+    let polling=false,again=false
+    async function sync(){
+      if(polling){again=true;return}
+      polling=true
+      try{do{again=false;await refresh()}while(again)}catch{}finally{polling=false}
+    }
     sync()
     const unsubscribe = window.desktop.onChange(sync)
     const timer = setInterval(() => { if (!document.hidden) sync() }, 1800)
@@ -148,6 +154,7 @@ function App() {
         {actionButton('doctor', '检查配置', ShieldCheck, { kind: 'hero-ghost', disabled: !config || !state.publicKey })}
         </div>
       </ArtHero>
+      <Health act={act} state={state} busy={busy}/>
       <div className="world-status-strip"><div><span className={'inline-dot ' + (state.listening ? 'ok' : '')} /><span>服务状态</span><strong>{runStatus}</strong></div><div><span>资源分发</span><strong>{config ? config.tls ? 'HTTPS' : 'HTTP' : '等待配置'}</strong></div><div><span>游戏网关</span><strong>{config?.lolo ? '已接入' : '等待接入'}</strong></div></div>
       <div className="art-links"><ArtLink art={artwork.train} title="管理资源包" description="统一资源，随时同步" onClick={() => setTab('releases')} /><ArtLink art={artwork.night} title="查看账号存档" description="保留每一次冒险" onClick={() => setTab('storage')} /></div>
       <div className="grid">

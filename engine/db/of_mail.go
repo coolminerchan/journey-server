@@ -246,7 +246,7 @@ func CommitMailRewardSnapshot(userID uint32, ids []uint32, before, after []byte,
 			if result.RowsAffected != int64(len(ids)) {
 				return ErrMailChanged
 			}
-			return tx.Save(&OFGame{UserId: userID, BinData: GzipBin(after)}).Error
+			return savePlayerBlob(tx, &OFGame{UserId: userID, BinData: GzipBin(after)})
 		})
 	})
 }
@@ -380,7 +380,7 @@ func CommitWishRollover(user uint32, day string, awards []MailAward, after []byt
 				return r.Error
 			}
 			issued = r.RowsAffected == 1
-			return tx.Save(&OFGame{UserId: user, BinData: GzipBin(after)}).Error
+			return savePlayerBlob(tx, &OFGame{UserId: user, BinData: GzipBin(after)})
 		})
 	})
 	if e != nil || !issued {

@@ -199,7 +199,7 @@ func (g *Game) PosterIllustrationReward(s *model.Player, msg *alg.GameMsg) {
 	if msg.PacketId != 0 {
 		if cached, handled := s.LifeActionReplay(msg.PacketId, req); handled {
 			if previous, ok := cached.(*proto.PosterIllustrationRewardRsp); ok {
-				*rsp = *previous
+				restoreReply(rsp, previous)
 			}
 			return
 		}

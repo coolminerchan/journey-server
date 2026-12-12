@@ -13,7 +13,7 @@ func SaveGameplaySnapshot(userID uint32, raw []byte, level, exp uint32) error {
 
 func saveGameplayRewardSnapshot(userID uint32, raw []byte, level, exp uint32, records []*OFGachaRecord) error {
 	err := db.Transaction(func(tx *gorm.DB) error {
-		if e := tx.Save(&OFGame{UserId: userID, BinData: raw}).Error; e != nil {
+		if e := savePlayerBlob(tx, &OFGame{UserId: userID, BinData: raw}); e != nil {
 			return e
 		}
 		changed := tx.Model(&OFGameBasic{}).Where("user_id = ?", userID).Updates(map[string]any{"level": level, "exp": exp})

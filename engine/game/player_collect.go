@@ -421,7 +421,7 @@ func (g *Game) CollectMoon(s *model.Player, msg *alg.GameMsg) {
 	if msg.PacketId != 0 {
 		if cached, handled := s.LifeActionReplay(msg.PacketId, req); handled {
 			if value, ok := cached.(*proto.CollectMoonRsp); ok {
-				*rsp = *value
+				restoreReply(rsp, value)
 			}
 			return
 		}

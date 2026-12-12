@@ -1,3 +1,6 @@
+import {safeWrite,updateSettings,loadSettings,spacePlan} from './care.mjs'
+import {rotate,describe,backupHost,registry,instanceId} from './host-care.mjs'
+import {randomBytes} from 'node:crypto'
 import { app, BrowserWindow, dialog, ipcMain, shell } from './native-platform.mjs'
 import { spawn } from 'node:child_process'
 import { selectProduct } from './product.mjs'
@@ -47,6 +50,32 @@ let gameNetwork = ''
 let serverInfo = null
 const activeCommands = new Set()
 let settings = {}
+const managedHome=app.getPath('userData'), defaultPath=join(dirname(resources),'world','server.json')
+const stopFile=join(managedHome,'last-stop-issue.json')
+let pendingStopWrite=Promise.resolve(),transport=null,saveStats=null,stopFailed=false,recovered=false,bootError=''
+function feedTelemetry(out){
+ const latest=Array.from(out.matchAll(/\[sessions\] (\d+) (\d+) (\d+) (\d+)\r?\n/g)).at(-1)
+ if(latest)transport={active:+latest[1],waiting:+latest[2],capacity:+latest[3],rejected:+latest[4]}
+ const progress=Array.from(out.matchAll(/\[save-progress\] (\d+) (\d+) (\d+)\r?\n/g)).at(-1)
+ if(progress)saveStats={saved:+progress[1],failed:+progress[2],total:+progress[3]}
+}
+async function requireOffline(){
+ if(service||await localTcp((await json(needConfig())).listen))throw Error('请正常停服，等保存完成后再操作')
+}
+const needsChoice=()=>!!(independent&&settings.config&&existsSync(defaultPath)&&selectedInstance()!==instanceKey(defaultPath)&&settings.confirmedInstance!==selectedInstance())
+function verifyBinding(){
+ if(needsChoice())throw Error('有两处实例路径，请先在总览确认要使用的实例')
+}
+function updateAllowed(){
+ verifyBinding()
+ if(stopFailed||existsSync(stopFile))throw Error('停服保存异常。请先检查原实例并备份，再到总览确认')
+}
+async function inspectWorld(path){
+ try{
+   return await describe(path,async db=>JSON.parse(await command(join(toolkitDir,'tools/python/python.exe'),
+   ['-B','-X','utf8','-c',"import pathlib,sqlite3,sys,json; c=sqlite3.connect(pathlib.Path(sys.argv[1]).resolve().as_uri()+'?mode=ro',uri=True,timeout=3); print(json.dumps(dict(players=c.execute('SELECT COUNT(*) FROM of_user').fetchone()[0],last=c.execute('SELECT MAX(updated_at) FROM of_game').fetchone()[0])));c.close()",db],{timeoutMs:12000}).done))
+ }catch{return {path,error:'未能读取该目录下的实例或数据库，请检查完整性与路径。'}}
+}
 let lastServiceError = ''
 let pendingConnection = null
 let remoteResumeMessage = ''
@@ -124,6 +153,7 @@ async function runExclusive(action) {
 
 const remote = new RemoteConsole({
   home: join(app.getPath('userData'), 'remote'),
+  registryPath: accounts=>registry(join(managedHome,'remote'),accounts,settings.remoteConsole),
   isInstance: key => key === selectedInstance(),
   perform: runExclusive,
   report: error => { lastServiceError = fileError(error); send() },
@@ -145,7 +175,7 @@ const remote = new RemoteConsole({
     const ready = service ? await localTcp(service.address) && (!service.gateway || await localTcp(service.gateway)) : false
     const online = await onlinePlayers.read({ running: Boolean(service), config: settings.config })
     const players = online.players?.map(({ uid, name, channel_id }) => ({ uid, name, channel_id }))
-    return { version: product.version, running: Boolean(service), listening: ready,
+    return { version: product.version, running: Boolean(service), listening: ready, transport, saveStats, stopFailed,
       players: { ...online, players }, resume: remoteResumeMessage,
       update: update && { phase: update.phase, availableVersion: update.availableVersion,
         progress: update.progress, hint: update.hint } }
@@ -164,6 +194,8 @@ const remote = new RemoteConsole({
     if (operation !== 'install' || clientUpdater.state.phase !== 'ready' ||
         typeof args.version !== 'string' || args.version !== clientUpdater.installed?.version)
       throw Object.assign(new Error('请先下载并验证此版本'), { status: 409 })
+    updateAllowed()
+    let stoppedOk=false
     const wasRunning = Boolean(service), instance = selectedInstance()
     const config = await json(needConfig())
     if (!wasRunning && await localTcp(config.listen))
@@ -171,11 +203,13 @@ const remote = new RemoteConsole({
     try {
       await actions.server.stop()
       if (await localTcp(config.listen)) throw Error('原服务尚未关闭')
+      updateAllowed()
+      stoppedOk=true
       if (wasRunning) await atomicJSON(resumeFile, { instance, fromVersion: product.version, toVersion: args.version, at: Date.now() })
       return await clientUpdater.launch()
     } catch (err) {
       await unlink(resumeFile).catch(() => {})
-      if (wasRunning && !service) await actions.server.start().catch(error => remote.context.report(error))
+      if (wasRunning && stoppedOk && !service) await actions.server.start().catch(error => remote.context.report(error))
       throw err
     }
   }
@@ -192,9 +226,7 @@ async function json(path) {
 }
 
 async function remember(fields) {
-  settings = { ...settings, ...fields }
-  await mkdir(dirname(stateFile), { recursive: true })
-  await writeFile(stateFile, JSON.stringify(settings), { mode: 0o600 })
+  await updateSettings(stateFile,()=>settings,next=>{settings=next},fields)
 }
 
 async function pick(property, filter, directory = false) {
@@ -297,7 +329,7 @@ async function profile() {
     try { connectionEndpoints = await serverEndpoints(settings.config, settings.connectionEndpoints?.[settings.config]) }
     catch (error) { connectionEndpointError = error.message }
   }
-  return { ...always, version: product.version, releaseChannel: product.releaseChannel, config, configError, publicKey: settings.publicKey, inspected: settings.inspected,
+  return { ...always, health:{transport:service?transport:null,saveStats,stopFailed,recovered,bootError,choice:needsChoice(),backup:settings.healthBackup,resumed:remoteResumeMessage}, version: product.version, releaseChannel: product.releaseChannel, config, configError, publicKey: settings.publicKey, inspected: settings.inspected,
     running: Boolean(managed), listening: managed ? await localTcp(managed.address)
       && (!managed.gateway || await localTcp(managed.gateway)) : false, serviceError: lastServiceError,
     ...(role === 'capture' ? await capture.state() : {}), toolkit: await exists(join(capture?.toolkit || toolkitDir, 'parse_pcap.py')),
@@ -310,6 +342,7 @@ async function profile() {
 }
 
 function needConfig() {
+  verifyBinding()
   if (!settings.config) throw new Error('请先选择配置文件')
   return settings.config
 }
@@ -351,6 +384,69 @@ const common = {
 const actions = {
   server: {
     ...common,
+    async 'host-summary'(){
+      const path=settings.sourceConfig||settings.config||defaultPath
+      const current=await inspectWorld(path)
+      const local=instanceKey(path)!==instanceKey(defaultPath)&&await exists(defaultPath)?await inspectWorld(defaultPath):null
+      const space=await spacePlan(dirname(resources),[],'server')
+      return {current,local,space}
+    },
+    async 'host-bind'({choice}){
+      if(service)throw Error('请先停服')
+      const old=settings.sourceConfig||settings.config
+      const path=choice==='local'?defaultPath:old
+      const info=await inspectWorld(path)
+      if(info.error||!info.instance)throw Error('实例身份不完整，请先核对数据目录')
+      const accounts=resolve(dirname(path),(await json(path)).accounts)
+      const same=info.instance===settings.remoteConsole?.instanceId||instanceKey(old)===instanceKey(path)
+      if(settings.remoteConsole?.accountsPath&&same)await registry(join(managedHome,'remote'),accounts,settings.remoteConsole)
+      await remote.close()
+      await remember({config:path,sourceConfig:null,publicKey:join(dirname(path),'signing.pub'),confirmedInstance:instanceKey(path),
+        connectionEndpoints:{...settings.connectionEndpoints,...(same&&settings.connectionEndpoints?.[old]?{[path]:settings.connectionEndpoints[old]}:{})},
+        remoteConsole:null,latestConnectionKey:null})
+      return true
+    },
+    async 'host-capacity'({limit,grace}){
+      await requireOffline()
+      if(!Number.isInteger(limit)||limit<1||limit>256||!Number.isInteger(grace)||grace<1||grace>240)throw Error('允许 1～256 个会话，重连保留 1～240 秒')
+      const path=settings.sourceConfig||needConfig()
+      await safeWrite(path,{...await json(path),session_limit:limit,resume_seconds:grace})
+      return true
+    },
+    async 'host-backup'(){
+      await requireOffline()
+      const parent=await pick('snapshotParent',null,true)
+      if(!parent)return false
+      const cfg=settings.sourceConfig||needConfig()
+      const path=await backupHost(cfg,dirname(resources),managedHome,parent)
+      await remember({healthBackup:{path,at:Date.now(),config:cfg}})
+      return path
+    },
+    async 'host-confirm'({ack}){
+      await requireOffline()
+      if(ack!==true)throw Error('请先核实停服记录和备份')
+      await pendingStopWrite
+      await unlink(stopFile).catch(e=>{if(e.code!=='ENOENT')throw e})
+      stopFailed=false
+      return true
+    },
+    async 'host-key'({uid,repeat,ack}){
+      await requireOffline()
+      if(!ack||!(/^[1-9]\d{0,9}$/.test(uid))||uid!==repeat||Number(uid)>0xffffffff)throw Error('请核对两次输入的 UID 并确认旧 Key 将失效')
+      const plan=await keyPlan(),number=Number(uid)
+      const selected=await dialog.showSaveDialog(mainWindow,{title:'保存新 Key，请使用新文件名',defaultPath:'联机-'+uid+'-换发.key'})
+      if(selected.canceled||!selected.filePath)return false
+      if(!selected.filePath.toLowerCase().endsWith('.key'))throw Error('请选择 .key 文件')
+      const storePath=await registry(join(managedHome,'remote'),plan.accountsPath,settings.remoteConsole)
+      const store=await exists(storePath)?JSON.parse(await readFile(storePath,'utf8')):null
+      const row=store?.invites?.find(r=>r.uid===number&&!r.revoked)
+      if(row&&!row.finished&&!JSON.parse(await readFile(plan.accountsPath,'utf8')).some(r=>r.uid===number))
+        await remote.context.provision(plan.accountsPath,{uid:number,name:row.name,id:row.id,credential:randomBytes(32).toString('base64url')})
+      const result=await rotate(plan,number,row?.name||'玩家'+uid,selected.filePath)
+      if(row){row.finished=Date.now();row.retryUntil=0;await safeWrite(storePath,store)}
+      await remember({latestConnectionKey:null})
+      return result
+    },
     async 'remote-state'() { return remote.info() },
     async 'remote-enable'(values) {
       const instance = selectedInstance()
@@ -358,7 +454,7 @@ const actions = {
       const settingsValue = remoteSettings(values)
       const prepared = await keyPlan()
       const info = await remote.setup(instance, settingsValue, prepared.accountsPath)
-      try { await remember({ remoteConsole: { instance, settings: settingsValue, accountsPath: prepared.accountsPath } }) }
+      try { await remember({ remoteConsole: { instance, instanceId:await instanceId(prepared.accountsPath), settings: settingsValue, accountsPath: prepared.accountsPath } }) }
       catch (err) { await remote.close(); throw err }
       return info
     },
@@ -366,7 +462,7 @@ const actions = {
     async 'remote-rotate-key'() { return remote.rotateAdminKey() },
     async 'server-update-check'() { if (!clientUpdater) throw new Error('请使用包含更新组件的完整服务端'); return clientUpdater.check() },
     async 'server-update-download'() { if (!clientUpdater) throw new Error('请先更新完整服务端'); return clientUpdater.prepare() },
-    async 'server-update-start'() { if (!clientUpdater) throw new Error('请先更新完整服务端'); if (service || (settings.config && await localTcp((await json(settings.config)).listen))) throw Error('请先正常停止服务再安装更新'); return clientUpdater.launch() },
+    async 'server-update-start'() { updateAllowed(); if (!clientUpdater) throw new Error('请先更新完整服务端'); if (service || (settings.config && await localTcp((await json(settings.config)).listen))) throw Error('请先正常停止服务再安装更新'); return clientUpdater.launch() },
     async 'server-update-auto'({ enabled }) { await remember({ clientUpdateCheckOnStart: Boolean(enabled) }); return true },
 
     async 'connection-endpoints'(values) {
@@ -461,6 +557,7 @@ const actions = {
       return JSON.parse(await cli(server, ['doctor', '--config', needConfig(), '--public', settings.publicKey]))
     },
     async start() {
+      verifyBinding()
       if (clientUpdater?.state.phase === 'restarting') throw Error('正在安装服务端更新');
       if (service) return
       let config = settings.sourceConfig || needConfig()
@@ -487,14 +584,35 @@ const actions = {
       await ensureBilibiliCompatibility(config, { allowWrite: true, probe: localTcp })
       const onlineEnvironment = await onlinePlayers.prepare(config)
       const mailEnvironment = await serverMail.prepare(config)
+      transport=null;saveStats=null;bootError=''
       const task = command(executable(server), ['serve', '--config', config, '--stop-stdin'],
-        { persistent: true, env: { ...process.env, ...onlineEnvironment, ...mailEnvironment } })
+        { persistent: true, onOutput:feedTelemetry, env: { ...process.env, ...onlineEnvironment, ...mailEnvironment } })
       service = { ...task, address: listen, gateway }
-      task.done.catch(err => { lastServiceError = fileError(err) }).finally(() => {
+      task.done.catch(async err => {
+        lastServiceError=fileError(err)
+        stopFailed=true
+        pendingStopWrite=safeWrite(stopFile,{at:Date.now(),saveStats}).catch(()=>{})
+        await pendingStopWrite
+      }).finally(() => {
         if (service?.child === task.child) service = undefined
         send()
       })
       task.child.once('spawn', send)
+      for(let i=0;i<150;i++){
+        if(service?.child!==task.child){await task.done;throw Error('服务提前退出，请检查端口与实例')}
+        if(await localTcp(listen)&&(!gateway||await localTcp(gateway))){
+          if(service?.child===task.child){
+            if(existsSync(resumeFile)){
+              const intent=await json(resumeFile).catch(()=>null)
+              if(intent?.instance===selectedInstance()&&[intent.fromVersion,intent.toVersion].includes(product.version))
+                await unlink(resumeFile).catch(()=>{})
+            }
+            return true
+          }
+        }
+        await new Promise(r=>setTimeout(r,200))
+      }
+      throw Error('服务进程已启动，30 秒内未确认两个监听端口，暂不确认恢复完成')
     },
     async 'server-gameplay-options'() {
       const instance = await importInstance(settings.config)
@@ -531,7 +649,9 @@ const actions = {
       if (!service) return
       const current = service
       current.stop()
-      await current.done
+      try{await current.done}catch{
+        throw Error('服务异常退出，保存未确认。请先备份并检查实例，自动更新已暂停')
+      }
       if (service === current) service = undefined
     },
     async publish({ version, clientVersion }) {
@@ -646,30 +766,36 @@ ipcMain.handle('desktop:action', async (event, name, args) => {
   if (!Object.hasOwn(handlers, name)) return { error: '此窗口不支持该操作' }
   const handler = handlers[name]
   if (name === 'state') { try { return { value: await profile() } } catch (error) { return { error: fileError(error) } } }
-  if (role === 'server' && ['server-online-players', 'server-mail-state', 'server-gameplay-options','remote-state'].includes(name)) {
+  if (role === 'server' && ['server-online-players', 'server-mail-state', 'server-gameplay-options','remote-state','host-summary'].includes(name)) {
     try { return { value: await handler(args || {}) } } catch (error) { return { error: fileError(error) } }
   }
-  try { return { value: await runExclusive(() => handler(args)) } }
+  try { if(role==='server'&&!['host-bind','select-config'].includes(name))verifyBinding(); return { value: await runExclusive(() => handler(args)) } }
   catch (err) { return { error: fileError(err) } }
 })
 
 async function resumeRemoteUpdate() {
   let intent
   try { intent = await json(resumeFile) } catch { return }
-  await unlink(resumeFile)
+  updateAllowed()
   if (intent.instance !== selectedInstance() || !Number.isSafeInteger(intent.at) ||
       intent.at > Date.now() + 5000 || Date.now() - intent.at > 30 * 60000) return
   const journal = await json(join(dirname(resources), '.server-update.json')).catch(() => ({}))
   const updated = product.version === intent.toVersion && journal.phase === 'committed' && journal.version === intent.toVersion
   const oldAvailable = product.version === intent.fromVersion && journal.phase !== 'applying'
-  if (!updated && !oldAvailable) return
+  if (!updated && !oldAvailable) {bootError='更新版本与恢复记录不符，请核对后手动启动。';return}
+  if((intent.attempts||0)>=2){bootError='已停止自动重试。请检查实例与端口后手动启动。';return}
+  await atomicJSON(resumeFile,{...intent,attempts:(intent.attempts||0)+1})
+  remoteResumeMessage='正在启动实例并检查网关'
   await runExclusive(() => actions.server.start())
-  remoteResumeMessage = updated ? '更新已安装，正在恢复原实例。' : '更新未安装成功，正在用原版本恢复实例。'
+  remoteResumeMessage = updated ? '更新已安装，原实例和游戏网关已就绪。' : '更新未完成，原版实例和游戏网关已恢复。'
   send()
 }
 
 app.whenReady().then(async () => {
-  try { settings = await json(stateFile) } catch {}
+  const read=await loadSettings(stateFile)
+  settings=read.data; recovered=read.recovered
+  stopFailed=await exists(stopFile)
+  if(stopFailed)saveStats=(await json(stopFile).catch(()=>null))?.saveStats||null
   mainWindow = new BrowserWindow({
     title: product.name, width: 1180, height: 800, minWidth: 940, minHeight: 640,
     autoHideMenuBar: true, backgroundColor: '#131419',
@@ -678,14 +804,14 @@ app.whenReady().then(async () => {
   mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   mainWindow.webContents.on('will-navigate', event => event.preventDefault())
   const config = settings.remoteConsole
-  if (config && config.instance === selectedInstance()) {
+  if (!needsChoice() && config && config.instance === selectedInstance()) {
     try { await remote.setup(config.instance, config.settings, config.accountsPath) }
     catch (err) { remote.context.report(err) }
   }
   await mainWindow.loadFile(page, { query: { role } })
-  try { await resumeRemoteUpdate() } catch (err) { remote.context.report(err) }
-  if (clientUpdater && settings.clientUpdateCheckOnStart !== false) setTimeout(() => {
-    if (!busy && !quitting) void clientUpdater.check().catch(() => {})
+  try { await resumeRemoteUpdate() } catch (err) { bootError='未能确认更新后恢复，已保留重启记录。请检查实例并启动。';remote.context.report(err) }
+  if (clientUpdater) setTimeout(async () => {
+    if (!busy && !quitting && !await clientUpdater.restorePrepared().catch(()=>false) && settings.clientUpdateCheckOnStart !== false) void clientUpdater.check().catch(() => {})
   }, 1800).unref()
   if (clientUpdater) setTimeout(() => void cleanupHelpers(updateHome), 3000).unref()
 })
@@ -715,6 +841,7 @@ app.on('before-quit', event => {
       try { task.stop() } catch (error) { console.error('Task shutdown failed', error) }
     }
     await Promise.allSettled(pending.map(task => task.done))
+    await pendingStopWrite
     drainComplete = true
     app.quit()
   })()

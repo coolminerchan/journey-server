@@ -12,3 +12,4 @@ a{color:#155a4c} .buttons,.metrics,.section-heading{display:flex;align-items:cen
 .success{background:#eaf6f2;border:1px solid #c1e2d7;padding:14px;border-radius:9px;margin-top:12px}.success a.button{display:inline-block;margin-top:10px}.success button{margin-top:10px}
 ul{padding:0;list-style:none;margin:18px 0 0} li{border-top:1px solid #e1ebea;padding:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px} #players p{border-bottom:1px solid #e1ebea;padding:6px 0;margin:0}
 [hidden]{display:none!important} #status{min-height:1em} @media(max-width:720px){.grid{grid-template-columns:1fr} main{margin:24px auto}.panel{padding:17px}}
+\nselect,input[type=search]{border:1px solid #8da7aa;border-radius:.6rem;padding:9px;font:inherit;max-width:100%} #pages{align-self:center} #clear-download{margin-top:10px} #capacity{font-size:.9rem}\n
