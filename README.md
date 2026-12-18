@@ -6,8 +6,8 @@ A Windows x64 host for miaomiao Journey multiplayer sessions. The desktop manage
 
 1. Download the Windows x64 server package from [Releases](https://github.com/coolminerchan/journey-server/releases).
 2. Extract the complete package to a writable folder. Run `服务端管理.exe`. Install the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/consumer/) if Windows requests it.
-3. On first launch, the manager creates an empty world, a SQLite database, per-instance keys and the two supported PC channel manifests. Open **运行概览 → 检查配置** and start the service.
-4. To invite another computer, configure your network and the advertised connection addresses, then export one Key per player. See the [hosting guide](docs/hosting.md).
+3. On first launch, the manager creates an empty world, a SQLite database, per-instance keys and signed manifests for two PC channels (`cn-pc` and `cn-bilibili-pc`) and a separate Android channel (`cn-android`). Use a personal [connection code](docs/connection-codes.md) across platforms. Legacy Key files are platform-specific. See the [Android channel guide](docs/android.md) for setup and existing instances. Open **运行概览 → 检查配置** and start the service.
+4. To invite another computer, configure your network and the advertised connection addresses, then copy one personal code per player. See the [hosting guide](docs/hosting.md).
 
 ## Usage
 
@@ -27,7 +27,7 @@ Players connect with the separate [miaomiao Journey client](https://github.com/c
 
 ## Updating
 
-Users of an earlier host package can install this release from **版本更新**, or extract the full package over the same directory after stopping the service, closing the manager and backing up the whole directory. If the manager detects a different instance after a move, compare the database paths and account counts in the overview before selecting one. Keep private migration backups outside the program directory. See the [1.2.0 release notes](docs/RELEASE-1.2.0.md).
+Users of an earlier host package can install this release from **版本更新**, or extract the full package over the same directory after stopping the service, closing the manager and backing up the whole directory. If the manager detects a different instance after a move, compare the database paths and account counts in the overview before selecting one. Keep private migration backups outside the program directory. See the [1.2.1 release notes](docs/RELEASE-1.2.1.md).
 
 ## Source and issues
 

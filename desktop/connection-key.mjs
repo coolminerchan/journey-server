@@ -4,6 +4,7 @@ import { isIP } from 'node:net'
 import { dirname, join, resolve } from 'node:path'
 
 const versionPattern = /^\d{4}(?:-\d{2}){5}$/
+import {channel as android,program,resource} from './android-channel.mjs'
 const supported = new Set(['cn-pc', 'cn-bilibili-pc'])
 export function assertClientVersion(inspected, config) {
   if (inspected.program_version !== config.client_version)
@@ -36,10 +37,13 @@ export function validateConnectionKey(value) {
   if (!server || !player || !Array.isArray(profiles) || !profiles.length || profiles.length > 2) throw new Error('联机 Key 缺少服务器或玩家信息')
   if (!Number.isInteger(player.uid) || player.uid < 1 || player.uid > 0xffffffff || !/^[A-Za-z0-9_-]{43}$/.test(player.access_code || '')) throw new Error('联机 Key 中的玩家身份或访问码无效')
   if (typeof server.public_key !== 'string' || !/^[A-Za-z0-9+/]{43}=$/.test(server.public_key) || Buffer.from(server.public_key, 'base64').length !== 32) throw new Error('联机 Key 的资源公钥无效')
+  const isAndroid = profiles.some(row => row?.channel === android)
+  if (isAndroid && (profiles.length !== 1 || profiles[0].manifest_path !== '/releases/cn-android/manifest.json' ||
+        profiles[0].client_version !== program || profiles[0].resource_version !== resource)) throw Error('安卓 Key 必须单独签发，且版本须与当前安装包一致')
   const seen = new Set()
   const checked = profiles.map(profile => {
-    if (!supported.has(profile.channel) || seen.has(profile.channel) || !versionPattern.test(profile.client_version) ||
-      typeof profile.manifest_path !== 'string' || !/^\/(?:manifest\.json|releases\/(?:cn-pc|cn-bilibili-pc)\/manifest\.json)$/.test(profile.manifest_path) ||
+    if ((!isAndroid && !supported.has(profile?.channel)) || seen.has(profile.channel) || !versionPattern.test(profile.client_version) ||
+      typeof profile.manifest_path !== 'string' || !/^\/(?:manifest\.json|releases\/(?:cn-pc|cn-bilibili-pc|cn-android)\/manifest\.json)$/.test(profile.manifest_path) ||
       profile.resource_version && !versionPattern.test(profile.resource_version)) throw new Error('联机 Key 中的渠道配置无效')
     if (!versionPattern.test(profile.resource_version || '')) throw new Error('此联机 Key 缺少渠道资源版本，请管理员重新导出')
     if (profile.manifest_path !== '/manifest.json' && !profile.manifest_path.includes('/' + profile.channel + '/')) throw new Error('联机 Key 的资源渠道不一致')
@@ -67,6 +71,7 @@ export function connectionSummary(key) {
 }
 export async function installConnectionKey(root, key, inspected) {
   key = validateConnectionKey(key)
+  if (key.profiles[0].channel === android) throw Error('请使用 PC 版联机 Key')
   const channel = inspected ? inspected.sdk_layout === 'pcgamesdk' ? 'cn-bilibili-pc' : 'cn-pc' : key.profiles[0].channel
   const profile = key.profiles.find(item => item.channel === channel)
   if (!profile) throw new Error('此联机 Key 不支持当前游戏渠道，请向管理员取得对应版本')
@@ -84,24 +89,31 @@ export async function installConnectionKey(root, key, inspected) {
   await writeFile(join(folder, 'client.json'), JSON.stringify(config, null, 2), { mode: 0o600 })
   return { config: join(folder, 'client.json'), credential: join(folder, 'access.key'), key: join(folder, 'connection.key'), summary: connectionSummary(key) }
 }
-export async function serverProfiles(configPath) {
+export async function serverProfiles(configPath, platform = 'pc') {
+  if (!['pc','android'].includes(platform)) throw Error('无效的客户端平台')
   const config = JSON.parse((await readFile(configPath, 'utf8')).replace(/^\uFEFF/, '')), base = dirname(configPath)
   const profiles = []
   for (const [channel, path] of [['', config.pack_dir], ...Object.entries(config.pack_channels || {})]) {
+    // A missing or disabled mobile channel must not block PC Key exports.
+    if ((channel === android) !== (platform === 'android')) continue
     const envelope = JSON.parse(await readFile(join(resolve(base, path), 'manifest.json'), 'utf8'))
     const manifest = envelope.manifest || envelope
-    if (!supported.has(manifest.channel)) continue
+    if (platform === 'android') {
+      if (manifest.channel !== android || manifest.client_version !== program) throw Error('安卓渠道的签名清单与目标版本不符')
+    } else if (!supported.has(manifest.channel)) continue
     if (channel && channel !== manifest.channel) throw new Error('资源包渠道与服务配置不一致')
     profiles.push({ channel: manifest.channel, client_version: manifest.client_version,
       manifest_path: channel ? `/releases/${channel}/manifest.json` : '/manifest.json' })
   }
   if (config.lolo?.working_directory) {
     try {
-      const working = resolve(base, config.lolo.working_directory), native = JSON.parse(await readFile(join(working, 'config.json'), 'utf8'))
-      const versions = JSON.parse(await readFile(join(resolve(working, native.Resources.DataPath), 'ClientVersion.json'), 'utf8'))
+      const working = resolve(base, config.lolo.working_directory), native = JSON.parse((await readFile(join(working, 'config.json'), 'utf8')).replace(/^\uFEFF/, ''))
+      const versions = JSON.parse((await readFile(join(resolve(working, native.Resources.DataPath), 'ClientVersion.json'), 'utf8')).replace(/^\uFEFF/,''))
       for (const profile of profiles) {
-        const resource = versions.VersionMap?.[profile.client_version]?.split('_')[1]
-        if (versionPattern.test(resource || '')) profile.resource_version = resource
+        const mapping = versions.VersionMap?.[profile.client_version]
+        if (platform === 'android' && mapping !== program + '_' + resource) continue
+        const mappedResource = mapping?.split('_')[1]
+        if (versionPattern.test(mappedResource || '')) profile.resource_version = mappedResource
       }
     } catch {}
   }

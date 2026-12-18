@@ -33,6 +33,7 @@ func missingReferences(player *model.Player) []string {
 		if c == nil {
 			continue
 		}
+		checkWornOutfit(player, c, missing)
 		weapon(c.GatherWeapon)
 		weapon(c.MpGameWeapon)
 		for _, preset := range c.EquipmentPresetList {

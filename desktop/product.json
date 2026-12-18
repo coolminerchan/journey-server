@@ -1,1 +1,6 @@
-{"version": "1.2.0", "role": "server", "name": "miaomiao Journey Server", "releaseChannel": "stable"}
+{
+  "version": "1.2.1",
+  "role": "server",
+  "name": "miaomiao Journey Server",
+  "releaseChannel": "stable"
+}

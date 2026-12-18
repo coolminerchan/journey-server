@@ -415,6 +415,9 @@ func (s *Player) BuyShop(shop, grid, item, times uint32, now time.Time) ([]*prot
 	// Several nested components may update the same stack. Publish the final
 	// inventory total once, while preserving every distinct equipment instance.
 	changed = finalShopNotices(quote, changed)
+	if gdconf.ShopLifeWeaponAllowed(shop, grid, state.PoolID, uint32(choice.Index), item) {
+		changed = append(changed, quote.SelectOwnedLifeTools()...)
+	}
 	if diamondShortfall > 0 {
 		for _, id := range []uint32{102, 108} {
 			found := false

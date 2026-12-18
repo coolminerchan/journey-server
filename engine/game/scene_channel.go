@@ -334,6 +334,10 @@ func (c *ChannelInfo) serverSceneSync(ctx *ServerSceneSyncCtx) {
 	case proto.SceneActionType_SceneActionType_Enter: // 进入场景
 		serverData.Player = c.GetPbScenePlayer(ctx.ScenePlayer)
 	case proto.SceneActionType_SceneActionType_Leave: // 退出场景
+	case proto.SceneActionType_SceneActionType_UpdateCharacterDead:
+		if row := ctx.NewTeamSceneCharacter(serverData); row != nil && ctx.ScenePlayer.CurScene != nil {
+			row.IsDead = ctx.ScenePlayer.CurScene.GetScenePlayerInfo().JourneyDown(ctx.CharacterId)
+		}
 	case proto.SceneActionType_SceneActionType_UpdateEquip: /*更新装备*/
 		sceneCharacter := ctx.NewTeamSceneCharacter(serverData)
 		ctx.ScenePlayer.CurScene.GetScenePlayerInfo().UpdateCharacterEquip(sceneCharacter)

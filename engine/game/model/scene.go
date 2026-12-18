@@ -4,6 +4,7 @@ import (
 	"gucooing/lolo/gdconf"
 	"gucooing/lolo/pkg/log"
 	"gucooing/lolo/pkg/world"
+	"sync"
 	"time"
 
 	"gucooing/lolo/pkg/alg"
@@ -356,13 +357,28 @@ func (si *SceneInfo) GetGatherLimit(t uint32) *GatherLimit {
 }
 
 // 队伍场景信息
+func (p *ScenePlayerInfo) JourneyDown(id uint32) bool {
+	_, down := p.journeyDown.Load(id)
+	return down
+}
+
+func (p *ScenePlayerInfo) UpdateJourneyDown(id uint32, down bool) bool {
+	if down {
+		_, present := p.journeyDown.LoadOrStore(id, true)
+		return !present
+	}
+	_, present := p.journeyDown.LoadAndDelete(id)
+	return present
+}
+
 type ScenePlayerInfo struct {
-	*Player  // 玩家主体
-	Pos      *proto.Vector3
-	Rot      *proto.Vector3
-	Team     *TeamInfo
-	SceneId  uint32
-	TempPack *SceneTempPack // 临时背包
+	journeyDown sync.Map
+	*Player     // 玩家主体
+	Pos         *proto.Vector3
+	Rot         *proto.Vector3
+	Team        *TeamInfo
+	SceneId     uint32
+	TempPack    *SceneTempPack // 临时背包
 }
 
 func (p *ScenePlayerInfo) GetScenePlayerInfo() *ScenePlayerInfo {
@@ -468,7 +484,7 @@ func (p *ScenePlayerInfo) GetPbSceneCharacter(characterId uint32) (info *proto.S
 		Armors:              make([]*proto.BaseArmor, 0),
 		Posters:             make([]*proto.BasePoster, 0),
 		GatherWeapon:        0, // ok
-		IsDead:              false,
+		IsDead:              p.JourneyDown(characterId),
 		InscriptionId:       0,
 		InscriptionLv:       0,
 		MpGameWeapon:        p.Player.MPSceneWeapon(characterInfo),

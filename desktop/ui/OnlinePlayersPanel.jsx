@@ -42,12 +42,12 @@ export default function OnlinePlayersPanel({ running, instance }) {
     <div className="online-summary"><div><span>在线人数</span><strong data-testid="online-count">{current?.available ? current.count : '—'}</strong></div>
       <div><span>最近更新</span><strong>{current?.available ? new Date(current.sampled_at_ms).toLocaleTimeString('zh-CN', { hour12: false }) : '等待会话'}</strong></div></div>
     {current?.available ? current.count === 0 ? <div className="empty">服务运行中，当前没有在线玩家。</div> : <div className="online-table-wrap"><table className="online-table">
-      <thead><tr><th>玩家 UID</th><th>昵称</th><th>当前地图</th><th>频道</th></tr></thead>
+      <thead><tr><th>玩家 UID</th><th>昵称</th><th>平台</th><th>当前地图</th><th>频道</th></tr></thead>
       <tbody>{current.players.map(player => <tr key={player.local_user_id}>
-        <td>{player.uid || '未映射'}</td><td>{player.name || '未设置昵称'}</td>
+        <td>{player.uid || '未映射'}</td><td>{player.name || '未设置昵称'}</td><td>{player.platform || '—'}</td>
         <td>{player.scene_id ? `${sceneNames[player.scene_id] || '地图'} · ${player.scene_id}` : '正在进入场景'}</td>
         <td>{player.channel_id || '—'}</td></tr>)}</tbody></table></div>
       : <div className="empty" role="status"><CircleHelp size={17} /><span>{current?.reason || '正在读取在线会话…'}</span></div>}
-    <p className="online-help">在线人数按游戏连接会话统计；短暂重连时，显示可能稍有延迟。</p>
+    <p className="online-help">平台来自本次登录时游戏报告的系统信息，仅供参考。重连期间在线人数可能稍有延迟。</p>
   </section>
 }

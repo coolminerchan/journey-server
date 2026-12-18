@@ -11,6 +11,8 @@ import { OnlinePlayers } from './online-players.mjs'
 import { gameplayOptions, setGameplayOption } from './local-gameplay-options.mjs'
 import { ServerMail } from './server-mail.mjs'
 import { ensureBilibiliCompatibility } from './channel-compat.mjs'
+import { enableAndroid } from './android-channel.mjs'
+import { syncCodes } from './direct-admin.mjs'
 import { readConnectionKey } from './connection-key.mjs'
 import { PlayerKeys, preparePlayerKey, serverEndpoints } from './server-connection.mjs'
 import { RemoteConsole, remoteSettings } from './remote-console.mjs'
@@ -94,13 +96,30 @@ const accountImport = new AccountImport({ instance: () => importInstance(needCon
 const server = native('overfield-server')
 const playerKeys = new PlayerKeys({ root: join(app.getPath('userData'), 'player-keys'),
   createAccount: (accounts, uid) => cli(server, ['account-add', '--accounts', accounts, '--uid', uid]) })
-async function keyPlan() {
+async function keyPlan(platform = 'pc') {
   const config = needConfig()
-  await ensureBilibiliCompatibility(config, { allowWrite: !service, probe: localTcp })
-  return preparePlayerKey(config, settings.publicKey, settings.connectionEndpoints?.[config])
+  if (platform === 'pc') await ensureBilibiliCompatibility(config, { allowWrite: !service, probe: localTcp })
+  return preparePlayerKey(config, settings.publicKey, settings.connectionEndpoints?.[config], platform)
+}
+let codeHealth=null
+async function playerCodes(opts={}) {
+  const config=needConfig()
+  const data=await json(config)
+  const pc=await keyPlan()
+  const mobile=data.pack_channels?.['cn-android'] ? await keyPlan('android') : null
+  const summary=await syncCodes(pc,mobile,opts)
+  const {created,active,disabled,total,android,api,reroute,changed}=summary
+  codeHealth={config,created,active,disabled,total,android,api,reroute,changed}
+  return summary
+}
+// This maintenance pass must not block legacy PC startup or issuance.
+async function refreshCodes(opts={}) {
+  try { await playerCodes(opts) }
+  catch { codeHealth={config:settings.config,warning:'连接码同步未完成，请检查连接地址、签名渠道和实例备份，再手动同步。原 Key 文件仍可用。'} }
 }
 async function issuePlayerKey(prepared, player) {
   const value = await playerKeys.issue(prepared, player)
+  await refreshCodes({nameUID:value.uid,name:value.name})
   try { await remember({ latestConnectionKey: { ...value, accountsPath: prepared.accountsPath } }) }
   catch { value.warning = '联机 Key 已生成，本次领取记录未能保存；文件仍在 Key 目录中' }
   return value
@@ -169,6 +188,7 @@ const remote = new RemoteConsole({
       '--name=' + name,'--registration-id',id]).done
     await command(executable(server), ['account-register','--accounts',accountsPath,'--uid',String(uid)],
       { input: credential + '\n' }).done
+    await refreshCodes({nameUID:uid,name})
   },
   async status() {
     const update = clientUpdater?.state
@@ -311,7 +331,7 @@ async function profile() {
       const data = await json(settings.config)
       if (role === 'server') {
         if (typeof data.listen !== 'string' || typeof data.pack_dir !== 'string') throw new Error('请选择服务端配置')
-        config = { path: settings.config, listen: data.listen, verifier: data.check_listen,
+        config = { path: settings.config, android: Boolean(data.pack_channels?.['cn-android']), listen: data.listen, verifier: data.check_listen,
           accounts: resolve(dirname(settings.config), data.accounts || 'accounts.json'), lolo: Boolean(data.lolo), tls: Boolean(data.tls_cert) }
         if (data.lolo) { try { const instance = await importInstance(settings.config); config.entranceMode = instance.allAccountOpen ? 'full' : instance.mode; config.allAccountOpen = instance.allAccountOpen } catch {} }
       } else {
@@ -337,6 +357,7 @@ async function profile() {
     ...(offline ? { offline: await offline.state(), connection: settings.connection?.summary } : {}),
     ...(role === 'server' ? { clientUpdate: clientUpdater?.state, clientUpdateCheckOnStart: settings.clientUpdateCheckOnStart !== false } : {}),
     ...(role === 'server' ? { connectionEndpoints, connectionEndpointError,
+      codeHealth:codeHealth?.config===settings.config?codeHealth:null,
       connectionEndpointSource: settings.connectionEndpoints?.[settings.config] ? 'saved' : 'config',
       latestConnectionKey: settings.latestConnectionKey?.accountsPath === config?.accounts ? settings.latestConnectionKey : null } : {}), role }
 }
@@ -445,6 +466,7 @@ const actions = {
       const result=await rotate(plan,number,row?.name||'玩家'+uid,selected.filePath)
       if(row){row.finished=Date.now();row.retryUntil=0;await safeWrite(storePath,store)}
       await remember({latestConnectionKey:null})
+      await refreshCodes({nameUID:number,name:row?.name})
       return result
     },
     async 'remote-state'() { return remote.info() },
@@ -469,6 +491,7 @@ const actions = {
       const config = needConfig()
       const checked = await serverEndpoints(config, values)
       await remember({ connectionEndpoints: { ...settings.connectionEndpoints, [config]: checked } })
+      await refreshCodes()
       return true
     },
     async 'open-player-keys'() {
@@ -479,25 +502,61 @@ const actions = {
       await shell.openPath(folder)
       return true
     },
-    async 'export-connection-key'({ uid, name = '' }) {
+    async 'enable-android-channel'() {
+      updateAllowed()
+      await requireOffline()
+      const config = settings.sourceConfig || needConfig()
+      const result = await enableAndroid(config,executable(server),settings.publicKey,localTcp)
+      if (settings.sourceConfig && bundledEngine) {
+        const current = await prepareManagedServer(config, settings.config, bundledEngine)
+        if (current !== settings.config) await remember({config:current, sourceConfig:null})
+      }
+      await refreshCodes()
+      return result
+    },
+    async 'connection-codes'({query='',page=1}={}) {
+      return playerCodes({list:true,query,page})
+    },
+    async 'connection-code-show'({uid}) {
+      return playerCodes({action:'show',uid})
+    },
+    async 'connection-code-rotate'({uid,ack}) {
+      return playerCodes({action:'rotate',uid,ack})
+    },
+    async 'connection-code-disable'({uid,ack}) {
+      return playerCodes({action:'disable',uid,ack})
+    },
+    async 'connection-code-create'({uid,name=''}) {
+      if (typeof name!=='string'||[...name.trim()].length>16||/[\p{Cc}\p{Cf}<>]/u.test(name))
+        throw Error('玩家昵称最多 16 个可显示字符')
+      return actions.server['export-connection-key']({uid,name,platform:'pc',codeOnly:true})
+    },
+    async 'export-connection-key'({ uid, name = '', platform = 'pc',codeOnly=false }) {
+      if (!['pc','android'].includes(platform)) throw Error('客户端平台无效')
       if (!/^[1-9]\d{0,9}$/.test(uid) || Number(uid) > 0xffffffff) throw new Error('请输入有效的玩家 UID')
-      const config = needConfig(), cfg = await json(config), prepared = await keyPlan(), accountsPath = prepared.accountsPath
+      const config = needConfig(), cfg = await json(config), prepared = await keyPlan(platform), accountsPath = prepared.accountsPath
       const accounts = await exists(accountsPath) ? JSON.parse(await readFile(accountsPath, 'utf8')) : []
       const existing = accounts.some(item => item.uid === Number(uid))
       let running = Boolean(service) || await localTcp(cfg.listen)
       if (!running && cfg.lolo?.working_directory) {
         const nativeConfig = await json(resolve(dirname(config), cfg.lolo.working_directory, 'config.json'))
-        running = await localTcp((nativeConfig.GateWay?.OuterIp || '127.0.0.1') + ':' + nativeConfig.GateWay?.OuterPort)
+        running = await localTcp(nativeConfig.GateWay?.OuterAddr || (nativeConfig.GateWay?.OuterIp || '127.0.0.1') + ':' + nativeConfig.GateWay?.OuterPort)
       }
       if (!existing && running) throw new Error('新增玩家请先停止服务，导入或初始化角色后再生成联机 Key')
-      const selection = await dialog.showSaveDialog(mainWindow, { title: '保存玩家联机 Key', defaultPath: '联机-' + uid + '.key' })
+      if (codeOnly && existing) return playerCodes({action:'show',uid})
+      if (codeOnly) await playerCodes()
+      const selection = codeOnly ? {canceled:false} : await dialog.showSaveDialog(mainWindow, { title: platform === 'android' ? '保存安卓联机 Key' : '保存玩家联机 Key', defaultPath: (platform === 'android' ? '安卓联机-' : '联机-') + uid + '.key' })
       if (selection.canceled) return false
-      if (!running && cfg.lolo) {
+      if (!running && cfg.lolo && (!existing || platform === 'pc')) {
         const instance = await importInstance(config, bundledEngine)
         await command(instance.executable, ['save-import', 'init', '--database', instance.database]).done
         const python = join(toolkitDir, 'tools/python/python.exe')
         const script = bundled ? join(resources, 'initialize_player.py') : join(repo, 'scripts/initialize_player.py')
         await command(python, ['-B', '-X', 'utf8', script, '--database', instance.database, '--sdk-uid', uid, '--name', name.trim() || '玩家' + uid]).done
+      }
+      if(codeOnly) {
+        const issued=await playerKeys.issue(prepared,{uid,name:name.trim(),codeOnly:true})
+        return playerCodes({action:'show',uid,nameUID:issued.uid,name:issued.name})
       }
       try {
         return await issuePlayerKey(prepared, { uid, name: name.trim(), path: selection.filePath })
@@ -582,6 +641,7 @@ const actions = {
       }
       lastServiceError = ''
       await ensureBilibiliCompatibility(config, { allowWrite: true, probe: localTcp })
+      await refreshCodes()
       const onlineEnvironment = await onlinePlayers.prepare(config)
       const mailEnvironment = await serverMail.prepare(config)
       transport=null;saveStats=null;bootError=''

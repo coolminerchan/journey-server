@@ -8,7 +8,7 @@ import (
 )
 
 func (g *Game) AbilityBadgeList(s *model.Player, msg *alg.GameMsg) {
-	rsp := s.NebulaView()
+	rsp := journeyBadgeList(s)
 	rsp.Status = proto.StatusCode_StatusCode_Ok
 	defer g.send(s, msg.PacketId, rsp)
 }

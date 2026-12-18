@@ -44,7 +44,7 @@ export class OnlinePlayers {
       if (age < -2000 || age > 10000) return unavailable('stale', '在线会话暂未更新，请稍后刷新并检查游戏服务状态。')
       return { available: true, status: 'running', count: value.count, sampled_at_ms: value.sampled_at_ms,
         players: value.players.map(row => ({ uid: row.uid, local_user_id: row.local_user_id,
-          name: row.name, scene_id: row.scene_id, channel_id: row.channel_id })) }
+          name: row.name, scene_id: row.scene_id, channel_id: row.channel_id, platform: ['Android', 'Windows'].includes(row.platform) ? row.platform : '' })) }
     } catch (error) {
       if (error.code === 'ENOENT') return unavailable('waiting', '游戏服务正在启动，等待首次在线会话。')
       return unavailable('unavailable', '暂时无法读取在线会话，请稍后刷新。')

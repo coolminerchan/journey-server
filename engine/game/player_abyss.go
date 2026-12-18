@@ -8,4 +8,5 @@ import (
 
 func (g *Game) AbyssInfo(s *model.Player, msg *alg.GameMsg) {
 	g.send(s, msg.PacketId, s.AbyssResponse(time.Now()))
+	g.journeyAbyssNotice(s)
 }

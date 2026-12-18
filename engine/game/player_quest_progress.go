@@ -786,6 +786,7 @@ func (g *Game) questPositiveEvent(s *model.Player, event questEvent) proto.Statu
 
 func (g *Game) AcceptQuest(s *model.Player, msg *alg.GameMsg) {
 	req := msg.Body.(*proto.AcceptQuestReq)
+	req = androidFirstQuest(req)
 	rsp := &proto.AcceptQuestRsp{Status: proto.StatusCode_StatusCode_BadReq}
 	defer g.send(s, msg.PacketId, rsp)
 	if code := g.ensureMapDailyActivation(s, 0, time.Now(), true); code != 1 {
@@ -863,6 +864,9 @@ func (g *Game) NpcTalk(s *model.Player, msg *alg.GameMsg) {
 		}
 	}
 	if !matched {
+		if req.TalkType == 1 && androidStoryCue(s, e.Scene, req.Id) {
+			rsp.Status = proto.StatusCode_StatusCode_Ok
+		}
 		return
 	}
 	rsp.Status = g.questPositiveEvent(s, e)

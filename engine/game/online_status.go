@@ -21,6 +21,7 @@ const onlineStatusSessionEnv = "MIAOMIAO_ONLINE_STATUS_SESSION"
 var onlineStatusSessionPattern = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$`)
 
 type onlinePlayerRow struct {
+	Platform    string `json:"platform,omitempty"`
 	UID         uint32 `json:"uid"`
 	LocalUserID uint32 `json:"local_user_id"`
 	Name        string `json:"name"`
@@ -90,7 +91,7 @@ func (g *Game) onlineStatusSample(now time.Time) onlineStatusSample {
 		if player == nil || !player.Online || player.NetFreeze || player.Conn == nil || player.UserId == 0 {
 			continue
 		}
-		row := onlinePlayerRow{LocalUserID: player.UserId, Name: player.NickName}
+		row := onlinePlayerRow{LocalUserID: player.UserId, Name: player.NickName, Platform: player.JourneyPlatform}
 		if g.wordInfo != nil {
 			if scene := g.wordInfo.getScenePlayer(player); scene != nil {
 				if scene.CurScene != nil {

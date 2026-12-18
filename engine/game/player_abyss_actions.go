@@ -116,47 +116,16 @@ func (g *Game) AbyssQuestReward(s *model.Player, msg *alg.GameMsg) {
 	if condition == nil || condition.CountParam <= 0 {
 		return
 	}
-	current := s.AbyssResponse(time.Now()).AbyssInfo.SeasonInfo[req.SeasonId]
-	if current == nil {
+	prior, current, valid := journeyAbyssProgress(s, req.SeasonId)
+	if !valid {
 		return
 	}
-	// The old archive has no verified season-award receipt. Claim only a
-	// threshold first reached by a new, verified instance completion.
-	var source proto.AbyssInfoRsp
-	pb.Unmarshal(s.GameplayState().Abyss, &source)
-	prior := source.GetAbyssInfo().GetSeasonInfo()[req.SeasonId]
-	count := func(row *proto.AbyssSeasonInfo) uint64 {
-		if row == nil {
-			return 0
-		}
-		set := map[uint32]bool{}
-		for _, m := range []map[uint32]*proto.AbyssDungeonInfo{row.DungeonInfo, row.DungeonInfo50, row.DungeonInfo0} {
-			for id, v := range m {
-				if v.FinishTime > 0 {
-					set[id] = true
-				}
-			}
-		}
-		if condition.NewAchieveCondition == 6 {
-			for _, id := range condition.Param {
-				if !set[uint32(id)] {
-					return 0
-				}
-			}
-			return 1
-		}
-		return uint64(len(set))
-	}
-	if condition.NewAchieveCondition != 6 && condition.NewAchieveCondition != 59 {
+	kind, threshold := condition.NewAchieveCondition, uint64(condition.CountParam)
+	if kind != 6 && kind != 58 && kind != 59 || prior.count(kind, condition.Param) >= threshold {
 		rsp.Status = proto.StatusCode_StatusCode_ModuleClose
 		return
 	}
-	threshold := uint64(condition.CountParam)
-	if count(prior) >= threshold {
-		rsp.Status = proto.StatusCode_StatusCode_ModuleClose
-		return
-	}
-	if count(current) < threshold {
+	if current.count(kind, condition.Param) < threshold {
 		return
 	}
 	rewards, ok := progressReward(reward, progressLevel(s))

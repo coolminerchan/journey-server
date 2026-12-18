@@ -1,14 +1,15 @@
 # Build on Windows x64
 
-Use Go 1.26.2, Node.js 24, Python 3.11 or later for packaging, and Visual Studio C++ Build Tools with a Windows SDK. The managed runtime uses WebView2. The vendored Go modules allow both services to build offline. Set `GOCACHE`, `GOMODCACHE`, `GOTMPDIR`, `TEMP` and the npm cache to a writable development volume with adequate space.
+Use Go 1.27.4, Node.js 24, Python 3.11 or later for packaging, and Visual Studio C++ Build Tools with a Windows SDK. The managed runtime uses WebView2. The vendored Go modules allow both services to build offline. Set `GOCACHE`, `GOMODCACHE`, `GOTMPDIR`, `TEMP` and the npm cache to a writable development volume with adequate space.
 
 ```powershell
 New-Item -Type Directory -Force build | Out-Null
+$env:CGO_ENABLED = '0'
 Push-Location engine
-go build -trimpath -buildvcs=false -mod=vendor -o ../build/Lolo.exe .
+go build -trimpath -buildvcs=false -mod=vendor -ldflags "-s -w -buildid=" -o ../build/Lolo.exe .
 Pop-Location
 Push-Location gateway
-go build -trimpath -buildvcs=false -mod=vendor -o ../build/overfield-server.exe ./cmd/overfield-server
+go build -trimpath -buildvcs=false -mod=vendor -ldflags "-s -w" -o ../build/overfield-server.exe ./cmd/overfield-server
 Pop-Location
 Push-Location desktop
 npm ci --ignore-scripts
@@ -28,3 +29,5 @@ For a fork, set its repository and Ed25519 public key in `desktop/server-update.
 
 Engine and gateway sources are in separate Go modules. Game configuration tables and first-launch defaults are under `defaults`. The instance database and signing material are generated when the manager starts.
 
+
+For a byte comparison with 1.2.1, build each executable from the corresponding source archive shipped beside it. The release archives omit tests, including the vendor helper files github.com/gin-gonic/gin/test_helpers.go and modernc.org/mathutil/test_deps.go. The repository retains the test suite for development. To reproduce the bundled UI, use the pinned desktop dependencies and build a standalone copy of desktop/ui alongside capturelib outside the desktop package scope, with a relative base URL.

@@ -189,7 +189,7 @@ function App() {
     </>,
     activities: <Activities key={config?.path || config?.name || ''} act={act} busy={busy} disabled={!config} />,
     storage: <>
-      <ArtHeading title="账号与存档" description="导入账号与家园，发放一份 Key 即可联机。" art={artwork.harbor} />
+      <ArtHeading title="账号与存档" description="导入账号与家园，复制连接码给玩家即可联机。" art={artwork.harbor} />
       <BatchImportPanel act={act} busy={busy} running={state.running} configured={Boolean(config?.lolo)} />
       <Card icon={Archive} title="逐个导入账号与家园（高级）" help="选择 ZIP 备份。账号导入后自动生成联机 Key；家园包可另选接收账号。">
         <div className="actions">{actionButton('import-preview', '选择备份并预览', FileJson, { disabled: !config?.lolo })}</div>

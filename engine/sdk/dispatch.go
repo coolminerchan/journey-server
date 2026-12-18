@@ -107,7 +107,12 @@ func clientHotUpdate(c *gin.Context) {
 		ServerId:             "10001",
 		OpenCs:               true,
 	}
-	if version, localCDN := negotiatedRetailContent(c, req.Version, info.CurrentVersion); version != "" {
+	if req.Version == "2026-10-21-14-08-39" {
+		info.Server = "cn-android"
+		info.HotOssUrl = "http://127.0.0.1:18881/Resources;http://127.0.0.1:18881/Resources"
+		info.SsServerUrl, info.PayUrl = "", ""
+		info.OpenErrorLog, info.OpenNetConnectingLog = false, false
+	} else if version, localCDN := negotiatedRetailContent(c, req.Version, info.CurrentVersion); version != "" {
 		info.CurrentVersion = version
 		info.HotOssUrl = localCDN + ";" + localCDN
 	}

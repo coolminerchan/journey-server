@@ -14,6 +14,7 @@ import (
 )
 
 type Player struct {
+	JourneyPlatform   string                 `json:"-"`
 	VirtualPaidOrders uint32                 `json:"virtualPaidOrders,omitempty"`
 	Koi               map[string]*KoiAccount `json:"koi,omitempty"`
 	Wardrobe          *WardrobeDyes          `json:"wardrobeDyes,omitempty"`

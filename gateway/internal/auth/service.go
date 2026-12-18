@@ -30,6 +30,7 @@ type ticket struct {
 }
 
 type Service struct {
+	direct       directCache
 	accountsPath string
 	accountsFile os.FileInfo
 	accountMu    sync.Mutex
@@ -101,7 +102,10 @@ func (s *Service) account(digest [sha256.Size]byte) uint32 {
 	if s.refreshAccounts() != nil {
 		return 0
 	}
-	return s.accounts[digest]
+	if uid := s.accounts[digest]; uid != 0 {
+		return uid
+	}
+	return s.directPlayerLocked(digest).UID
 }
 
 func (s *Service) hasAccount(uid uint32) bool {

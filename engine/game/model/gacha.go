@@ -362,6 +362,8 @@ func (c *GachaCtx) RunWithProgress(progress func(*Player) proto.StatusCode) erro
 	}
 	// Publish final totals, including currency also awarded as a draw bonus.
 	work.ItemTx.PackNotice.Items = nil
+	shadow.SelectOwnedLifeTools()
+	publishRecruitmentGear(work.ItemTx.PackNotice, c.player, &shadow, changed)
 	if c.cost > 0 {
 		work.ItemTx.PackNotice.Items = append(work.ItemTx.PackNotice.Items, shadow.Item.GetItemBaseInfo(c.costID).ItemDetail())
 	}

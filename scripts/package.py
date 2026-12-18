@@ -1,5 +1,6 @@
 """Build a clean Windows host distribution from named binaries and source inputs."""
 import argparse
+import re
 import hashlib
 import json
 from pathlib import Path
@@ -49,8 +50,22 @@ tree(repo/'desktop/capturelib',app/'capturelib');tree(opt.renderer,app/'rendered
 tree(repo/'desktop/remote-ui',app/'remote-ui')
 for n in ['initialize_player.py','save_snapshot.py']:copy(repo/'scripts'/n,r/n)
 tree(repo/'defaults',game);copy(repo/'engine/LICENSE',game/'LICENSE.txt')
-files=sorted(p for p in (repo/'engine').rglob('*') if p.is_file())
-archive(game/'Lolo-source.zip',((p,'Lolo-'+version+'/'+p.relative_to(repo/'engine').as_posix()) for p in files))
+def source_files(module):
+    root=repo/module
+    for file in sorted(root.rglob('*')):
+        name=file.relative_to(root).as_posix()
+        if file.is_symlink(): raise ValueError(f'Linked source input: {name}')
+        if not file.is_file() or re.search(r'(?i)(?:^|[._/-])(?:test|tests|testdata|testing)(?:[._/-]|$)',name):
+            continue
+        if file.suffix.lower() in {'.pem','.key','.pfx','.sqlite','.db','.pcap','.pcapng','.secret','.exe','.log','.pyc'} or file.relative_to(root).parts[0] in {'world','state','private','key-seeds','.git','__pycache__'}:
+            raise ValueError(f'Unexpected source input: {name}')
+        yield file,name
+
+archive(game/'Lolo-source.zip',((p,f'Lolo-{version}/{n}') for p,n in source_files('engine')))
+gateway=[(p,n) for p,n in source_files('gateway') if n.endswith(('.go','.s')) or
+         n in ('go.mod','go.sum','vendor/modules.txt','vendor/github.com/coder/websocket/LICENSE.txt')]
+gateway.extend((repo/n,n) for n in ['LICENSE','NOTICE.md','desktop/LICENSE'])
+archive(r/'core/overfield-server-source.zip',((p,f'Journey-Gateway-{version}/{n}') for p,n in gateway))
 tree(repo/'licenses',pkg/'licenses');tree(repo/'docs',pkg/'docs')
 copy(repo/'LICENSE',pkg/'licenses/AGPL-3.0.txt');copy(repo/'desktop/LICENSE',pkg/'licenses/Journey-Desktop-MIT.txt')
 copy(repo/'NOTICE.md',pkg/'licenses/Component-sources.md');copy(repo/'README.md',pkg/'README.md')

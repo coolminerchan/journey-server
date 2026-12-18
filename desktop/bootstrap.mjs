@@ -1,3 +1,4 @@
+import { publishAndroid } from './android-channel.mjs'
 import {loadSettings} from './care.mjs'
 import { generateKeyPairSync, randomBytes, randomUUID } from 'node:crypto'
 import { execFile } from 'node:child_process'
@@ -45,7 +46,8 @@ export async function initializeHost(root) {
       const packs={'cn-pc':['published','2026-10-21-14-05-50'],'cn-bilibili-pc':['published-bilibili','2026-10-21-14-06-13']}
       for (const [channel,[dir,program]] of Object.entries(packs))
         await run(gateway,['publish','--input',payload,'--output',join(stage,dir),'--private',join(stage,'signing.key'),'--channel',channel,'--client-version',program,'--version','1'],{windowsHide:true})
-      await write(join(stage,'server.json'),{listen:'127.0.0.1:18443',check_listen:'127.0.0.1:18089',accounts:'accounts.json',pack_dir:'published',pack_channels:{'cn-bilibili-pc':'published-bilibili'},lolo:{executable:'../resources/game-server/Lolo.exe',working_directory:'game'}})
+      await publishAndroid(stage,gateway,(await readFile(join(stage,'signing.pub'),'utf8')).trim())
+      await write(join(stage,'server.json'),{listen:'127.0.0.1:18443',check_listen:'127.0.0.1:18089',accounts:'accounts.json',pack_dir:'published',pack_channels:{'cn-bilibili-pc':'published-bilibili','cn-android':'published-android'},lolo:{executable:'../resources/game-server/Lolo.exe',working_directory:'game'}})
       await run(join(component,'Lolo.exe'),['save-import','init','--database',join(game,'db','lolo.db')],{cwd:game,windowsHide:true})
       try { await rename(stage,world) } catch(error) { if (!(await exists(join(world,'server.json')))) throw error }
     } finally { await rm(stage,{force:true,recursive:true}) }

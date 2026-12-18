@@ -40,6 +40,8 @@ const code=execFileSync(gw,args,{encoding:'utf8',windowsHide:true}).trim()
 const {preparePlayerKey,PlayerKeys}=await import(pathToFileURL(join(root,'resources/app/server-connection.mjs')))
 const plan=await preparePlayerKey(config,join(root,'world/signing.pub'))
 assert.deepEqual(plan.candidate.profiles.map(x=>x.channel).sort(),['cn-bilibili-pc','cn-pc'])
+const mobile=await preparePlayerKey(config,join(root,'world/signing.pub'),undefined,'android')
+assert.deepEqual(mobile.candidate.profiles.map(p=>p.channel),['cn-android'])
 await new PlayerKeys({root:join(root,'state/qa-keys')}).issue(plan,{uid:42,name:'Test',credential:code,path:join(root,'state/test.key')})
 const protect=['world/accounts.json','world/signing.key','world/signing.pub','world/server-instance.json','world/game/data/PrivateKey.pem','world/game/db/lolo.db','state/test.key']
 const snapshot=async()=>Object.fromEntries(await Promise.all(protect.map(async p=>[p,createHash('sha256').update(await readFile(join(root,p))).digest('hex')])))
@@ -58,15 +60,21 @@ async function action(name,args={}){
 try {
  await readyP
  const state=await action('state');assert.equal(state.version,manifest.version);assert.equal(state.clientUpdate.phase,'idle')
+ const codes=await action('connection-codes',{query:'42'})
+ assert.equal(codes.active,1)
+ assert.equal(codes.android,true)
+ assert.equal(codes.players[0].uid,42)
+ assert.equal('code' in codes.players[0],false)
+ assert.equal((await action('connection-codes')).changed,0)
  await action('doctor');await action('start')
  let started=false
  for(let i=0;i<50;i++){const s=await action('state');if(s.serviceError)throw Error(s.serviceError);if(s.listening){started=true;break}await delay(300)}
  assert.ok(started,'Host never listened')
- for(const suffix of ['/manifest.json','/releases/cn-bilibili-pc/manifest.json'])assert.equal((await fetch('http://127.0.0.1:'+ports[0]+suffix)).status,200)
+ for(const suffix of ['/manifest.json','/releases/cn-bilibili-pc/manifest.json','/releases/cn-android/manifest.json'])assert.equal((await fetch('http://127.0.0.1:'+ports[0]+suffix)).status,200)
  const online=await action('server-online-players');assert.ok(online)
  await assert.rejects(action('server-update-start'),/停止服务/)
  await action('stop');assert.equal((await action('state')).running,false)
- console.log('PASS empty host, both signed channels, fresh account Key, existing instance restart, GUI doctor/start/online/stop, running update lock')
+ console.log('PASS empty host, three signed channels, personal code sync, fresh account Key, existing instance restart, GUI doctor/start/online/stop, running update lock')
 }finally{proc.stdin.write(JSON.stringify({kind:'close'})+'\n');proc.stdin.end()}
 
 

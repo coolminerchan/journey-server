@@ -3,6 +3,7 @@ import { mkdir, open, readFile, unlink, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { credentialMatches, serverProfiles, validateConnectionKey, validateServerEndpoints } from './connection-key.mjs'
 
+import { channel as android, verifyAndroidPack } from './android-channel.mjs'
 const json = async path => JSON.parse((await readFile(path, 'utf8')).replace(/^\uFEFF/, ''))
 const optional = async path => { try { return await readFile(path, 'utf8') } catch (error) { if (error.code === 'ENOENT') return ''; throw error } }
 const usableHost = host => typeof host === 'string' && host && !['0.0.0.0', '::', '[::]'].includes(host)
@@ -23,12 +24,17 @@ export async function serverEndpoints(configPath, saved) {
   return validateServerEndpoints(values)
 }
 
-export async function preparePlayerKey(configPath, publicKeyPath, savedEndpoints) {
+export async function preparePlayerKey(configPath, publicKeyPath, savedEndpoints, platform = 'pc') {
   if (!publicKeyPath) throw new Error('请先选择资源签名公钥')
   const config = await json(configPath)
   const endpoints = await serverEndpoints(configPath, savedEndpoints)
   const publicKey = (await readFile(publicKeyPath, 'utf8')).trim()
-  const profiles = await serverProfiles(configPath)
+  if (platform === 'android') {
+    const directory = config.pack_channels?.[android]
+    if (!directory) throw Error('请先停服并启用安卓渠道')
+    await verifyAndroidPack(resolve(dirname(configPath), directory), publicKey)
+  }
+  const profiles = await serverProfiles(configPath, platform)
   const candidate = validateConnectionKey({ format: 'overfield.connection.v1', server: { ...endpoints, public_key: publicKey },
     player: { uid: 1, access_code: 'a'.repeat(43) }, profiles })
   return { accountsPath: resolve(dirname(configPath), config.accounts || 'accounts.json'), candidate }
@@ -38,7 +44,7 @@ export class PlayerKeys {
   constructor({ root, createAccount }) { this.root = root; this.createAccount = createAccount }
   directory(accountsPath) { return join(this.root, createHash('sha256').update(accountsPath).digest('hex')) }
   exportDirectory(accountsPath) { return join(this.directory(accountsPath), '联机Key') }
-  async issue(prepared, { uid, name = '', credential = '', path } = {}) {
+  async issue(prepared, { uid, name = '', credential = '', path, codeOnly = false } = {}) {
     uid = String(uid)
     if (!/^[1-9]\d{0,9}$/.test(uid) || Number(uid) > 0xffffffff) throw new Error('请输入有效的玩家 UID')
     const { accountsPath, candidate } = prepared
@@ -54,9 +60,10 @@ export class PlayerKeys {
       }
     }
     await mkdir(dirname(cache), { recursive: true })
-    await mkdir(this.exportDirectory(accountsPath), { recursive: true })
-    const output = path || join(this.exportDirectory(accountsPath), '联机-' + uid + '-' + randomUUID().slice(0, 8) + '.key')
-    const handle = await open(output, 'wx', 0o600)
+    if (!codeOnly) await mkdir(this.exportDirectory(accountsPath), { recursive: true })
+    const prefix = candidate.profiles[0].channel === android ? '安卓联机-' : '联机-'
+    const output = path || join(this.exportDirectory(accountsPath), prefix + uid + '-' + randomUUID().slice(0, 8) + '.key')
+    const handle = codeOnly ? null : await open(output, 'wx', 0o600)
     let completed = false
     try {
       if (!existing) {
@@ -66,14 +73,15 @@ export class PlayerKeys {
       }
       if (!await credentialMatches(accountsPath, Number(uid), credential)) throw new Error('访问码与本服账号不匹配，未生成联机 Key')
       const key = validateConnectionKey({ ...candidate, player: { uid: Number(uid), name, access_code: credential } })
+      if (codeOnly) return {uid:key.player.uid, name:key.player.name}
       await handle.writeFile(JSON.stringify(key, null, 2), 'utf8')
       await handle.sync()
       completed = true
       if (existing && credential !== cached) await writeFile(cache, credential + '\n', { mode: 0o600 })
       return { path: output, uid: Number(uid), name: key.player.name, existing, api: key.server.api }
     } finally {
-      await handle.close()
-      if (!completed) await unlink(output).catch(() => {})
+      await handle?.close()
+      if (handle && !completed) await unlink(output).catch(() => {})
     }
   }
 }

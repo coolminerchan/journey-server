@@ -25,6 +25,8 @@ var channelName = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`)
 func publicHandler(root *os.Root, sessions *auth.Service, gameAddress string, variants ...map[string]*os.Root) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /api/session", sessions.Issue)
+	mux.HandleFunc("POST /api/connection/pc", sessions.Connection(false))
+	mux.HandleFunc("POST /api/connection/android", sessions.Connection(true))
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		if gameAddress != "" {

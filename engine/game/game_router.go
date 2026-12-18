@@ -148,11 +148,13 @@ func (g *Game) newRouter() {
 		cmd.OutfitHideSwitchReq:                     g.OutfitHideSwitch,
 		cmd.OutfitDyeUnlockIndexReq:                 g.OutfitDyeUnlockIndex,
 		cmd.OutfitRandomColorReq:                    g.OutfitRandomColor,
-		cmd.OutfitColorantSelectReq:                 g.OutfitColorantSelect,        // 染色选择请求
-		cmd.OutfitDyeReq:                            g.OutfitDye,                   // 染色请求
-		cmd.OutFitDyeSaveReq:                        g.OutFitDyeSave,               // 保存染色结果
-		cmd.CharacterEquipUpdateReq:                 g.CharacterEquipUpdate,        // 角色更新装备
-		cmd.UpdateCharacterAppearanceReq:            g.UpdateCharacterAppearance,   // 更新角色外观
+		cmd.OutfitColorantSelectReq:                 g.OutfitColorantSelect,      // 染色选择请求
+		cmd.OutfitDyeReq:                            g.OutfitDye,                 // 染色请求
+		cmd.OutFitDyeSaveReq:                        g.OutFitDyeSave,             // 保存染色结果
+		cmd.CharacterEquipUpdateReq:                 g.CharacterEquipUpdate,      // 角色更新装备
+		cmd.UpdateCharacterAppearanceReq:            g.UpdateCharacterAppearance, // 更新角色外观
+		cmd.CharacterDeadReq:                        g.JourneyCharacterDead,
+		cmd.CharacterReviveReq:                      g.JourneyCharacterRevive,
 		cmd.CharacterGatherWeaponUpdateReq:          g.CharacterGatherWeaponUpdate, // 更新手持工具请求
 		cmd.CharacterStarUpReq:                      g.CharacterStarUp,             // 角色升星请求
 		cmd.CharacterSkillLevelUpReq:                g.CharacterSkillLevelUp,       // 角色技能升级请求

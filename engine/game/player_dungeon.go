@@ -160,6 +160,9 @@ func (g *Game) enterDungeon(s *model.Player, req *proto.DungeonEnterReq, repeat 
 	pos, rot := gdconf.GetSceneInfoRandomBorn(scene.Info.GetBorn())
 	newScene := &model.SceneDungeon{ScenePlayerInfo: model.NewScenePlayerInfo(s, new(uint32), &info.TeamInfo, gdconf.ConfigVector3ToProtoVector3(pos), gdconf.ConfigVector4ToProtoVector3(rot)), Info: info}
 	s.CancelFishing()
+	if held := s.JourneyStowTools(req.Char1, req.Char2, req.Char3); len(held) != 0 {
+		g.PackNoticeByItems(s, held)
+	}
 	if repeat {
 		sp.CurScene = newScene
 	} else {
@@ -279,6 +282,9 @@ func (g *Game) DungeonOperate(s *model.Player, msg *alg.GameMsg) {
 		}
 		rsp.ConsumeTime = uint64(max(0, end-run.Started) / 1000)
 		rsp.Star = run.Star
+		if gdconf.AbyssSeasonForDungeon(run.ID, now) != 0 {
+			rsp.ConsumeTime = uint64(max(0, end-run.Started))
+		}
 	}
 }
 func dungeonTasks(run *model.DungeonRun, cfg interface{ GetDengeonQuestID() int32 }) ([]*proto.Achieve, bool) {
@@ -488,6 +494,9 @@ func (g *Game) DungeonFinish(s *model.Player, msg *alg.GameMsg) {
 	}
 	rsp, items := g.settleDungeon(s)
 	g.send(s, msg.PacketId, rsp)
+	if rsp.Status == 1 && rsp.DungeonData != nil && gdconf.AbyssSeasonForDungeon(rsp.DungeonData.DungeonId, time.Now()) != 0 {
+		g.journeyAbyssNotice(s)
+	}
 	if items != nil {
 		g.notifyDungeonRewards(s, items)
 	}

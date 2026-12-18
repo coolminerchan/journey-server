@@ -18,14 +18,16 @@ func (g *Game) AbilityBadgePageBoxActive(s *model.Player, msg *alg.GameMsg) {
 		return
 	}
 	var changed []*proto.ItemDetail
+	quests := map[uint32]bool{}
+	scene := g.worldHistoryScene(s)
 	rsp.Items, changed, rsp.Status = s.QuestRewardSnapshot(func(p *model.Player) ([]*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
-		return p.ActivateNebula(req.Page, req.BoxId)
+		return journeyActivateBadge(p, req.Page, req.BoxId, scene, quests)
 	})
 	g.send(s, msg.PacketId, rsp)
 	if rsp.Status == 1 {
 		s.RememberLifeAction(msg.PacketId, req, rsp)
 		s.SetActiveTime()
-		g.PackNoticeByItems(s, changed)
+		g.questNotice(s, quests, changed)
 	}
 }
 func (g *Game) AbilityBadgePageReward(s *model.Player, msg *alg.GameMsg) {

@@ -140,6 +140,7 @@ login:
 		rsp.ServerTimeZone = 28800
 		rsp.ClientLogServerToken = "114514"
 	}
+	s.JourneyPlatform = journeyPlatform(req.OsVer)
 	log.Game.Infof("UserId:%v Name:%s IP:%s 设备:%s 系统:%s 登录成功!",
 		s.UserId, rsp.PlayerName, req.Ip, req.DeviceModel, req.OsVer)
 }
@@ -154,6 +155,10 @@ func (g *Game) PlayerMainData(s *model.Player, msg *alg.GameMsg) {
 			g.loginGame(s)
 		}
 	}()
+	if code := journeyRestoreJumpReceipt(s); code != 1 {
+		rsp.Status = code
+		return
+	}
 	if code := g.ensureVitalityRecovery(s, time.Now(), false); code != 1 {
 		rsp.Status = code
 		return
@@ -204,6 +209,7 @@ func (g *Game) PlayerMainData(s *model.Player, msg *alg.GameMsg) {
 	}
 	// 已获得的角色
 	{
+		s.SelectOwnedLifeTools()
 		rsp.Characters = s.GetCharacterModel().GetAllPbCharacter()
 	}
 	scenePlayer := g.getWordInfo().getScenePlayer(s)
