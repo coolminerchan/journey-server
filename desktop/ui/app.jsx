@@ -189,7 +189,8 @@ function App() {
     </>,
     activities: <Activities key={config?.path || config?.name || ''} act={act} busy={busy} disabled={!config} />,
     storage: <>
-      <ArtHeading title="账号与存档" description="导入账号与家园，复制连接码给玩家即可联机。" art={artwork.harbor} />
+      <ArtHeading title="账号与存档" description="按游戏昵称、UID 或登记名查询玩家，核对后私发连接码。" art={artwork.harbor} />
+      <ServerConnection state={state} busy={busy} act={act} uid={uid} setUID={setUID} />
       <BatchImportPanel act={act} busy={busy} running={state.running} configured={Boolean(config?.lolo)} />
       <Card icon={Archive} title="逐个导入账号与家园（高级）" help="选择 ZIP 备份。账号导入后自动生成联机 Key；家园包可另选接收账号。">
         <div className="actions">{actionButton('import-preview', '选择备份并预览', FileJson, { disabled: !config?.lolo })}</div>
@@ -213,7 +214,6 @@ function App() {
         </div></div>}
         {importReceipt && <div className="result"><CircleCheck size={20} /><div><strong>{importReceipt.blessing_tree_only ? '祈愿树历史补充完成' : importReceipt.progress_only ? '进度补充完成' : importReceipt.kind === 'garden' ? '家园导入完成' : '账号恢复完成'}</strong><p>UID {importReceipt.uid}{importReceipt.kind === 'garden' ? ' · ' + importReceipt.furniture + ' 件家具' : ''}</p><p>{importReceipt.blessing_tree_only ? '仅合并已记录的祈愿树节点，已有节点、钱包、装备、家园和联机 Key 保留；未自动领奖。' : importReceipt.progress_only ? '历史与玩法进度已补充，原物品、家园、世界历史和联机 Key 保留。' : importReceipt.kind === 'garden' ? '启动服务后回家，即可查看新布局。' : importReceipt.connection_key ? '联机 Key 已自动生成，可在下方领取。' : importReceipt.key_warning}</p><details className="import-notes"><summary>备份与导入记录</summary><p>{importReceipt.backup}</p>{importReceipt.receipt_warning && <p>{importReceipt.receipt_warning}</p>}</details></div></div>}
       </Card>
-      <ServerConnection state={state} busy={busy} act={act} uid={uid} setUID={setUID} />
       <details className="maintenance-tools"><summary>备份与维护</summary>
       <div className="grid">
         <Card icon={KeyRound} title="旧版访问码与账号初始化" help="创建访问码后，停服初始化新账号的昵称。已有服务需重启后读取新增账号。">

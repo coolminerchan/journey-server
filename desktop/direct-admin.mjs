@@ -1,3 +1,4 @@
+import {nicknamePage,publicPlayer} from './nickname-list.mjs'
 // Issuing a direct code must never rotate or export the account's legacy Key.
 // The gateway only sees an account-bound verifier. The manager retains the
 // independent generator in the private world, outside the public pack trees.
@@ -53,6 +54,36 @@ function openRows(old,id) {
   }
   return rows
 }
+// Administrative metadata only. Do not call syncCodes, read the issuer key,
+// issue or rotate a code, or forward an enrollment record to the renderer.
+export async function readRoster(file,{names,warning}) {
+  const lock=file+'.lock'
+  try {await mkdir(lock)} catch {throw Error('正在更新账号，请稍后重试')}
+  try {
+    const source=await readFileSafe(file,2<<20)
+    const raw=await readFileSafe(file+'.codes.json',8<<20)
+    const outOfSync=()=>Error('账号名单与登记记录不一致。请先核对实例并刷新玩家列表，再导出。')
+    if(source===null && raw!==null)throw outOfSync()
+    const players=registered(source??'[]')
+    const registry=raw===null?{version:1,keys:[]}:JSON.parse(raw)
+    if(registry?.version!==1||!Array.isArray(registry.keys)||players.length!==registry.keys.length)throw outOfSync()
+    const byId=new Map()
+    for(const row of registry.keys){
+      if(!uidOK(row?.uid)||byId.has(row.uid)||typeof row.disabled!=='boolean'||typeof row.name!=='string')throw outOfSync()
+      byId.set(row.uid,row)
+    }
+    const result=players.map(account=>{
+      const uid=account.uid, row=byId.get(uid)
+      if(!row||row.parent!==account.invite_sha256)throw outOfSync()
+      return publicPlayer(uid,picker(row.name)||'玩家'+uid,row.disabled,names,warning)
+    })
+    return result.sort((a,b)=>a.uid-b.uid)
+  } catch(error) {
+    if(error instanceof SyntaxError)throw Error('无法读取当前实例的玩家名单，未生成 Excel。')
+    throw error
+  } finally {await rmdir(lock)}
+}
+
 function derive(key,server,row) {
   const payload=doc(['Journey direct code 1',server.public_key,row.uid,row.parent,row.salt])
   const bytes=createHmac('sha256',key).update(payload).digest()
@@ -118,12 +149,8 @@ export async function syncCodes(pc,mobile=null,opts={}) {
       api:server.api,android:!!android.length}
     if(action==='show'&&!selected)throw Error('连接码已撤销，如需恢复请确认换发新码')
     if(opts.list===true) {
-      const q=picker(opts.query,32)
-      const results=keys.filter(r=>!q||String(r.uid).includes(q)||r.name.includes(q))
-      const pages=Math.max(1,Math.ceil(results.length/12))
-      const page=Math.min(pages,Math.max(1,Number.isSafeInteger(opts.page)?opts.page:1))
-      Object.assign(basic,{page,pages,matched:results.length,
-        players:results.slice((page-1)*12,page*12).map(({uid,name,disabled})=>({uid,name,disabled}))})
+      Object.assign(basic,nicknamePage(keys,{names:opts.names,warning:opts.warning,
+        query:picker(opts.query,80),page:opts.page}))
     }
     return {...basic,...selected}
   } finally {key?.fill(0);await rmdir(lock)}

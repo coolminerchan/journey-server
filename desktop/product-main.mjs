@@ -12,7 +12,9 @@ import { gameplayOptions, setGameplayOption } from './local-gameplay-options.mjs
 import { ServerMail } from './server-mail.mjs'
 import { ensureBilibiliCompatibility } from './channel-compat.mjs'
 import { enableAndroid } from './android-channel.mjs'
-import { syncCodes } from './direct-admin.mjs'
+import { syncCodes, readRoster } from './direct-admin.mjs'
+import { rosterXlsx } from './roster-xlsx.mjs'
+import { loadPlayerNicknames } from './player-nicknames.mjs'
 import { readConnectionKey } from './connection-key.mjs'
 import { PlayerKeys, preparePlayerKey, serverEndpoints } from './server-connection.mjs'
 import { RemoteConsole, remoteSettings } from './remote-console.mjs'
@@ -514,8 +516,47 @@ const actions = {
       await refreshCodes()
       return result
     },
+    async 'export-player-roster'() {
+      const config=needConfig()
+      const current=()=>{ if(needConfig()!==config)throw Error('实例已切换，请重新导出') }
+      const now=new Date(), pad=n=>String(n).padStart(2,'0')
+      const date=[now.getFullYear(),pad(now.getMonth()+1),pad(now.getDate())].join('')
+      const time=[now.getHours(),now.getMinutes(),now.getSeconds()].map(pad).join('')
+      const selection=await dialog.showSaveDialog(mainWindow,{
+        title:'导出全部玩家名单，使用新文件名',defaultPath:'玩家名单-'+date+'-'+time+'.xlsx',
+        filters:[{name:'Excel 工作簿',extensions:['xlsx']}]
+      })
+      if(!selection || selection.canceled || !selection.filePath)return null
+      current()
+      const target=selection.filePath
+      const filePath=/[.]xlsx$/i.test(target)?target:target+'.xlsx'
+      const {accounts}=await json(config)
+      const {names,warning}=await loadPlayerNicknames(config, join(toolkitDir,'tools/python/python.exe'))
+      const players=await readRoster(resolve(dirname(config),accounts||'accounts.json'),{names,warning})
+      const bytes=rosterXlsx(players)
+      const disabled=players.reduce((n,p)=>n+Number(p.disabled),0)
+      current()
+      let handle
+      try {
+        handle=await open(filePath,'wx',0o600)
+        await handle.writeFile(bytes)
+        await handle.sync()
+        await handle.close()
+      } catch(e) {
+        if(handle){
+          await handle.close().catch(()=>{})
+          await unlink(filePath).catch(()=>{})
+        }
+        if(e.code==='EEXIST')throw Error('文件已存在，请换一个文件名。原文件已保留。')
+        throw Error('无法保存 Excel，请检查所选目录的写入权限和磁盘空间。')
+      }
+      return {total:players.length,active:players.length-disabled,disabled,warning,filePath}
+    },
     async 'connection-codes'({query='',page=1}={}) {
-      return playerCodes({list:true,query,page})
+      const config=needConfig()
+      const {names,warning}=await loadPlayerNicknames(config, join(toolkitDir,'tools/python/python.exe'))
+      if(needConfig()!==config)throw Error('实例已切换，请重新查询')
+      return playerCodes({list:true,query,page,names,warning})
     },
     async 'connection-code-show'({uid}) {
       return playerCodes({action:'show',uid})

@@ -18,7 +18,7 @@ A Windows x64 host for miaomiao Journey multiplayer sessions. The desktop manage
 - **烟花与公告** schedules plaza fireworks for in-game 19:00 and sends scrolling notices to online players. Enter dates in Beijing time and preview the actual show time before confirming.
 - **活动档期** controls the events available to players.
 - **资源发布** signs and serves a numbered resource pack.
-- **账号与存档** manages accounts, archive previews, supplements, backups and individual player Keys.
+- **账号与存档** manages accounts, archive previews, supplements, backups and individual player Keys. Search by in-game nickname, UID or registration name. **导出全部 Excel** saves the complete roster and connection code status without exporting any codes.
 - **版本更新** checks the server's signed release feed and installs a verified update after shutdown.
 - Garden Plaza and ROTA Grand Stage public channels each have a video screen. Players on Journey Desk 1.1.8 or later can use current-channel chat to select and stop videos. In Garden Plaza, `/传送屏幕` brings the screen in front of the player.
 - Players using a compatible Studio tool can pair through in-game chat and place temporary furniture for others in the same map and channel. Leaving the channel clears the departing player's set.
@@ -27,7 +27,7 @@ Players connect with the separate [miaomiao Journey client](https://github.com/c
 
 ## Updating
 
-Users of an earlier host package can install this release from **版本更新**, or extract the full package over the same directory after stopping the service, closing the manager and backing up the whole directory. If the manager detects a different instance after a move, compare the database paths and account counts in the overview before selecting one. Keep private migration backups outside the program directory. See the [1.2.1 release notes](docs/RELEASE-1.2.1.md).
+Users of an earlier host package can install this release from **版本更新**, or extract the full package over the same directory after stopping the service, closing the manager and backing up the whole directory. If the manager detects a different instance after a move, compare the database paths and account counts in the overview before selecting one. Keep private migration backups outside the program directory. See the [1.2.2 release notes](docs/RELEASE-1.2.2.md).
 
 ## Source and issues
 
