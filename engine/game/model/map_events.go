@@ -181,3 +181,16 @@ func (s *Player) KnownAreaUnlockCount(scene uint32) (uint32, bool) {
 	}
 	return uint32(len(ids)), true
 }
+
+// SwapVisibleFlags tracks the last view sent to this scene, never the save.
+func (p *ScenePlayerInfo) SwapVisibleFlags(scene uint32, ids []uint32) []uint32 {
+	p.flagMu.Lock()
+	defer p.flagMu.Unlock()
+	var before []uint32
+	if p.flagScene == scene {
+		before = p.visibleFlags
+	}
+	p.flagScene = scene
+	p.visibleFlags = slices.Clone(ids)
+	return before
+}

@@ -622,5 +622,8 @@ func (g *Game) AreaUnlock(s *model.Player, msg *alg.GameMsg) {
 	if status == 1 {
 		rsp.Area = deviceData(scene, s.GetSceneModel().GetSceneInfo(scene).GetAreaDatas()[req.AreaId])
 		g.questNotice(s, changed, notice)
+		if len(changed) == 0 {
+			g.sendSceneFlagChanges(s)
+		}
 	}
 }

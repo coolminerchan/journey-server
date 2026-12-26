@@ -155,6 +155,10 @@ func (g *Game) PlayerMainData(s *model.Player, msg *alg.GameMsg) {
 			g.loginGame(s)
 		}
 	}()
+	if code := journeyRecoverStoryLogin(s); code != 1 {
+		rsp.Status = code
+		return
+	}
 	if code := journeyRestoreJumpReceipt(s); code != 1 {
 		rsp.Status = code
 		return
@@ -334,8 +338,8 @@ func (g *Game) ChangeNickName(s *model.Player, msg *alg.GameMsg) {
 func (g *Game) UnlockHeadList(s *model.Player, msg *alg.GameMsg) {
 	// req := msg.Body.(*proto.UnlockHeadListReq)
 	rsp := &proto.UnlockHeadListRsp{
-		Status: 0,
-		Heads:  s.GetItemModel().GetHeads(),
+		Status: proto.StatusCode_StatusCode_Ok,
+		Heads:  unlockedPortraits(s),
 	}
 	defer g.send(s, msg.PacketId, rsp)
 }

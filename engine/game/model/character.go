@@ -152,7 +152,7 @@ func (s *Player) addCharacter(characterId uint32, fromDraw bool) *CharacterInfo 
 	list[characterId] = characterInfo
 	// 初始化装备
 	preset := characterInfo.GetEquipmentPreset(characterInfo.InUseEquipmentPresetIndex)
-	itemWeapon := s.GetItemModel().AddItemWeapon(uint32(conf.CharacterInfo.DefaultWeaponID))
+	itemWeapon := s.addProgressWeapon(uint32(conf.CharacterInfo.DefaultWeaponID))
 	if itemWeapon == nil {
 		log.Game.Warnf("角色:%v,添加默认武器:%v失败", characterId, conf.CharacterInfo.DefaultWeaponID)
 		return nil

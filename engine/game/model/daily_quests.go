@@ -195,6 +195,21 @@ func (s *Player) fillDailyQuestSlots(now time.Time, exclude uint32) proto.Status
 	}
 	return 1
 }
+// Local unlocks are PlayerUnlock row IDs. Older imported profiles may
+// already contain the function enum, which remains valid evidence.
+func (s *Player) dailyQuestFunctionUnlocked() bool {
+	const daily = proto.EUnlockFunctionType_EUnlockFunctionType_DailyQuest
+	for _, id := range s.GetUnlockFunctions() {
+		if id == uint32(daily) {
+			return true
+		}
+		if row := gdconf.GetPlayerUnlockConfigure(int32(id)); row != nil && row.NewUnlockFunctionType == int32(daily) {
+			return true
+		}
+	}
+	return false
+}
+
 func (s *Player) EnsureDailyQuestsAt(now time.Time) proto.StatusCode {
 	c := gdconf.GetDailyQuestCatalog()
 	if c == nil {
@@ -222,7 +237,7 @@ func (s *Player) EnsureDailyQuestsAt(now time.Time) proto.StatusCode {
 			activeSource = true
 		}
 	}
-	if s.DailyQuests == nil && !activeSource && !slices.Contains(s.GetUnlockFunctions(), uint32(31)) {
+	if s.DailyQuests == nil && !activeSource && !s.dailyQuestFunctionUnlocked() {
 		return 1
 	}
 	if s.DailyQuests == nil {

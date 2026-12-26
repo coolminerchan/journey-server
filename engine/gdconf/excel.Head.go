@@ -16,3 +16,7 @@ func (g *GameConfig) loadHead() {
 	name := "Head.json"
 	ReadJson(g.excelPath, name, &info.all)
 }
+
+func PortraitRows() []*excel.HeadConfigure {
+	return cc.Excel.Head.all.GetHead().GetDatas()
+}

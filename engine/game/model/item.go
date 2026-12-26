@@ -172,7 +172,7 @@ func (s *Player) addInventoryItem(id uint32, num int64, fromDraw bool) *AddItemC
 	case proto.EBagItemTag_EBagItemTag_Expression: // 表情
 		ctx.EBagItemTag = s.GetChatModel().AddUnExpression(id)
 	case proto.EBagItemTag_EBagItemTag_Weapon:
-		ctx.EBagItemTag = i.AddItemWeapon(id)
+		ctx.EBagItemTag = s.addProgressWeapon(id)
 	case proto.EBagItemTag_EBagItemTag_Fashion:
 		ctx.EBagItemTag = i.AddItemFashion(id)
 	case proto.EBagItemTag_EBagItemTag_Armor:
@@ -329,7 +329,29 @@ func (i *ItemModel) GetItemWeaponInfo(instanceId uint32) *ItemWeaponInfo {
 }
 
 func (i *ItemModel) AddItemWeapon(weaponId uint32) *ItemWeaponInfo {
-	info := GenItemWeaponInfo(weaponId, 10)
+	// Preserve the established full-mode loadout if this template supports
+	// it. Single-band equipment has no tenth group.
+	index := uint32(1)
+	if cfg := gdconf.GetWeaponAllInfo(weaponId); cfg != nil && cfg.PropertyGroup[10] != nil {
+		index = 10
+	}
+	return i.storeNewWeapon(GenItemWeaponInfo(weaponId, index))
+}
+
+// First-time character equipment and generic activity items have no
+// explicit reward level. Do not assign endgame gear to a new profile just
+// because all map entrances are open.
+// Explicitly levelled drops and loaded inventory never enter this route.
+func (s *Player) addProgressWeapon(id uint32) *ItemWeaponInfo {
+	bag := s.GetItemModel()
+	level := s.CurrentLevel(1)
+	if FullAccess() && level >= 50 {
+		return bag.AddItemWeapon(id)
+	}
+	return bag.storeNewWeapon(GenItemWeaponInfoAtCap(id, max(1, min(100, level))))
+}
+
+func (i *ItemModel) storeNewWeapon(info *ItemWeaponInfo) *ItemWeaponInfo {
 	list := i.GetItemWeaponMap()
 	if info == nil || list == nil {
 		return nil
@@ -435,26 +457,36 @@ func genItemWeaponInfo(weaponId, propertyIndex, cap uint32) *ItemWeaponInfo {
 		if randomConf == nil || len(randomConf.WeaponRandomPropertyGroupInfo) == 0 {
 			return
 		}
-		groupInfo := randomConf.WeaponRandomPropertyGroupInfo[rand.IntN(len(randomConf.WeaponRandomPropertyGroupInfo))]
-		if groupInfo == nil {
-			return
-		}
-		_, exist := tempPropertyType[groupInfo.NewPropertyType]
-		if !exist {
-			valueConfs := gdconf.GetWeaponRandomValueConfigure(groupInfo.RandomValueID)
-			if valueConfs == nil {
-				return
+		// Roll among the remaining valid properties. Rolling first and
+		// discarding repeats silently lost up to two configured affixes.
+		choices := make([]int32, 0, len(randomConf.WeaponRandomPropertyGroupInfo))
+		for _, candidate := range randomConf.WeaponRandomPropertyGroupInfo {
+			if candidate == nil {
+				continue
 			}
-			for _, valueConf := range valueConfs.GetWeaponRandomGroupInfo() {
-				if uint32(valueConf.MinLevel) <= info.Level && info.Level <= uint32(valueConf.MaxLevel) {
-					tempPropertyType[groupInfo.NewPropertyType] = struct{}{}
-					alg.AddList(&info.RandomProperty, &RandomProperty{
-						PropertyType: proto.EPropertyType(groupInfo.NewPropertyType),
-						Value:        newEquipmentRoll(),
-					})
+			if _, used := tempPropertyType[candidate.NewPropertyType]; used {
+				continue
+			}
+			values := gdconf.GetWeaponRandomValueConfigure(candidate.RandomValueID)
+			if values == nil {
+				continue
+			}
+			for _, band := range values.GetWeaponRandomGroupInfo() {
+				if band != nil && band.MinLevel <= float32(info.Level) && float32(info.Level) <= band.MaxLevel {
+					choices = append(choices, candidate.NewPropertyType)
+					break
 				}
 			}
 		}
+		if len(choices) == 0 {
+			return
+		}
+		kind := choices[rand.IntN(len(choices))]
+		tempPropertyType[kind] = struct{}{}
+		info.RandomProperty = append(info.RandomProperty, &RandomProperty{
+			PropertyType: proto.EPropertyType(kind),
+			Value:        newEquipmentRoll(),
+		})
 	}
 	addRandomProperty(propertyInfo.RandomProperty1ID)
 	addRandomProperty(propertyInfo.RandomProperty2ID)

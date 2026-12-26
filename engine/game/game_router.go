@@ -66,6 +66,7 @@ func (g *Game) newRouter() {
 		// 玩家基础信息
 		cmd.PlayerMainDataReq:         g.PlayerMainData,         // 获取玩家信息
 		cmd.ChangeNickNameReq:         g.ChangeNickName,         // 修改玩家昵称和生日
+		cmd.ChangeHeadReq:             g.ChangeHead,
 		cmd.UnlockHeadListReq:         g.UnlockHeadList,         // 解锁头像列表
 		cmd.UpdatePlayerAppearanceReq: g.UpdatePlayerAppearance, // 更新玩家外观
 		cmd.ChangePhoneBackgroundReq:  g.ChangePhoneBackground,  // 更换手机背景

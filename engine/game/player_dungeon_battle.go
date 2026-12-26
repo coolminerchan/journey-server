@@ -40,12 +40,8 @@ func localDungeonLoot(tag int32, world, playerLevel uint32) ([]model.LifeBalance
 	if tag == 3 {
 		armor := []uint32{}
 		for _, item := range gdconf.GetItemByNewBagItemTag(3) {
-			// Retain this existing local quality pool until client-qualified
-			// armor evidence and actual quality weights are available.
-			if item.Quality < 0 || item.Quality > 1 {
-				continue
-			}
-			if gdconf.GetArmorAllInfo(uint32(item.ID)) != nil {
+			// Keep the original quality range and reject placeholder templates.
+			if item.Quality >= 0 && item.Quality <= 1 && gdconf.RandomArmorRewardAllowed(uint32(item.ID)) {
 				armor = append(armor, uint32(item.ID))
 			}
 		}

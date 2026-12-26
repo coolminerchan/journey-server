@@ -354,6 +354,27 @@ func (s *Player) WorldSnapshot(sceneID uint32) ([]*proto.FlagBattleData, []*prot
 // untouched. World runs end when the player leaves the scene/channel or logs in.
 func (s *Player) CurrentWorldSnapshot(sceneID uint32) ([]*proto.FlagBattleData, []*proto.ChallengeData, []*proto.RiddleData) {
 	flags, challenges, riddles := s.WorldSnapshot(sceneID)
+	// A stored Start without a live run cannot be finished after
+	// reconnect. Let the client offer a new attempt, without deleting
+	// personal history or accepting an unstarted completion request.
+	if sceneID == 1 {
+		flags = slices.DeleteFunc(flags, func(row *proto.FlagBattleData) bool {
+			if row.State != proto.BattleState_BattleState_Start || row.FinishTimes != 0 {
+				return false
+			}
+			var quest uint32
+			switch {
+			case row.Type == 0 && row.BattleId == 110310:
+				quest = 101074
+			case row.Type == 1 && row.BattleId == 1002:
+				quest = 100074
+			default:
+				return false
+			}
+			return s.QuestRecord(quest).GetStatus() == 1 &&
+				!s.WorldRunActive(fmt.Sprintf("flag/%d/%d/%d", sceneID, row.Type, row.BattleId))
+		})
+	}
 	for _, row := range flags {
 		if s.WorldRunActive(fmt.Sprintf("flag/%d/%d/%d", sceneID, row.Type, row.BattleId)) {
 			row.State = proto.BattleState_BattleState_Start

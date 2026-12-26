@@ -617,6 +617,15 @@ func activeOrdinaryQuests(s *model.Player) []uint32 {
 // Current holdings and completion ratios are absolute facts. Reopening a page
 // or moving through the same scene cannot add them a second time.
 func refreshQuestFacts(s *model.Player, scene uint32, changed map[uint32]bool) ([]*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
+	// An imported save can already own the exact mission receipt as
+	// the preceding dialogue activates this one-shot objective.
+	for _, target := range journeyStoryFlags {
+		if changed[target.quest] {
+			if code := target.repair(s, changed); code != 1 {
+				return nil, nil, code
+			}
+		}
+	}
 	var items, notice []*proto.ItemDetail
 	for _, qid := range activeOrdinaryQuests(s) {
 		cfg := gdconf.GetQuestInfos()[qid]
@@ -753,6 +762,7 @@ func (g *Game) questNotice(s *model.Player, changed map[uint32]bool, items []*pr
 			}
 		}
 		g.send(s, 0, n)
+		g.sendSceneFlagChanges(s)
 	}
 	if len(items) > 0 {
 		g.PackNoticeByItems(s, items)

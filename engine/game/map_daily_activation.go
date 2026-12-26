@@ -45,6 +45,7 @@ func (g *Game) ensureMapDailyActivation(s *model.Player, scene uint32, now time.
 	}
 	if changed && notify {
 		afterFlags := s.AvailableFlagIDsAt(currentScene, now)
+		g.getWordInfo().getScenePlayer(s).replaceSceneFlags(currentScene, afterFlags)
 		dailyFlag := map[uint32]bool{}
 		for _, def := range gdconf.GetMapDailyDefinitions() {
 			if def.SceneID == currentScene {

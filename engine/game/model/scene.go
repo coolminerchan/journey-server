@@ -372,6 +372,9 @@ func (p *ScenePlayerInfo) UpdateJourneyDown(id uint32, down bool) bool {
 }
 
 type ScenePlayerInfo struct {
+	flagMu       sync.Mutex
+	flagScene    uint32
+	visibleFlags []uint32
 	journeyDown sync.Map
 	*Player     // 玩家主体
 	Pos         *proto.Vector3

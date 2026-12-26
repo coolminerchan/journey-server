@@ -1,7 +1,7 @@
 {
   "version": 1,
   "item_table_sha256": "a3016666de24c8b19dfbdf8cb04209d58522ea36fa7fb0be92d3eccdf8420def",
-  "weapon_table_sha256": "6794b0e695ca4c1810ff0dfc2a0063ca526c1ee229aa7d618c637388f68192a9",
+  "weapon_table_sha256": "2ee0c967d19ddfb708f7b5850c7226061d017121897c720ebcc6c3fc4940aa1d",
   "clients": [
     {
       "sdk_layout": "taptap",

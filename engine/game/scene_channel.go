@@ -714,6 +714,7 @@ func (c *ChannelInfo) GetPbSceneData(scenePlayer *ScenePlayer) (info *proto.Scen
 		alg.AddList(&info.Dungeons, scenePlayer.GetDungeonModel().GetDungeonInScene(c.SceneInfo.SceneId, uint32(dungeonInfo.ID)).DungeonData())
 	}
 	info.FlagIds = scenePlayer.Player.AvailableFlagIDs(c.SceneInfo.SceneId)
+	scenePlayer.replaceSceneFlags(c.SceneInfo.SceneId, info.FlagIds)
 	if source := scenePlayer.GetSceneModel().GetSceneInfo(c.SceneInfo.SceneId).Captured; source != nil {
 		for _, row := range source.EncounterData {
 			if row != nil {
