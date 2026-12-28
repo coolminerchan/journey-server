@@ -74,6 +74,7 @@ func (s *Player) ClaimPosterIllustration(id uint32) ([]*proto.ItemDetail, []*pro
 			h.PosterStates = map[uint32]proto.RewardStatus{}
 		}
 		h.PosterStates[id] = proto.RewardStatus_RewardStatus_Reward
+		p.RecordActivityEvent(161, id, 1)
 		return proto.StatusCode_StatusCode_Ok
 	})
 	if status != proto.StatusCode_StatusCode_Ok {

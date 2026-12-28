@@ -103,7 +103,9 @@ func WorldPolicyV3(c *ActivityCatalog, p *ActivityPolicy) ClientWorldPolicyV3 {
 func WorldPolicyV2(c *ActivityCatalog, p *ActivityPolicy) ClientWorldPolicyV2 {
 	out := ClientWorldPolicyV2{ClientWorldPolicy: WorldPolicy(c, p), ActivityCalendar: ClientActivityCalendar{NPCIDs: []uint32{}, CookingIDs: []uint32{}}}
 	out.Version = 2
-	if hotpotActivityEnabled(c, p) {
+	// Keep the existing client resource selector. The actual edition,
+	// its task ledgers and the 5089-only local chest stay independent.
+	if hotpotMaterialsEnabled(c, p) {
 		out.ActivityCalendar.ActivityID = 5089
 		out.ActivityCalendar.NPCIDs = []uint32{10231}
 		out.ActivityCalendar.CookingIDs = []uint32{6029}

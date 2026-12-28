@@ -285,6 +285,8 @@ func (g *Game) OutfitDye(s *model.Player, msg *alg.GameMsg) {
 			if code != 1 {
 				return nil, code
 			}
+			// Count the paid dye roll once, independently of keeping the color.
+			p.RecordActivityEvent(int32(proto.EAchieveCondition_EAchieveCondition_FashionStainNum), req.OutfitId, 1)
 			color.Pos = req.Pos
 			d.Pending = &proto.UnSaveOutfitDyeScheme{OutfitId: req.OutfitId, SchemeIndex: req.SchemeIndex, Pos: req.Pos, DyeItemId: d.Dye, Color: color}
 			rsp.PosColor = color

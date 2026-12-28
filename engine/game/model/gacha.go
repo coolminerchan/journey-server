@@ -145,20 +145,21 @@ func (g *GachaInfo) GachaInfo() *proto.GachaInfo {
 }
 
 type GachaCtx struct {
-	player      *Player
-	ItemTx      *ItemTransaction
-	req         *proto.GachaReq
-	conf        *gdconf.GachaData
-	probability *gdconf.GachaProbability
-	gachaInfo   *GachaInfo
-	typeInfo    *GachaTypeInfo
-	gachaNum    int32
-	records     []*db.OFGachaRecord
-	ItemDetails []*proto.ItemDetail
-	requested   *gdconf.GachaData
-	costID      uint32
-	cost        int64
-	pools       map[int32]*excel.GachaRewardPoolConfigure
+	featuredPoster int32
+	player         *Player
+	ItemTx         *ItemTransaction
+	req            *proto.GachaReq
+	conf           *gdconf.GachaData
+	probability    *gdconf.GachaProbability
+	gachaInfo      *GachaInfo
+	typeInfo       *GachaTypeInfo
+	gachaNum       int32
+	records        []*db.OFGachaRecord
+	ItemDetails    []*proto.ItemDetail
+	requested      *gdconf.GachaData
+	costID         uint32
+	cost           int64
+	pools          map[int32]*excel.GachaRewardPoolConfigure
 }
 
 type gachaError struct{ status proto.StatusCode }
@@ -234,7 +235,9 @@ func (s *Player) NewGachaCtx(req *proto.GachaReq) (*GachaCtx, error) {
 	case proto.EUIGachaType_EUIGachaType_New, proto.EUIGachaType_EUIGachaType_Default, proto.EUIGachaType_EUIGachaType_Limit:
 		pools = []int32{ssrPoolID, srPoolID, ssrPosterPoolID, srPosterPoolID}
 	case proto.EUIGachaType_EUIGachaType_Poster:
-		ctx.pools[200] = ctx.conf.CategoryPool(-1, proto.EBagItemTag_EBagItemTag_Poster, 4)
+		if !ctx.bindFeaturedPoster() {
+			return nil, gachaFailure(proto.StatusCode_StatusCode_GachaCardRewardFail)
+		}
 		pools = []int32{ssrPosterPoolID, srPosterPoolID}
 	case proto.EUIGachaType_EUIGachaType_Fashion:
 		pools = []int32{fashionPoolID, furniturePoolID, ssrWeaponPoolID, srWeaponPoolID, dyeStuffPoolID}
@@ -376,6 +379,9 @@ func (c *GachaCtx) RunWithProgress(progress func(*Player) proto.StatusCode) erro
 }
 
 func (c *GachaCtx) draw(grant func(uint32, int64) (*AddItemCtx, error)) error {
+	// Include illustrations retained after a poster was consumed. Within a
+	// multi-draw the first copy counts towards all subsequent pulls.
+	ownedPosters := c.player.PosterIllustrationStates()
 	for i := int32(1); i <= c.gachaNum; i++ {
 		c.gachaInfo.GachaTimes++
 		c.gachaInfo.LocalDraws++
@@ -396,6 +402,10 @@ func (c *GachaCtx) draw(grant func(uint32, int64) (*AddItemCtx, error)) error {
 			GachaTime: time.Now().Unix(),
 		})
 		// 构造回复
+		duplicates, err := c.duplicateDrawExtras(uint32(itemId), itemType, ownedPosters)
+		if err != nil {
+			return err
+		}
 		itemInfo, err := grant(uint32(itemId), 1)
 		if err != nil {
 			return err
@@ -421,6 +431,13 @@ func (c *GachaCtx) draw(grant func(uint32, int64) (*AddItemCtx, error)) error {
 				return err
 			}
 			alg.AddList(&itemDetail.Extras, extra.AddItemDetail().MainItem)
+		}
+		// The reward panel expects a single 107 bonus in Extras. Duplicate
+		// rewards are still committed and reported by the inventory notice.
+		for _, reward := range duplicates {
+			if _, err := grant(reward.id, reward.count); err != nil {
+				return err
+			}
 		}
 		alg.AddList(&c.ItemDetails, itemDetail)
 	}
@@ -460,9 +477,9 @@ func (c *GachaCtx) getPool() (int32, int) {
 		return c.probabilityPosterSR(), posterSR
 	case proto.EUIGachaType_EUIGachaType_Poster:
 		c.typeInfo.GuaranteeSSR++
-		if c.typeInfo.GuaranteeSSR >= c.probability.GuaranteeSSR || rand.Int32N(10000) < c.probability.ProbabilityPosterSSR {
-			c.typeInfo.GuaranteeSSR = 0
-			return c.probabilityPosterSSR(), posterSSR
+		guaranteed := c.typeInfo.GuaranteeSSR >= c.probability.GuaranteeSSR
+		if guaranteed || rand.Int32N(10000) < c.probability.ProbabilityPosterSSR {
+			return c.featuredPosterSSR(guaranteed || rand.Int32N(2) == 0), posterSSR
 		}
 		return c.probabilityPosterSR(), posterSR
 	case proto.EUIGachaType_EUIGachaType_Fashion: // 服装池
@@ -824,4 +841,92 @@ func (s *Player) HydrateGameplayGacha() {
 		raw, _ := pb.Marshal(v)
 		g.GetGachaMap()[v.GachaId] = &GachaInfo{FullPickClaimed: old != nil && old.GachaInfo().HasFullPick, GachaId: v.GachaId, GachaTimes: v.GachaTimes, OptionalItemId: v.OptionalUpItem, ChoosePoolId: v.ChoosePoolId, ObservedInfo: raw}
 	}
+}
+
+// The selected edition binds one featured SSR. CategoryPool omits its
+// BigPool by design. Eight older editions also list the featured item in
+// the permanent pool. Exclude the second occurrence to keep an even split.
+func (c *GachaCtx) bindFeaturedPoster() bool {
+	rows := c.conf.BigPool.GetItems()
+	poolID := c.conf.Conf.BigGuaranteePoolID
+	if poolID <= 0 || len(rows) != 1 || c.conf.Pools[poolID] != c.conf.BigPool {
+		return false
+	}
+	target := rows[0].GetItemID()
+	item := gdconf.GetItemConfigure(uint32(target))
+	poster := gdconf.GetPosterAllInfo(uint32(target))
+	if target <= 0 || item == nil || item.Quality != 4 || proto.EBagItemTag(item.NewBagItemTag) != proto.EBagItemTag_EBagItemTag_Poster ||
+		poster == nil || poster.PosterInfo == nil || poster.PosterIllustration == nil || !poster.PosterIllustration.IsShow {
+		return false
+	}
+	fallback := c.conf.CategoryPool(-1, proto.EBagItemTag_EBagItemTag_Poster, 4)
+	kept := fallback.Items[:0]
+	for _, row := range fallback.Items {
+		if row.GetItemID() != target {
+			kept = append(kept, row)
+		}
+	}
+	fallback.Items = kept
+	c.pools[ssrPosterPoolID] = fallback
+	c.featuredPoster = target
+	return len(kept) != 0
+}
+
+// A non-featured SSR leaves the cumulative counter intact. The existing
+// standalone poster rule controls the SSR rate and hard-pity threshold.
+func (c *GachaCtx) featuredPosterSSR(featured bool) int32 {
+	if featured {
+		c.typeInfo.GuaranteeSSR = 0
+		return c.featuredPoster
+	}
+	return c.probabilityPosterSSR()
+}
+
+type drawExtra struct {
+	id    uint32
+	count int64
+}
+
+// StringGacha 2000. Evaluate ownership before inserting the drawn item.
+// The caller grants these items against the same shadow as the ticket
+// debit, pull history, inventory and pity counter.
+func (c *GachaCtx) duplicateDrawExtras(id uint32, kind int, owned map[uint32]proto.RewardStatus) ([]drawExtra, error) {
+	switch kind {
+	case posterSSR, posterSR:
+		cfg := gdconf.GetPosterAllInfo(id)
+		if cfg == nil || cfg.PosterInfo == nil || cfg.PosterInfo.IllustrationID <= 0 || cfg.PosterIllustration == nil || !cfg.PosterIllustration.IsShow {
+			return nil, gachaFailure(proto.StatusCode_StatusCode_GachaCardRewardFail)
+		}
+		key := uint32(cfg.PosterInfo.IllustrationID)
+		if _, duplicate := owned[key]; !duplicate {
+			owned[key] = proto.RewardStatus_RewardStatus_NotReward
+			return nil, nil
+		}
+		if kind == posterSSR {
+			return []drawExtra{{111, 20}}, nil
+		}
+		return []drawExtra{{112, 15}}, nil
+	case characterSSR, characterSR:
+		character := c.player.GetCharacterModel().GetCharacterInfo(id)
+		if character == nil {
+			return nil, nil
+		}
+		dust, maxDust := int64(3), int64(12)
+		if kind == characterSSR {
+			dust, maxDust = 16, 40
+		}
+		if character.Star >= 5 {
+			return []drawExtra{{111, maxDust}}, nil
+		}
+		star := gdconf.GetCharacterStar(id, character.Star+1)
+		if star == nil || star.ItemID <= 0 {
+			return nil, gachaFailure(proto.StatusCode_StatusCode_GachaCardRewardFail)
+		}
+		fragment := gdconf.GetItemConfigure(uint32(star.ItemID))
+		if fragment == nil || proto.EBagItemTag(fragment.NewBagItemTag) != proto.EBagItemTag_EBagItemTag_Fragment {
+			return nil, gachaFailure(proto.StatusCode_StatusCode_GachaCardRewardFail)
+		}
+		return []drawExtra{{111, dust}, {uint32(star.ItemID), 3}}, nil
+	}
+	return nil, nil
 }

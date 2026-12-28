@@ -5,16 +5,18 @@ import "fmt"
 // These links come from explicit Scene/Area/Quest configuration references.
 // Numeric prefixes are never interpreted as scene ownership.
 type MapEventCatalog struct {
-	Devices        map[uint32]*RegionDevice
-	Areas          map[uint32]map[uint32]bool
-	AreaUnlock     map[uint32]uint32
-	AreaFlags      map[uint32][]uint32
-	CategoryLimits map[uint32]map[int32]uint32
-	CategoryIDs    map[uint32]map[int32]map[uint32]bool
-	Encounters     map[uint32]map[uint32]bool
-	EncounterIDs   map[uint32]bool
-	GeometryPoints map[uint32]map[uint32]bool
-	RiddleScenes   map[uint32]map[uint32]bool
+	ExplorationFlags map[uint32][]uint32
+	QuestMapFlags    map[uint32]bool
+	Devices          map[uint32]*RegionDevice
+	Areas            map[uint32]map[uint32]bool
+	AreaUnlock       map[uint32]uint32
+	AreaFlags        map[uint32][]uint32
+	CategoryLimits   map[uint32]map[int32]uint32
+	CategoryIDs      map[uint32]map[int32]map[uint32]bool
+	Encounters       map[uint32]map[uint32]bool
+	EncounterIDs     map[uint32]bool
+	GeometryPoints   map[uint32]map[uint32]bool
+	RiddleScenes     map[uint32]map[uint32]bool
 }
 type mapAreaLink struct {
 	ID            uint32
@@ -59,6 +61,7 @@ func (g *GameConfig) loadMapEvents() error {
 	byArea := indexActivityRows(areas, func(x mapAreaLink) uint32 { return x.ID })
 	byUnlock := indexActivityRows(unlocks, func(x mapUnlock) uint32 { return x.ID })
 	rel := map[uint32][]mapRelation{}
+	scenicAreas := map[uint32]map[uint32]uint32{}
 	for _, row := range relations {
 		rel[row.ID] = row.AreaRelationDataGroup
 	}
@@ -75,6 +78,7 @@ func (g *GameConfig) loadMapEvents() error {
 	c := &MapEventCatalog{Areas: map[uint32]map[uint32]bool{}, AreaUnlock: map[uint32]uint32{}, AreaFlags: map[uint32][]uint32{}, CategoryLimits: map[uint32]map[int32]uint32{}, CategoryIDs: map[uint32]map[int32]map[uint32]bool{}, Encounters: map[uint32]map[uint32]bool{}, RiddleScenes: map[uint32]map[uint32]bool{}}
 	for _, scene := range scenes {
 		c.Areas[scene.ID] = map[uint32]bool{}
+		scenicAreas[scene.ID] = map[uint32]uint32{}
 		c.Encounters[scene.ID] = map[uint32]bool{}
 		c.CategoryLimits[scene.ID] = limits[scene.ProgressID]
 		c.CategoryIDs[scene.ID] = map[int32]map[uint32]bool{}
@@ -109,11 +113,17 @@ func (g *GameConfig) loadMapEvents() error {
 				}
 			}
 			for _, x := range rel[area.RelevancePoolID] {
+				if x.ScenicID != 0 {
+					scenicAreas[scene.ID][x.ScenicID] = area.AreaID
+				}
 				for kind, id := range map[int32]uint32{0: x.ScenicID, 2: x.BattleNormalID, 10: x.BattleWeaponID, 11: x.BattleGuideID, 6: x.CollectFileID, 1: x.CollectItemID, 7: x.CollectBookID, 8: x.CollectTapeID, 9: x.CollectPortalID, 5: x.CollectDataID, 14: x.ChallengeID, 15: x.RiddleID} {
 					add(kind, id)
 				}
 			}
 		}
+	}
+	if err := g.indexExploration(c, scenicAreas); err != nil {
+		return err
 	}
 	c.Devices, e = g.regionDevices(areas, rel)
 	if e != nil {

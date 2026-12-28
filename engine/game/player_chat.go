@@ -3,6 +3,7 @@ package game
 import (
 	"crypto/sha256"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -142,6 +143,11 @@ func (g *Game) SendChatMsg(s *model.Player, msg *alg.GameMsg) {
 		Expression: req.Expression,
 	}
 	chatMsgData := model.GetUserChatMsgData(chatMsg, s.UserId)
+	emotionSent := func() {
+		if req.Expression != 0 && slices.Contains(s.GetChatModel().GetUnLockExpression(), req.Expression) {
+			s.RecordActivityEvent(int32(proto.EAchieveCondition_EAchieveCondition_Emotion), req.Expression, 1)
+		}
+	}
 	switch req.Type {
 	case proto.ChatChannelType_ChatChannelType_ChatChannelDefault: // 默认消息是房间消息
 		scenePlayer := g.getWordInfo().getScenePlayer(s)
@@ -153,6 +159,7 @@ func (g *Game) SendChatMsg(s *model.Player, msg *alg.GameMsg) {
 				rsp.Status = proto.StatusCode_StatusCode_SysErr
 				return
 			} else if added {
+				emotionSent()
 				roomEvent(channel.allSendMsgChan, chatMsgData, channel.allSendMsg)
 			}
 		} else {
@@ -169,6 +176,7 @@ func (g *Game) SendChatMsg(s *model.Player, msg *alg.GameMsg) {
 			rsp.Status = proto.StatusCode_StatusCode_SysErr
 			return
 		} else if added {
+			emotionSent()
 			roomEvent(chatChannel.channel.allSendMsgChan, chatMsgData, chatChannel.channel.allSendMsg)
 		}
 	case proto.ChatChannelType_ChatChannelType_ChatChannelPrivate: // 私聊
@@ -193,6 +201,18 @@ func (g *Game) SendChatMsg(s *model.Player, msg *alg.GameMsg) {
 			return
 		}
 		// 写入数据库
+		// Public channel inserts already use their own ingress receipt.
+		privateEmotion := req.Expression != 0 && msg.PacketId != 0
+		if privateEmotion {
+			if cached, replay := s.LifeActionReplay(msg.PacketId, req); replay {
+				if previous, ok := cached.(*proto.SendChatMsgRsp); ok {
+					rsp = previous
+				} else {
+					rsp.Status = proto.StatusCode_StatusCode_BadReq
+				}
+				return
+			}
+		}
 		privateMsg := &db.OFChatPrivateMsg{
 			UserId:    s.UserId,
 			OFChatMsg: chatMsg,
@@ -203,6 +223,10 @@ func (g *Game) SendChatMsg(s *model.Player, msg *alg.GameMsg) {
 			return
 		}
 		// 如果在线就通知过去(在主循环上直接通知,避免 go 起协程碰 live Player 造成竞态)
+		emotionSent()
+		if privateEmotion {
+			s.RememberLifeAction(msg.PacketId, req, rsp)
+		}
 		if user := g.GetUser(req.PlayerId); user != nil {
 			g.ChatPrivateMsgNotice(user, chatMsgData)
 		}

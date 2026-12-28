@@ -146,6 +146,11 @@ func (g *Game) UploadPhotoShare(s *model.Player, msg *alg.GameMsg) {
 		if e != nil {
 			return
 		}
+		// The upload request carries a flag but not an event ID. Scope its
+		// retry key to the actual period, retaining normal-photo compatibility.
+		if d.ActivityId != 0 {
+			raw = binary.BigEndian.AppendUint32(raw, d.ActivityId)
+		}
 		sum := sha256.Sum256(raw)
 		rsp.Info, rsp.Status = db.AddPhoto(d, r.File, hex.EncodeToString(sum[:]), model.GiftGlobalLimit("PhotoWall_Share_Num", 10), model.GiftGlobalLimit("PhotoWall_ActivityPhoto_MaxNum", 2), model.GiftGlobalLimit("PhotoWall_Daily_Limit", 20), now)
 	})

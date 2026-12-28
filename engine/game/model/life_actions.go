@@ -191,6 +191,7 @@ func (s *Player) FinishLifeStudies(now time.Time) []*proto.LifeSkill {
 			s.SaveLifeInfo(life)
 			changed = append(changed, life.LifeSkill)
 			s.RecordSkillProgress(proto.LifeType(kind))
+			s.RecordActivityEvent(159, uint32(kind), 1)
 		}
 		s.SetActiveTime()
 		delete(s.LifeStudies, kind)
@@ -250,6 +251,7 @@ func (s *Player) BeginLifeStudy(kind proto.LifeType, id uint32, level *gdconf.Li
 	}
 	if level.NeedTime == 0 {
 		s.RecordSkillProgress(kind)
+		s.RecordActivityEvent(159, uint32(kind), 1)
 	}
 	return life.LifeSkill, items, status
 }

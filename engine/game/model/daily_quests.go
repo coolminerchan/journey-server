@@ -324,6 +324,7 @@ func (s *Player) RecordDailyQuestEventAt(kind int32, param uint32, n uint64, now
 			row.Status = 2
 			r.Quest.Status = 2
 			r.CompletedHere = true
+			s.recordActivityCountersAt(int32(proto.EAchieveCondition_EAchieveCondition_DailyQuestNum), d.QuestID, 1, now)
 			p.Totals[d.QuestID]++
 			r.Quest.CompleteCount = p.Totals[d.QuestID]
 		}

@@ -46,6 +46,7 @@ func (g *Game) ChallengeStateUpdate(s *model.Player, msg *alg.GameMsg) {
 			previous := old != nil && old.State == 1 && old.UseTime > 0
 			if !previous {
 				p.RecordActivityEvent(101, scene, 1)
+				p.RecordActivityEvent(118, scene, 1)
 			}
 			p.RecordSceneCompletion(scene, 14, req.ChallengeId, previous)
 			row.UseTime = req.UseTime

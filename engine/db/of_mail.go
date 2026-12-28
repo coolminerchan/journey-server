@@ -45,6 +45,12 @@ func (m *OFMail) Awards() ([]MailAward, error) {
 	if len(m.Attachments) > 16384 || json.Unmarshal(m.Attachments, &result) != nil || len(result) > 16 {
 		return nil, errors.New("invalid mail attachments")
 	}
+	if m.IsLocalKoi() {
+		if !validLocalKoiAwards(result) {
+			return nil, errors.New("invalid local koi mail")
+		}
+		return result, nil
+	}
 	for _, row := range result {
 		wishStone := row.ItemID == 125 && strings.HasPrefix(m.SourceKey, "wish-rollover:")
 		legacy := strings.HasPrefix(m.SourceKey, "broadcast:") && upgradematerials.LegacyStarToken(row.ItemID)
@@ -184,11 +190,23 @@ func CommitMailRewardSnapshot(userID uint32, ids []uint32, before, after []byte,
 				return ErrMailChanged
 			}
 			totals := map[uint32]int64{}
+			var koiLetters int64
 			uniqueBadges := map[uint32]bool{}
 			for _, mail := range rows {
 				awards, err := mail.Awards()
 				if err != nil {
 					return err
+				}
+				if mail.IsLocalKoi() {
+					var count int64
+					if e := tx.Model(&OFUser{}).Where("user_id=? AND sdk_uid=? AND sdk_uid>0", userID, mail.SdkUID).Count(&count).Error; e != nil {
+						return e
+					}
+					if count != 1 {
+						return ErrMailChanged
+					}
+					koiLetters++
+					continue
 				}
 				for _, award := range awards {
 					if mail.IsWelcomeBadgeAward(award) {
@@ -223,6 +241,22 @@ func CommitMailRewardSnapshot(userID uint32, ids []uint32, before, after []byte,
 					totals[id] = 1
 				} else {
 					totals[id] = 0
+				}
+			}
+			if koiLetters > 0 {
+				for _, id := range []uint32{KoiFrame, KoiBadge} {
+					have, e := original.balance(id)
+					if e != nil {
+						return e
+					}
+					copies := koiLetters
+					if have == 0 && totals[id] == 0 {
+						totals[id] = 1
+						copies--
+					} else {
+						totals[id] += 0
+					}
+					totals[102] += copies * KoiDuplicateStars
 				}
 			}
 			for id := range totals {

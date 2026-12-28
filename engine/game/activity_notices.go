@@ -7,6 +7,7 @@ import (
 	"gucooing/lolo/gdconf"
 	"gucooing/lolo/protocol/proto"
 	"path/filepath"
+	"slices"
 	"time"
 )
 
@@ -165,29 +166,35 @@ func (g *Game) activityNoticesAt(s *model.Player, now time.Time) {
 	s.ActivityDirty = false
 }
 func (g *Game) activityLogin(s *model.Player) {
-	s.ActivityLogin(time.Now())
-	g.koiNotice(s, time.Now())
-	g.referralNotices(s, time.Now())
-	g.activityNotices(s)
+	now := time.Now()
+	s.ActivityLogin(now)
 	c := gdconf.GetActivityCatalog()
 	if c == nil {
 		return
 	}
-	for _, row := range c.ActiveAt(gdconf.GetActivityPolicy(), time.Now()) {
-		if row.NewActivityType == 12 {
-			g.sandbagNotice(s, row.ID, gdconf.GetActivityPolicy().EventScope(row.ID))
-		}
-	}
+	policy := gdconf.GetActivityPolicy()
 	closed, open := []uint32{}, []uint32{}
-	for id := range c.Instances {
-		if gdconf.GetActivityPolicy().AvailableAt(c.Instances[id], time.Now()) && c.SupportedByPolicy(c.Instances[id], gdconf.GetActivityPolicy()) {
+	for id, row := range c.Instances {
+		if policy.AvailableAt(row, now) && c.SupportedByPolicy(row, policy) {
 			open = append(open, id)
 		} else {
 			closed = append(closed, id)
 		}
 	}
+	// Establish the calendar in the same stable ID order as ActiveAt.
+	// Send player-specific windows, progress and rewards after the catalog.
+	slices.Sort(closed)
+	slices.Sort(open)
 	g.send(s, 0, &proto.ActivityChangeNotice{Status: proto.StatusCode_StatusCode_Ok, ActivityId: closed, IsOpen: false})
 	g.send(s, 0, &proto.ActivityChangeNotice{Status: proto.StatusCode_StatusCode_Ok, ActivityId: open, IsOpen: true})
+	g.koiNotice(s, now)
+	g.referralNotices(s, now)
+	g.activityNoticesAt(s, now)
+	for _, row := range c.ActiveAt(policy, now) {
+		if row.NewActivityType == 12 {
+			g.sandbagNotice(s, row.ID, policy.EventScope(row.ID))
+		}
+	}
 }
 func (g *Game) activityPolicyTick() {
 	for id, scope := range g.sandbagDirty {

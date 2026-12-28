@@ -95,6 +95,9 @@ func (g *Game) Collecting(s *model.Player, msg *alg.GameMsg) {
 					p.RecordActivityEvent(condition, scene, 1)
 				}
 				p.RecordActivityEvent(83, req.ItemId, 1)
+				if conf.NewCollectionType == 5 {
+					p.RecordActivityEvent(141, req.ItemId, 1)
+				}
 			}
 			return 1
 		})
@@ -278,6 +281,9 @@ func (g *Game) Gather(s *model.Player, msg *alg.GameMsg) {
 			}
 			if condition, ok := map[uint32]int32{0: 61, 1: 62, 2: 63, 3: 64, 4: 65, 5: 66}[t]; ok {
 				p.RecordActivityEvent(condition, 0, 1)
+				if t == 5 {
+					p.RecordActivityEvent(76, 0, 1)
+				}
 			}
 			return proto.StatusCode_StatusCode_Ok
 		})

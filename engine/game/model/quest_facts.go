@@ -61,6 +61,9 @@ func (s *Player) RecordSceneCompletion(scene uint32, kind int32, id uint32, prev
 		return false
 	}
 	l.Categories[kind][id] = true
+	if scene == 1002 && gdconf.GetActivityPolicy().BattlePass == 10010 {
+		s.ActivityDirty = true
+	}
 	return true
 }
 

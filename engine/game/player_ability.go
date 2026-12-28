@@ -50,6 +50,7 @@ func (g *Game) PlayerAbilityLevelUp(s *model.Player, msg *alg.GameMsg) {
 	g.send(s, msg.PacketId, rsp)
 	if rsp.Status == 1 {
 		s.RememberLifeAction(msg.PacketId, req, rsp)
+		s.RecordActivityEvent(138, req.AbilityId, 1)
 		g.notifyDungeonRewards(s, rsp.Items)
 	}
 }

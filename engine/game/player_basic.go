@@ -92,6 +92,7 @@ func (g *Game) PlayerLogin(conn ofnet.Conn, userId uint32, uuid string, msg *alg
 login:
 	s.Init(conn, uuid)
 	s.SetFurnitureRetailResource(req.GetResourceVersion())
+	s.SetHistoryRetailResource(req.GetClientVersion(), req.GetResourceVersion())
 
 	basic, err := db.GetGameBasicOrCreate(userId)
 	if err != nil {
@@ -198,7 +199,7 @@ func (g *Game) PlayerMainData(s *model.Player, msg *alg.GameMsg) {
 		rsp.Sign = basic.Sign
 		rsp.Exp = basic.Exp
 		rsp.Level, rsp.Exp = s.NormalizeLevelCap(basic.Level, basic.Exp)
-		rsp.Head = basic.Head
+		rsp.Head = model.DisplayHead(basic.Head)
 		rsp.CreateTime = uint32(s.Created.Unix())
 		rsp.Birthday = basic.Birthday
 		rsp.IsHideBirthday = basic.IsHideBirthday
@@ -294,7 +295,7 @@ func (g *Game) loginGame(s *model.Player) {
 
 // Explicit client logout uses the same room cleanup as a closed connection.
 func (g *Game) PlayerOffline(s *model.Player, msg *alg.GameMsg) {
-	g.send(s, msg.PacketId, &proto.PlayerOfflineRsp{Status: proto.StatusCode_StatusCode_Ok, Reason: proto.PlayerOfflineReason_PlayerOfflineReason_None})
+	g.send(s, msg.PacketId, &proto.PlayerOfflineRsp{Status: proto.StatusCode_StatusCode_Ok, Reason: proto.PlayerOfflineReason_PlayerOfflineReason_Logout})
 	g.offlinePlayer(s, proto.PlayerOfflineReason_PlayerOfflineReason_None)
 }
 
@@ -372,13 +373,17 @@ func (g *Game) ChangePhoneBackground(s *model.Player, msg *alg.GameMsg) {
 		PhoneBackground: req.PhoneBackground,
 	}
 	defer g.send(s, msg.PacketId, rsp)
+	var changedBackground bool
 	err := db.UpGameBasic(s.UserId, func(basic *db.OFGameBasic) bool {
+		changedBackground = basic.PhoneBackground != req.PhoneBackground
 		basic.PhoneBackground = req.PhoneBackground
 		return true
 	})
 	if err != nil {
 		rsp.Status = proto.StatusCode_StatusCode_PlayerNotFound
 		log.Game.Errorf("UserId:%v func db.UpGameBasic err:%v", s.UserId, err)
+	} else if changedBackground {
+		s.RecordActivityEvent(143, 0, 1)
 	}
 }
 

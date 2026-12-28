@@ -24,10 +24,13 @@ func recipeAvailable(s *model.Player, kind proto.LifeType, r *gdconf.LifeRecipe,
 	if !r.IsShow {
 		return false
 	}
-	// Only cooking 6029 belongs to the explicitly reopened Hotpot family.
+	// Reopen only the selected event recipe with its original profession and output.
 	// A matching output item, another profession or FullAccess is not authority.
 	windows := []string{r.OpeningTime, r.ClosingTime}
-	if kind == proto.LifeType_LifeType_Cooking && r.ID == 6029 && gdconf.HotpotActivityEnabled() {
+	if kind == proto.LifeType_LifeType_Cooking && r.ID == 6029 && r.GetItemID == 6029 && gdconf.HotpotMaterialsEnabled() {
+		windows = nil
+	}
+	if kind == proto.LifeType_LifeType_Handicraft && r.ID == 6018 && r.GetItemID == 6018 && gdconf.SakuraMaterialsEnabled(now) {
 		windows = nil
 	}
 	for i, value := range windows {

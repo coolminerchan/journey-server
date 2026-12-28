@@ -45,6 +45,11 @@ func (g *Game) enhanceEquipment(s *model.Player, weapon bool, id uint32) (uint32
 			return nil, nil, code
 		}
 		p.RecordActivityEvent(123, template, 1)
+		if weapon {
+			p.RecordActivityEvent(151, template, 1)
+		} else {
+			p.RecordActivityEvent(149, template, 1)
+		}
 		return nil, append(items, detail.ItemDetail()), 1
 	})
 	if status == 1 {

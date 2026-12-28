@@ -198,6 +198,9 @@ func (g *Game) dungeonBoxOpen(s *model.Player, index uint32) ([]*proto.ItemDetai
 		return nil, proto.StatusCode_StatusCode_BadReq
 	}
 	cfg := gdconf.GetDungeonConfigure(run.ID)
+	if localSakuraBox(run, box) {
+		return g.localSakuraChest(s, box, false)
+	}
 	if localHotpotBox(run, cfg, box) {
 		return g.localHotpotChest(s, index, false)
 	}
@@ -238,6 +241,9 @@ func (g *Game) dungeonBoxPickupSelected(s *model.Player, index uint32, pick int3
 	cfg := gdconf.GetDungeonConfigure(run.ID)
 	if cfg == nil {
 		return nil, proto.StatusCode_StatusCode_CfgNotFound
+	}
+	if localSakuraBox(run, box) {
+		return g.localSakuraChest(s, box, true)
 	}
 	if localHotpotBox(run, cfg, box) {
 		return g.localHotpotChest(s, index, true)

@@ -3,13 +3,36 @@ package model
 import (
 	"encoding/json"
 	pb "google.golang.org/protobuf/proto"
+	"gucooing/lolo/gdconf"
 	"gucooing/lolo/protocol/proto"
 	"math"
 	"sort"
 	"time"
 )
 
+// Resolve the client handbook category through the shipped flag relations.
+func journeyDungeonManual(dungeon uint32) uint32 {
+	for id, manual := range gdconf.GetManualConfigureMap() {
+		if manual == nil {
+			continue
+		}
+		for _, item := range manual.ManualItems {
+			flag := gdconf.GetFlagConfigure(uint32(item.GetFlagID()))
+			if flag == nil {
+				continue
+			}
+			for _, part := range flag.FlagGroupInfo {
+				if uint32(part.GetRelationID()) == dungeon {
+					return id
+				}
+			}
+		}
+	}
+	return 0
+}
+
 type DungeonDrop struct {
+	SakuraActivity  uint32             `json:"sakuraActivity,omitempty"`
 	ChestPreview    bool               `json:"chest_preview,omitempty"`
 	LocalActivity   bool               `json:"localActivity,omitempty"`
 	PersistentWorld bool               `json:"persistentWorld,omitempty"`
@@ -189,7 +212,8 @@ func (s *Player) CompleteDungeon(now time.Time, info *DungeonInfo, costs map[uin
 		if len(costs) > 0 {
 			run.FeePaid = true
 		}
-		s.RecordPartyVictory()
+		// The dungeon party can differ from the open-world party.
+		s.recordTeamVictory(&info.TeamInfo)
 		info.FinishTimes++
 		info.LastFinishTime = now.Unix()
 		info.LastRunDurationSeconds = (run.Ended - run.Started) / 1000
@@ -237,6 +261,14 @@ func (s *Player) CompleteDungeon(now time.Time, info *DungeonInfo, costs map[uin
 	rsp.SceneId = run.Parent
 	s.RecordAbyssCompletion(run.ID, (&info.TeamInfo).Team(), abyssDurationMS(run.Started, run.Ended), now, run.AbyssBonus)
 	s.RecordActivityEvent(116, run.ID, 1)
+	if gdconf.GetActivityCatalog() != nil {
+		if cfg := gdconf.GetDungeonConfigure(run.ID); cfg != nil && cfg.NewMissionType == 7 {
+			s.RecordActivityEvent(117, run.ID, 1)
+			if manual := journeyDungeonManual(run.ID); manual != 0 {
+				s.RecordActivityEvent(166, manual, 1)
+			}
+		}
+	}
 	s.RecordActivityEvent(6, run.ID, 1)
 	s.RecordActivityEvent(105, run.Parent, 1)
 	rsp.DungeonData = info.DungeonData()

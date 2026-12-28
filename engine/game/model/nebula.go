@@ -232,6 +232,7 @@ func (s *Player) ActivateNebula(page, box uint32) ([]*proto.ItemDetail, []*proto
 	return s.ActivityTransaction(map[uint32]int64{node.ItemID: node.ItemCount}, nil, func(copy *Player) proto.StatusCode {
 		p := copy.NebulaPage(page)
 		p.ActiveBoxIds = unionIDs(p.ActiveBoxIds, []uint32{box})
+		copy.RecordActivityEvent(125, box, 1)
 		return 1
 	})
 }

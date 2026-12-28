@@ -121,4 +121,7 @@ func (s *Player) RecordAbyssCompletion(dungeon uint32, team *proto.Team, duratio
 		row.DungeonInfo = entries
 	}
 	h.LocalAbyss, _ = (pb.MarshalOptions{Deterministic: true}).Marshal(local)
+	// The pass asks for one abyss clear. Star-based season rewards use
+	// their own score calculation and must not be incremented here.
+	s.recordActivityCountersAt(int32(proto.EAchieveCondition_EAchieveCondition_AbyssStar), dungeon, 1, now)
 }

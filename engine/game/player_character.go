@@ -139,11 +139,24 @@ func (g *Game) OutfitPresetUpdate(s *model.Player, msg *alg.GameMsg) {
 		log.Game.Warnf("保存角色预设装扮失败,角色%v不存在", req.CharId)
 		return
 	}
+	if req.Preset == nil || req.Preset.OutfitHideInfo == nil {
+		rsp.Status = proto.StatusCode_StatusCode_BadReq
+		return
+	}
 	outfitPreset := characterInfo.GetOutfitPreset(req.Preset.PresetIndex)
 	defer func() {
 		rsp.Preset = outfitPreset.OutfitPreset()
 	}()
 
+	for _, v := range [][2]uint32{
+		{outfitPreset.Hat, req.Preset.Hat}, {outfitPreset.Hair, req.Preset.Hair},
+		{outfitPreset.Clothes, req.Preset.Clothes}, {outfitPreset.Ornament, req.Preset.Ornament},
+	} {
+		if v[1] != 0 && v[0] != v[1] && s.OwnedDyeOutfit(v[1]) != nil {
+			s.RecordActivityEvent(127, req.CharId, 1)
+			break
+		}
+	}
 	outfitPreset.Hat = req.Preset.Hat
 	outfitPreset.HatDyeSchemeIndex = req.Preset.HatDyeSchemeIndex
 	outfitPreset.Hair = req.Preset.Hair
@@ -212,6 +225,11 @@ func (g *Game) UpdateCharacterAppearance(s *model.Player, msg *alg.GameMsg) {
 		log.Game.Warnf("保存角色外观失败,角色%v不存在", req.CharId)
 		return
 	}
+	if characterInfo.CharacterAppearance == nil || req.Appearance == nil {
+		rsp.Status = proto.StatusCode_StatusCode_BadReq
+		return
+	}
+	previousBadge, previousUmbrella := characterInfo.CharacterAppearance.Badge, characterInfo.CharacterAppearance.UmbrellaId
 	alg.NoZero(&characterInfo.CharacterAppearance.Badge, req.Appearance.Badge)
 	alg.NoZero(&characterInfo.CharacterAppearance.UmbrellaId, req.Appearance.UmbrellaId)
 	alg.NoZero(&characterInfo.CharacterAppearance.InsectNetInstanceId, req.Appearance.InsectNetInstanceId)
@@ -223,6 +241,12 @@ func (g *Game) UpdateCharacterAppearance(s *model.Player, msg *alg.GameMsg) {
 	alg.NoZero(&characterInfo.CharacterAppearance.VehicleInstanceId, req.Appearance.VehicleInstanceId)
 	alg.NoZero(&characterInfo.CharacterAppearance.ShovelInstanceId, req.Appearance.ShovelInstanceId)
 
+	if previousBadge != characterInfo.CharacterAppearance.Badge && s.GetTeamModel().GetTeamInfo().Char1 == req.CharId {
+		s.RecordActivityEvent(143, req.CharId, 1)
+	}
+	if previousUmbrella != characterInfo.CharacterAppearance.UmbrellaId {
+		s.RecordActivityEvent(144, 2, 1)
+	}
 	rsp.Appearance = characterInfo.GetPbCharacterAppearance()
 
 	// 更新基础信息
@@ -350,5 +374,19 @@ func (g *Game) CharacterSkillLevelUp(s *model.Player, msg *alg.GameMsg) {
 	g.send(s, 0, tx.PackNotice)
 
 	skillInfo.SkillLevel++
+	if char := gdconf.GetCharacterAll(req.CharId); char != nil && char.CharacterInfo != nil {
+		for _, id := range char.CharacterInfo.GetSpellIDs() {
+			if uint32(id) == req.SkillId {
+				s.RecordActivityEvent(157, req.SkillId, 1)
+				break
+			}
+		}
+		for _, id := range char.CharacterInfo.GetExSpellIDs() {
+			if uint32(id) == req.SkillId {
+				s.RecordActivityEvent(158, req.SkillId, 1)
+				break
+			}
+		}
+	}
 	rsp.Skill = skillInfo.CharacterSkill()
 }

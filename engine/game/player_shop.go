@@ -108,9 +108,19 @@ func (g *Game) ShopBuy(s *model.Player, msg *alg.GameMsg) {
 		}
 	}
 	var changed []*proto.ItemDetail
+	collectionPoints := func() int64 {
+		if v := s.GetItemModel().GetItemBaseInfo(109); v != nil {
+			return v.Num
+		}
+		return 0
+	}
+	previousPoints := collectionPoints()
 	rsp.Items, changed, rsp.Status = s.BuyShop(req.ShopId, req.GridId, req.ItemId, req.BuyTimes, time.Now())
 	if rsp.Status == 1 {
 		rsp.Grids = s.ShopGridState(req.ShopId, req.GridId, time.Now()).ShopGrid()
+		if collectionPoints() < previousPoints {
+			s.RecordActivityEvent(153, 109, 1)
+		}
 		if msg.PacketId != 0 {
 			s.RememberLifeAction(msg.PacketId, req, rsp)
 		}

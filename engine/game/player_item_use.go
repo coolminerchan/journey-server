@@ -132,6 +132,11 @@ func (g *Game) ItemUse(s *model.Player, msg *alg.GameMsg) {
 	rsp.Items = grant
 	if status == 1 {
 		changed = updates
+		if resource == 10 {
+			s.RecordActivityEvent(146, req.ItemId, 1)
+		} else if resource == 11 {
+			s.RecordActivityEvent(147, req.ItemId, 1)
+		}
 	}
 }
 

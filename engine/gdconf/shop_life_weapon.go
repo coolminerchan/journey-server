@@ -3,6 +3,7 @@ package gdconf
 // Each key is an original shop, grid, pool, pool index and item. Availability,
 // price and the per-player purchase limit are evaluated by the shop itself.
 var fixedShopLifeWeapons = map[[5]uint32]int32{
+	{15000, 28, 15028, 1, 1001000}:  19,
 	{1000, 19, 1018, 1, 1006010}:    18,
 	{1000, 20, 1019, 1, 1001006}:    4,
 	{15000, 1, 15001, 1, 1006001}:   18,
@@ -59,6 +60,19 @@ func ShopLifeWeaponAllowed(shop, grid, pool, index, item uint32) bool {
 		return false
 	}
 	evidence, ok := cc.WeaponRewards.Templates[item]
+	// The stock Unarmed tool deliberately has no visible mesh. Keep that
+	// exception local to its exact one-time coin offer, never to combat loot.
+	if item == 1001000 && kind == 19 {
+		return ok && evidence.WeaponID == item && evidence.Canonical && !evidence.NormalCombat &&
+			!evidence.Eligible && evidence.Name && evidence.Description && evidence.Icon &&
+			weapon.WeaponInfo.AssetFullName == "Model/Weapon/TypeLife/CollectionGloves/Weapon_CollectionGloves_00" &&
+			!evidence.Model && len(evidence.Reasons) == 2 &&
+			evidence.Reasons[0] == "normal_combat" && evidence.Reasons[1] == "model" &&
+			slot.BuyMaxCount == 1 && slot.NewShopRefreshType == 0 && !product.IsRepeatedInBag &&
+			len(product.ShopCurrencyItem) == 1 && product.ShopCurrencyItem[0] != nil &&
+			product.ShopCurrencyItem[0].CurrencyID == 101 && product.ShopCurrencyItem[0].Price == 500 &&
+			product.ShopCurrencyItem[0].IncreasingID == 0
+	}
 	return ok && evidence.WeaponID == item && evidence.Canonical && !evidence.NormalCombat && !evidence.Eligible &&
 		evidence.Name && evidence.Description && evidence.Icon && evidence.Model &&
 		len(evidence.Reasons) == 1 && evidence.Reasons[0] == "normal_combat"

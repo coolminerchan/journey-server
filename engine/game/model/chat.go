@@ -71,6 +71,18 @@ func (c *ChatModel) AddUnExpression(expression uint32) *ItemBaseInfo {
 	return item
 }
 
+// DisplayHead returns a valid portrait even if the imported row is missing.
+// Login and chat must agree without changing the stored profile.
+func DisplayHead(head uint32) uint32 {
+	if head > 0 && gdconf.GetItemConfigure(head).GetNewBagItemTag() == int32(proto.EBagItemTag_EBagItemTag_Head) {
+		for _, row := range gdconf.PortraitRows() {
+			if row != nil && row.ID > 0 && uint32(row.ID) == head && row.HeadID == row.ID {
+				return head
+			}
+		}
+	}
+	return 41101
+}
 func (s *Player) GetPrivateChatOffline(private *db.OFChatPrivate) *proto.PrivateChatOffline {
 	userId := private.GetSubUserID(s.UserId)
 	basic, ok := db.GetGameBasic(userId)
@@ -81,7 +93,7 @@ func (s *Player) GetPrivateChatOffline(private *db.OFChatPrivate) *proto.Private
 	return &proto.PrivateChatOffline{
 		PlayerId:    basic.UserId,
 		Name:        basic.NickName,
-		Head:        basic.Head,
+		Head:        DisplayHead(basic.Head),
 		IsNewMsg:    private.UnreadFor(s.UserId),
 		AvatarFrame: basic.AvatarFrame,
 	}
@@ -95,8 +107,8 @@ func GetUserChatMsgData(chatMsg *db.OFChatMsg, userId uint32) *proto.ChatMsgData
 	}
 	return &proto.ChatMsgData{
 		PlayerId:    basic.UserId,
-		Head:        basic.Head,
-		Badge:       basic.Head,
+		Head:        DisplayHead(basic.Head),
+		Badge:       basic.TeamLeaderBadge,
 		Name:        basic.NickName,
 		Text:        chatMsg.Text,
 		Expression:  chatMsg.Expression,

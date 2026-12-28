@@ -400,6 +400,9 @@ func payQuestStep(s *model.Player, cfg *gdconf.QuestInfo) ([]*proto.ItemDetail, 
 		if cfg.Config.FirstReward != 0 {
 			p.QuestState().Claims[questFirstKey(id)] = true
 		}
+		if cfg.Config.NewType == 8 {
+			p.RecordActivityEvent(154, id, 1)
+		}
 		return 1
 	})
 }
@@ -727,6 +730,7 @@ func applyQuestEvent(s *model.Player, event questEvent, changed map[uint32]bool)
 			if cfg.Config.NewType == 2 {
 				if def, ok := gdconf.GetMapDailyDefinitions()[qid]; ok {
 					s.RecordActivityEvent(104, def.SceneID, 1)
+					s.RecordActivityEvent(162, def.SceneID, 1)
 				}
 			}
 			q.Status = 2
@@ -942,6 +946,9 @@ func (g *Game) ClaimQuestReward(s *model.Player, msg *alg.GameMsg) {
 			}
 			return p.ActivityTransaction(nil, rewards, func(q *model.Player) proto.StatusCode {
 				q.QuestState().Claims[questStoryKey(req.QuestId)] = true
+				// Refresh the final completed step with the chapter award. Only the
+				// successful commit below publishes this to the client.
+				changed[uint32(chain[len(chain)-1].Config.ID)] = true
 				return 1
 			})
 		case proto.EQuestType_EQuestType_ExtraQuest:

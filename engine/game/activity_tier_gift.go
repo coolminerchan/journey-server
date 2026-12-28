@@ -59,6 +59,9 @@ func buyTieredGift(s *model.Player, r gdconf.ActivityDefinition, req *proto.Shop
 		}
 		price = int64(fee.Price) / 10
 	}
+	if !gdconf.GetActivityCatalog().CheckLocalGiftPrice(r, price) {
+		return nil, proto.StatusCode_StatusCode_CfgNotFound
+	}
 	_, changed, status := s.WorldRewardSnapshot(func(p *model.Player) ([]*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
 		if has, _ := giftEntitlement(p, r, req.ShopId, now); has {
 			return nil, nil, proto.StatusCode_StatusCode_ShopGridBuyNumLimit
@@ -70,6 +73,7 @@ func buyTieredGift(s *model.Player, r gdconf.ActivityDefinition, req *proto.Shop
 			edition := next.ActivityPeriod(r.ID)
 			edition.GiftStaged = true
 			edition.HasBuy = true
+			next.RecordHistoricalDiamondOrder(price, now)
 			return 1
 		})
 	})

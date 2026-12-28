@@ -36,8 +36,22 @@ func drawTurntable(s *model.Player, c *gdconf.ActivityCatalog, r gdconf.Activity
 	}
 	used := turntableUsed(state, pool)
 	slots := []gdconf.TurntableSlot{}
+	// Only the restored 7024 pool has this audited finite-stock rule here.
+	zongyi := r.ID == 260514013 && r.Template() == 7024 && c.ResourceProblem(r) == ""
+	allThemes := func() bool {
+		if !zongyi {
+			return false
+		}
+		for _, slot := range pool.TurntablePoolItem {
+			if slot.IsSpecial && used[slot.Index] < uint32(slot.LimitNum) {
+				return false
+			}
+		}
+		return true
+	}
+	complete := allThemes()
 	cost := int64(0)
-	for i := uint32(0); i < times; i++ {
+	for i := uint32(0); i < times && !complete; i++ {
 		weight := int64(0)
 		for _, slot := range pool.TurntablePoolItem {
 			if slot.Weight > 0 && (slot.LimitNum <= 0 || used[slot.Index] < uint32(slot.LimitNum)) {
@@ -68,12 +82,23 @@ func drawTurntable(s *model.Player, c *gdconf.ActivityCatalog, r gdconf.Activity
 			return nil, nil, nil, proto.StatusCode_StatusCode_CfgNotFound
 		}
 		cost += charge
+		complete = allThemes()
+	}
+	if complete {
+		// Add the remaining stock exactly once in the same transaction.
+		// None of the free items or unused draws increase the debit.
+		for _, slot := range pool.TurntablePoolItem {
+			for used[slot.Index] < uint32(slot.LimitNum) {
+				slots = append(slots, slot)
+				used[slot.Index]++
+			}
+		}
 	}
 	if len(slots) == 0 {
 		return nil, nil, nil, proto.StatusCode_StatusCode_TurntableNoRewardRemain
 	}
 	// Never silently charge a truncated batch. The UI must request the remaining amount.
-	if len(slots) != int(times) {
+	if !complete && len(slots) != int(times) {
 		return nil, nil, nil, proto.StatusCode_StatusCode_TurntableNoRewardRemain
 	}
 	rewards := []gdconf.ActivityReward{}
@@ -82,7 +107,13 @@ func drawTurntable(s *model.Player, c *gdconf.ActivityCatalog, r gdconf.Activity
 		rewards = append(rewards, gdconf.ActivityReward{ItemID: slot.ItemID, ItemNum: slot.ItemNum})
 		indexes = append(indexes, slot.Index)
 	}
-	items, changed, status := s.ActivityTransaction(map[uint32]int64{costID: cost}, rewards, func(p *model.Player) proto.StatusCode {
+	costs := map[uint32]int64{costID: cost}
+	if complete && cost == 0 {
+		// A legacy save may already own all three themes but lack the gift.
+		costs = nil
+		useDiscount = false
+	}
+	items, changed, status := s.ActivityTransaction(costs, rewards, func(p *model.Player) proto.StatusCode {
 		record := p.ActivityPeriod(r.ID)
 		record.TurntableUsed = used
 		remainingDiscount := discountAvailable && !useDiscount

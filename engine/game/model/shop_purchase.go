@@ -34,6 +34,9 @@ func shopOfferAvailable(shop, grid, pool uint32, item *excel.ShopPoolConfigureIt
 	if header == nil || item == nil {
 		return false
 	}
+	if (shop == 19000 || shop == 19100) && !shopWindow(header.OpeningTime, header.ClosingTime, now) {
+		return shopWindow(item.OpeningTime, item.ClosingTime, now) && sakuraProduct(shop, grid, pool, uint32(item.Index), uint32(item.ItemID), now)
+	}
 	returning := !now.Before(historicalShopStart) && gdconf.ReturningRetailOffer(shop, grid, pool, uint32(item.Index), uint32(item.ItemID))
 	if !returning && !shopWindow(item.OpeningTime, item.ClosingTime, now) {
 		return false
@@ -47,6 +50,12 @@ func shopOfferAvailable(shop, grid, pool uint32, item *excel.ShopPoolConfigureIt
 // A shop reopened after its event ends can expose only supported entries from
 // the original pool. The historical ledger remains intact for every grid.
 func HistoricalShopGridVisible(shop, grid uint32, state *GridInfo, now time.Time) bool {
+	if shop == 19000 || shop == 19100 {
+		if state == nil {
+			return false
+		}
+		return shopOfferAvailable(shop, grid, state.PoolID, gdconf.GetPools(state.PoolID)[state.PoolIndex], now)
+	}
 	if !gdconf.HistoricalShopOpen(shop) {
 		return true
 	}
@@ -170,7 +179,8 @@ func (s *Player) CanUseShop(shop uint32, now time.Time) bool {
 	}
 	// The selected Hotpot family contains both the event store and the pot
 	// exchange. Their original prices and item bindings remain table-driven.
-	reopened := (shop == 19300 || shop == 19400) && gdconf.HotpotActivityEnabled() ||
+	reopened := (shop == 19000 || shop == 19100) && gdconf.SakuraMaterialsEnabled(now) ||
+		(shop == 19300 || shop == 19400) && gdconf.HotpotMaterialsEnabled() ||
 		!now.Before(historicalShopStart) && gdconf.HistoricalShopOpen(shop)
 	if row == nil || !reopened && !shopWindow(row.OpeningTime, row.ClosingTime, now) {
 		return false
@@ -313,7 +323,20 @@ func (s *Player) BuyShop(shop, grid, item, times uint32, now time.Time) ([]*prot
 		}
 		for i := uint32(0); i < times; i++ {
 			price := configuredPrice
-			if currency.IncreasingID > 0 {
+			if (shop == 19000 && grid >= 1 && grid <= 9 && state.PoolID == 19000+grid &&
+				currency.CurrencyID == 6019 && (currency.IncreasingID == 19001 || currency.IncreasingID == 19002)) ||
+				(shop == 19300 && (grid == 5 || grid >= 16 && grid <= 25) && state.PoolID == 19300+grid &&
+					currency.CurrencyID == 6030 && uint32(currency.IncreasingID) == state.PoolID) {
+				// These grids store only prices after the first purchase. The
+				// base price plus those rows cover exactly the configured cap.
+				if bought := state.BuyTimes + i; bought > 0 {
+					var ok bool
+					price, ok = gdconf.ShopIncreasingPrice(uint32(currency.IncreasingID), bought-1)
+					if !ok {
+						return nil, nil, proto.StatusCode_StatusCode_CfgNotFound
+					}
+				}
+			} else if currency.IncreasingID > 0 {
 				var ok bool
 				price, ok = gdconf.ShopIncreasingPrice(uint32(currency.IncreasingID), state.BuyTimes+i)
 				if !ok {
@@ -401,9 +424,13 @@ func (s *Player) BuyShop(shop, grid, item, times uint32, now time.Time) ([]*prot
 	if status != 1 {
 		return nil, nil, status
 	}
+	historicalOrder := false
 	if len(choice.ShopCurrencyItem) == 1 && choice.ShopCurrencyItem[0].CurrencyID == 0 && choice.ShopCurrencyItem[0].Price > 0 {
 		if quote.VirtualPaidOrders < math.MaxUint32 {
 			quote.VirtualPaidOrders++
+		}
+		if value := costs[108]; value > 0 && value == int64(choice.ShopCurrencyItem[0].Price)*int64(times)/10 {
+			historicalOrder = quote.RecordHistoricalDiamondOrder(value, now)
 		}
 		bonus, updates, code := quote.ChargeKoiPurchase(int64(choice.ShopCurrencyItem[0].Price)*int64(times), now)
 		if code != 1 {
@@ -440,6 +467,9 @@ func (s *Player) BuyShop(shop, grid, item, times uint32, now time.Time) ([]*prot
 		return nil, nil, proto.StatusCode_StatusCode_SysErr
 	}
 	publishActivityPlayer(s, quote)
+	if historicalOrder || shop == 19100 && item == 6019 {
+		s.ActivityDirty = true
+	}
 	return granted, changed, 1
 
 }

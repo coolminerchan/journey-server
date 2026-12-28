@@ -27,6 +27,11 @@ func (s *Player) AvailableFlagIDsAt(scene uint32, now time.Time) []uint32 {
 	}
 	c := gdconf.GetMapEvents()
 	if c != nil && local != nil {
+		if unlocked, _ := s.KnownAreaUnlockCount(scene); unlocked > 0 {
+			for _, id := range c.ExplorationFlags[scene] {
+				available[id] = true
+			}
+		}
 		for id, area := range local.AreaDatas {
 			if area != nil && area.AreaState == proto.AreaState_AreaState_Unlock && c.Areas[scene][id] {
 				for _, flag := range c.AreaFlags[id] {
@@ -77,6 +82,20 @@ func (s *Player) AvailableFlagIDsAt(scene uint32, now time.Time) []uint32 {
 	}
 	var out []uint32
 	questBound, questVisible := s.questFlagVisibilityByTypeAt(scene, true, now)
+	if c != nil {
+		for id, visible := range questVisible {
+			flag := gdconf.GetFlagConfigure(id)
+			if !visible || !c.QuestMapFlags[id] || flag == nil || uint32(flag.SceneID) != scene {
+				continue
+			}
+			for _, part := range flag.FlagGroupInfo {
+				if part.IsItemUnlock && (part.NewMissionType == 1 || part.NewMissionType == 5 || part.NewMissionType == 7) {
+					available[id] = true
+					break
+				}
+			}
+		}
+	}
 	scheduled, scheduleScope := s.mapDailyFlagAllowlistAt(scene, now)
 	for _, flag := range gdconf.GetSceneFlagConfigure(scene) {
 		// Existing successful personal history proves that this entrance was known.

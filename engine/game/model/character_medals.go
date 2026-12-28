@@ -30,7 +30,13 @@ func (s *Player) RecordPartyVictory() {
 	if s.Team == nil || s.Team.TeamInfo == nil || s.Character == nil {
 		return
 	}
-	team := s.Team.TeamInfo
+	s.recordTeamVictory(s.Team.TeamInfo)
+}
+
+func (s *Player) recordTeamVictory(team *TeamInfo) {
+	if team == nil || s.Character == nil {
+		return
+	}
 	seen := map[uint32]bool{}
 	for pos, id := range []uint32{team.Char1, team.Char2, team.Char3} {
 		if seen[id] || id == 0 {
@@ -41,6 +47,7 @@ func (s *Player) RecordPartyVictory() {
 		if c == nil {
 			continue
 		}
+		s.RecordActivityEvent(int32(proto.EAchieveCondition_EAchieveCondition_CharacterVictory), id, 1)
 		a := c.GetCharacterAchievement()
 		if a.PartyVictories < ^uint64(0) {
 			a.PartyVictories++

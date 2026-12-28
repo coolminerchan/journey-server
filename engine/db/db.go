@@ -108,7 +108,7 @@ func NewDB(option *Option) error {
 		&OFMailBroadcast{},
 		&OFWardrobePending{},
 		&OFReferralPresence{}, &OFReferralCode{}, &OFReferralLink{}, &OFReferralDay{}, &OFReferralClaim{}, &OFSandbagDay{},
-		&OFEventAnchor{}, &OFKoiNumber{},
+		&OFEventAnchor{}, &OFKoiNumber{}, &OFLocalKoiDraw{},
 		&OFRedemptionCode{}, &OFRedemptionReceipt{},
 		&OFSandbagHits{}, &OFSandbagBox{}, &OFSandbagClaim{},
 		&OFPhotoShare{}, &OFPhotoMark{}, &OFPhotoMedia{},

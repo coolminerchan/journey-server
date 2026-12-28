@@ -55,21 +55,32 @@ func (g *Gacha) indexBanners() {
 func (g *Gacha) openBannersAt(now time.Time) []*GachaData {
 	local := now.In(time.FixedZone("UTC+8", 8*60*60)).Format(time.DateTime)
 	open := make([]*GachaData, 0, len(g.banners))
+	catalog := GetActivityCatalog()
+	var policy *ActivityPolicy
+	if catalog != nil {
+		policy = GetActivityPolicy()
+	}
+	preferred := g.promotedBanners(catalog, policy, now)
 	for _, editions := range g.banners {
 		var selected *GachaData
+		var haveActive bool
 		for _, pool := range editions {
 			row := pool.Conf
 			if !isOpenGachaAt(row, now) {
 				continue
+			}
+			if preferred[row.ID] || linkedEdition(catalog, policy, pool, now) {
+				selected = pool
+				break
 			}
 			if selected == nil {
 				selected = pool
 			}
 			// Prefer an edition whose dates are currently valid for the
 			// client. When all are historical, keep the first open edition.
-			if row.OpeningTime != "" && row.OpeningTime <= local && (row.ClosingTime == "" || local <= row.ClosingTime) {
+			if !haveActive && row.OpeningTime != "" && row.OpeningTime <= local && (row.ClosingTime == "" || local <= row.ClosingTime) {
 				selected = pool
-				break
+				haveActive = true
 			}
 		}
 		if selected != nil {

@@ -91,8 +91,14 @@ func (s *Player) DisassembleEquipment(weapons, armors []uint32) ([]*proto.ItemDe
 			for _, id := range weapons {
 				delete(staged.GetItemModel().ItemWeaponMap, id)
 			}
+			if len(armors) != 0 {
+				staged.RecordActivityEvent(148, 0, uint64(len(armors)))
+			}
 			for _, id := range armors {
 				delete(staged.GetItemModel().ItemArmorMap, id)
+			}
+			if len(weapons) != 0 {
+				staged.RecordActivityEvent(int32(proto.EAchieveCondition_EAchieveCondition_DisassembleWeaponNum), 0, uint64(len(weapons)))
 			}
 			return proto.StatusCode_StatusCode_Ok
 		})

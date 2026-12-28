@@ -71,6 +71,9 @@ func decodeActivityPolicyInput(raw []byte, c *gdconf.ActivityCatalog, stored boo
 	if stored {
 		c.MigrateOperatingShopPolicy(p)
 	}
+	if !stored {
+		c.BindSelectedHistory(p)
+	}
 	return p, c.ValidatePolicy(p)
 }
 func manageActivities(args []string) error {
@@ -166,7 +169,7 @@ func manageActivities(args []string) error {
 		}
 		warning = ""
 		for _, r := range c.Active(policy) {
-			if !c.ActivitySupported(r) {
+			if !c.SupportedByPolicy(r, policy) {
 				return fmt.Errorf("该档期暂未提供完整本地流程：%d", r.ID)
 			}
 		}
@@ -231,7 +234,7 @@ func manageActivities(args []string) error {
 		if r.NewActivityType == 3 {
 			name = fmt.Sprintf("通行证 · %s", r.OpeningTime[:min(10, len(r.OpeningTime))])
 		}
-		choices = append(choices, activityChoice{r.ID, r.Template(), r.NewActivityType, name, r.OpeningTime, r.ClosingTime, r.SceneBound(), c.ActivitySupported(r), c.ResourceProblem(r)})
+		choices = append(choices, activityChoice{r.ID, r.Template(), r.NewActivityType, c.PanelTitle(r, c.HistoryLabel(r, name)), r.OpeningTime, r.ClosingTime, r.SceneBound(), c.CalendarSelectable(r, policy), c.ResourceProblem(r)})
 	}
 	sort.Slice(choices, func(i, j int) bool { return choices[i].ID > choices[j].ID })
 	themes := []map[string]any{}

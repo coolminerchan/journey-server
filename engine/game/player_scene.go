@@ -95,6 +95,16 @@ func (g *Game) SendAction(s *model.Player, msg *alg.GameMsg) {
 		ActionId:    req.ActionId,
 	}, scenePlayer.channelInfo.SendActionNotice)
 	s.RecordActivityEvent(126, req.ActionId, 1)
+	if cfg := gdconf.GetLifeUtilityConfig(); cfg != nil && cfg.FireSeconds[req.ActionId] == 0 {
+		if item := cfg.InteractionItems[req.ActionId]; item != 0 {
+			if _, replay := s.LifeActionReplay(msg.PacketId, req); !replay {
+				if stock := s.GetItemModel().GetItemBaseInfo(item); stock != nil && stock.Num > 0 {
+					s.RecordActivityEvent(165, req.ActionId, 1)
+					s.RememberLifeAction(msg.PacketId, req, rsp)
+				}
+			}
+		}
+	}
 }
 
 func (g *Game) ChangeSceneChannel(s *model.Player, msg *alg.GameMsg) {
@@ -219,7 +229,12 @@ func (g *Game) ChangeSceneChannel(s *model.Player, msg *alg.GameMsg) {
 	rsp.ChannelLabel = g.channelLabel(sceneId, destination.ChannelId)
 	rsp.TargetPlayerId = targetUserID
 	transfer = func() {
+		changedChannel := scenePlayer.channelInfo != nil && scenePlayer.CurScene != nil &&
+			scenePlayer.CurScene.GetSceneId() == sceneId && scenePlayer.channelInfo.ChannelId != destination.ChannelId
 		g.toScene(scenePlayer, destination.ChannelId, newCurScene)
+		if changedChannel && scenePlayer.channelInfo == destination {
+			s.RecordActivityEvent(156, sceneId, 1)
+		}
 		g.questPositiveEvent(s, questEvent{Kind: 39, Param: sceneId, Scene: sceneId, Amount: 1, Key: fmt.Sprintf("scene/%s/%d", s.LoginUUID, msg.EnsureIngressID())})
 	}
 }
@@ -371,7 +386,8 @@ func (g *Game) PlaceFurniture(s *model.Player, msg *alg.GameMsg) {
 		log.Game.Warnf("玩家:%v没有加入房间", s.UserId)
 		return
 	}
-	if scenePlayer.channelInfo.ChannelId == s.UserId && scenePlayer.channelInfo.sceneGardenData != nil && scenePlayer.channelInfo.sceneGardenData.GardenFurnitureInfoMap[req.FurnitureId] == nil {
+	newFurniture := scenePlayer.channelInfo.ChannelId == s.UserId && scenePlayer.channelInfo.sceneGardenData != nil && scenePlayer.channelInfo.sceneGardenData.GardenFurnitureInfoMap[req.FurnitureId] == nil
+	if newFurniture {
 		// 如果是自己的房间
 		ok := s.GetItemModel().CheckFurnitureItem(req.FurnitureItemId)
 		if !ok {
@@ -395,6 +411,9 @@ func (g *Game) PlaceFurniture(s *model.Player, msg *alg.GameMsg) {
 
 	if rsp.Status == 1 {
 		rsp.FurnitureDetailsInfo = info
+		if newFurniture {
+			s.RecordActivityEvent(129, req.FurnitureItemId, 1)
+		}
 		scenePlayer.studioHolding = false
 	}
 }
@@ -615,6 +634,7 @@ func (g *Game) AreaUnlock(s *model.Player, msg *alg.GameMsg) {
 		p.RecordSceneCompletion(scene, 12, req.AreaId, previous)
 		if !previous {
 			p.RecordActivityEvent(99, scene, 1)
+			p.RecordActivityEvent(139, scene, 1)
 		}
 		return refreshQuestFacts(p, scene, changed)
 	})

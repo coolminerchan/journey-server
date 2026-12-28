@@ -306,16 +306,22 @@ func LoadActivityCatalog(resource string) (*ActivityCatalog, error) {
 		return nil, e
 	}
 	c.SceneThemes = indexActivityRows(themes, func(r SceneThemeDefinition) uint32 { return r.ID })
-	icons, _ := readActivityRows[struct {
-		ID            uint32
-		AssetFullName []string
-	}](dir, "UI", "UIActivity")
-	for _, r := range icons {
-		for _, asset := range r.AssetFullName {
-			parts := strings.Split(asset, "/")
-			if len(parts) > 3 && parts[2] == "activity" && parts[3] != "" {
-				c.Names[r.ID] = parts[3]
-				break
+	var icons struct {
+		UIActivity struct {
+			Datas []struct {
+				ID            uint32
+				AssetFullName []string
+			}
+		}
+	}
+	if raw, err := os.ReadFile(filepath.Join(dir, "UI.json")); err == nil && json.Unmarshal(raw, &icons) == nil {
+		for _, icon := range icons.UIActivity.Datas {
+			for _, asset := range icon.AssetFullName {
+				parts := strings.Split(asset, "/")
+				if len(parts) > 3 && parts[2] == "activity" && parts[3] != "" {
+					c.Names[icon.ID] = parts[3]
+					break
+				}
 			}
 		}
 	}
@@ -375,6 +381,9 @@ func (c *ActivityCatalog) validatePolicy(p *ActivityPolicy, stored bool) error {
 	}
 	if p == nil || p.Version != 1 || p.ShopCalendarVersion > 1 || len(p.Activities) > 200 || len(p.Turntables) > 100 {
 		return fmt.Errorf("活动配置无效")
+	}
+	if _, count := restaurantChoice(p.Activities); !stored && count > 1 {
+		return fmt.Errorf("咖啡厅、火锅店和年夜饭共用小游戏入口，同一档期只能选择一个餐厅")
 	}
 	if e := p.validateEditions(c); e != nil {
 		return e
@@ -471,6 +480,24 @@ func (c *ActivityCatalog) ResourceProblem(r ActivityDefinition) string {
 		rules = GetGameplayRules()
 	}
 	switch r.NewActivityType {
+	case 5:
+		if operatingShopID(r) == 0 && c.Restaurants[r.ID] == nil && !c.archivePanel(r) {
+			if r.ActivityID == 1 {
+				return "原入口指定的映像池已不在当前客户端中，保留原档期"
+			}
+			return "当前客户端没有可确认的对应菜单入口，保留原档期"
+		}
+	case 9:
+		// An exhibition uses the existing photo protocol only. Never expose a
+		// different template or a competitive, reward-bearing event here.
+		if r.ID == 8000 || r.ID == 8001 {
+			if r.ActivityID != r.ID || r.IconID != r.ID || r.TextID != r.ID*10 || r.QuestID != 0 || r.DialogID != 0 {
+				return "历史试展资料不匹配，暂停投稿"
+			}
+		}
+		if !rules.PhotoShareEnabled {
+			return "请先在玩法设置中开放照片分享"
+		}
 	case 8, 10, 11:
 		if _, known := c.Referrals[r.Template()]; known && !rules.InviteRecallEnabled {
 			return "此实例尚未启用玩家邀请与回归活动"
@@ -480,21 +507,23 @@ func (c *ActivityCatalog) ResourceProblem(r ActivityDefinition) string {
 			return "此实例尚未启用锦鲤活动"
 		}
 	}
-	if r.NewActivityType == 4 && (r.Template() == 4001 || r.Template() == 5082) {
-		return "当前客户端已复用樱花七日的面板为火锅入口，不支持开放这个历史档期；请选择资源完整的活动"
+	if r.NewActivityType == 4 && (r.Template() == 4001 || r.Template() == 5082) && !c.sakuraEntry(r) {
+		return "樱花七日任务或奖励表与此档期不匹配"
 	}
-	// The current CN UI table points all four images for this exact instance
-	// to a theme absent from the preserved Tap/B25 and B07 manifests. Other
-	// instances, including ones reusing a template or a generic TextID, retain
-	// their own identity. Closing the entry must not erase its draw history.
-	if r.NewActivityType == 6 && r.ID == 260514013 && r.Template() == 7024 && r.IconID == 260514013 {
-		return "当前客户端缺少「浓浓粽意」扭蛋机的四张界面图片，该档期暂不可用"
+	if r.NewActivityType == 6 && (r.ID == 260514013 || r.Template() == 7024) && !c.zongyiEntry(r) {
+		return "浓浓粽意奖池与此档期不匹配"
 	}
 	return ""
 }
 
 func (c *ActivityCatalog) ResourceWarnings(p *ActivityPolicy) []string {
 	var warnings []string
+	if p == nil {
+		return nil
+	}
+	if _, count := restaurantChoice(p.Activities); count > 1 {
+		warnings = append(warnings, "旧档期选了多个餐厅，共用入口依次优先显示年夜饭、火锅店、咖啡厅。再次保存前请保留一个餐厅。")
+	}
 	for _, r := range c.selected(p) {
 		if problem := c.ResourceProblem(r); problem != "" {
 			warnings = append(warnings, fmt.Sprintf("%s（档期%d）。旧活动进度保留，服务器不会下发该入口。", problem, r.ID))
@@ -551,7 +580,7 @@ func (c *ActivityCatalog) ActivitySupported(r ActivityDefinition) bool {
 	}
 	for _, task := range c.ActivityTasks(r) {
 		rule := c.AchieveRules[task.ID]
-		if rule.NewAchieveCondition == 114 || rule.NewAchieveCondition == 169 {
+		if (rule.NewAchieveCondition == 114 || rule.NewAchieveCondition == 169) && !c.LocalSpendEvent(r) {
 			return false
 		}
 	}
@@ -572,7 +601,9 @@ func (c *ActivityCatalog) ActivitySupported(r ActivityDefinition) bool {
 		_, ok := c.Regulars[r.Template()]
 		return ok
 	case 5:
-		return operatingShopID(r) != 0 || c.Restaurants[r.ID] != nil
+		return operatingShopID(r) != 0 || c.Restaurants[r.ID] != nil || c.archivePanel(r)
+	case 9:
+		return (r.ID == 8000 || r.ID == 8001 || r.ID == 8011 || r.ID == 8012 || r.ID == 260815120) && r.Template() == r.ID
 	case 6:
 		_, ok := c.Turntables[r.Template()]
 		return ok

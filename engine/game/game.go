@@ -222,6 +222,7 @@ func (g *Game) gameMainLoop() {
 			presenceDue := !now.Before(nextPresence)
 			if presenceDue {
 				nextPresence = now.Add(3 * time.Minute)
+				g.drawLocalKoi(now)
 			}
 			for _, player := range g.userMap {
 				if player.Online && !player.NetFreeze {

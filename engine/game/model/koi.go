@@ -45,6 +45,9 @@ func CurrentKoiSeason(now time.Time) (KoiSeason, bool, error) {
 	k.Open, k.Deadline, k.Close = start, start+draw, start+duration
 	return k, now.Unix() >= k.Open && now.Unix() <= k.Close, nil
 }
+func (k KoiSeason) Period() db.KoiPeriod {
+	return db.KoiPeriod{Scope: k.Scope, Open: k.Open, Deadline: k.Deadline, Close: k.Close}
+}
 func (p *Player) koiAccount(k KoiSeason) *KoiAccount {
 	if p.Koi == nil {
 		p.Koi = map[string]*KoiAccount{}
@@ -78,7 +81,11 @@ func (p *Player) ChargeKoiPurchase(fen int64, now time.Time) ([]*proto.ItemDetai
 	return p.LifeTransaction(nil, []LifeBalance{{ID: k.Config.Params2, Count: n, Tag: proto.EBagItemTag(gdconf.GetItemConfigure(k.Config.Params2).GetNewBagItemTag())}}, nil)
 }
 func (p *Player) UseKoiNumbers(k KoiSeason, n uint32, now time.Time) ([]string, []*proto.ItemDetail, proto.StatusCode) {
-	if n == 0 || n > k.Config.Params4 || now.Unix() > k.Deadline {
+	current, active, err := CurrentKoiSeason(now)
+	if err != nil {
+		return nil, nil, proto.StatusCode_StatusCode_SysErr
+	}
+	if !active || k != current || k.ID != 260326180 || n == 0 || n > k.Config.Params4 || now.Unix() > k.Deadline {
 		return nil, nil, 3
 	}
 	base, e := db.ReadAtomicPlayerSnapshots(p.UserId)
@@ -88,7 +95,7 @@ func (p *Player) UseKoiNumbers(k KoiSeason, n uint32, now time.Time) ([]string, 
 	var codes []string
 	_, items, status := p.rewardSnapshotWithCommit(func(q *Player) ([]*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
 		a := q.koiAccount(k)
-		if a.Settled || uint32(len(a.Codes))+n > a.Issued {
+		if a.Activity != k.ID || a.Open != k.Open || a.Deadline != k.Deadline || a.Close != k.Close || a.Settled || a.Issued > k.Config.Params4 || uint32(len(a.Codes))+n > a.Issued {
 			return nil, nil, proto.StatusCode_StatusCode_ItemNotEnough
 		}
 		for i := uint32(0); i < n; i++ {
@@ -104,7 +111,7 @@ func (p *Player) UseKoiNumbers(k KoiSeason, n uint32, now time.Time) ([]string, 
 		if e != nil {
 			return e
 		}
-		return db.CommitKoiNumbers(p.UserId, k.Scope, codes, base[p.UserId], merged)
+		return db.CommitKoiNumbers(p.UserId, k.Period(), now, codes, base[p.UserId], merged)
 	})
 	if status != 1 {
 		return nil, nil, status

@@ -147,6 +147,7 @@ func (s *Player) RecordRandomTaskEventAt(kind int32, param uint32, n uint64, now
 			total.Complete++
 			q.CompleteCount = total.Complete
 			q.Status, r.Status = 2, 2
+			s.recordActivityCountersAt(int32(proto.EAchieveCondition_EAchieveCondition_FinishWishQuest), id, 1, now)
 		}
 	}
 }

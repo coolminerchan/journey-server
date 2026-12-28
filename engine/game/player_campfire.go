@@ -114,6 +114,11 @@ func (g *Game) PlaceCampFire(s *model.Player, msg *alg.GameMsg) {
 	}()
 	if rsp.Status == 1 {
 		s.RememberLifeAction(msg.PacketId, req, rsp)
+		if item := cfg.InteractionItems[req.ActionId]; item != 0 {
+			if stock := s.GetItemModel().GetItemBaseInfo(item); stock != nil && stock.Num > 0 {
+				s.RecordActivityEvent(165, req.ActionId, 1)
+			}
+		}
 		if c.game != nil || c.noticeChan != nil {
 			c.notify(&proto.PlaceCampFireNotice{Status: 1, CampFires: []*proto.CampFire{rsp.CampFire}})
 		}

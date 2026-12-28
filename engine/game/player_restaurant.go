@@ -94,7 +94,8 @@ func (r restaurantSession) operate(req *proto.RestaurantGameOperateReq, rsp *pro
 		}
 		options := pool.RestaurantRandomPoolGroupInfo
 		r.state.Board[space] = uint32(options[rand.IntN(len(options))].FoodId)
-		balance = -int64(pool.RateMin + rand.Int32N(1+pool.RateMax-pool.RateMin))
+		// Match the posted craft price. Recycling still uses each food's range.
+		balance = -10
 		updated = []uint32{space}
 	case 2, 3:
 		if len(req.Grid) == 0 || len(req.Grid) > len(r.cfg.Bags) {
@@ -209,7 +210,14 @@ func (g *Game) RestaurantGame(s *model.Player, msg *alg.GameMsg) {
 	}
 	rolled := false
 	g.exploreMutation(s, msg, out, func() ([]*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
-		catalog, _, active := activeActivity(id, 5)
+		// The operating page and native mini-game send different identifiers.
+		// Use the same stored game and one reward ledger for both routes.
+		policyID := id
+		if id == 5087 || id == 12003 {
+			policyID = 5087
+			id = 12003
+		}
+		catalog, _, active := activeActivity(policyID, 5)
 		if !active || catalog.Restaurants[id] == nil {
 			return nil, nil, proto.StatusCode_StatusCode_ModuleClose
 		}

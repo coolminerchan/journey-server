@@ -83,6 +83,8 @@ func (s *Player) ActivityTransaction(costs map[uint32]int64, rewards []gdconf.Ac
 }
 
 func publishActivityPlayer(s, shadow *Player) {
+	// ActivityDirty is runtime state. Publish it only after a successful commit.
+	s.ActivityDirty = s.ActivityDirty || shadow.ActivityDirty
 	if s.NebulaDirty == nil {
 		s.NebulaDirty = map[uint32]bool{}
 	}

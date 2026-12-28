@@ -484,6 +484,9 @@ func (g *Game) ActivityRegularReward(s *model.Player, msg *alg.GameMsg) {
 // Regular activity tasks are not battle-pass tasks. Commit the claim and its
 // item grant together before publishing either to the live player or client.
 func claimRegularActivity(s *model.Player, c *gdconf.ActivityCatalog, r gdconf.ActivityDefinition, req *proto.ActivityRegularRewardReq, now time.Time) ([]*proto.ItemDetail, []*proto.ItemDetail, proto.StatusCode) {
+	if (req.Param == 80509301 || req.Param == 80509401) && c.LocalSpendEvent(r) {
+		return nil, nil, proto.StatusCode_StatusCode_BadReq
+	}
 	cfg := c.Regulars[r.Template()]
 	pool := uint32(0)
 	scope := "season"

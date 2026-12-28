@@ -27,6 +27,7 @@ type LifeUtilityConfig struct {
 	MultiplayerTimeout int64
 	Actions            map[uint32]bool // client-listable Expression action ID -> can be studied
 	BasicActions       map[uint32]bool
+	InteractionItems   map[uint32]uint32
 	Foods              map[uint32]*FoodEffect
 	FireSeconds        map[uint32]int64
 	FireRadius         float64
@@ -71,6 +72,7 @@ func (g *GameConfig) loadLifeUtility() {
 	}
 	g.LifeUtility = c
 	c.Actions = map[uint32]bool{}
+	c.InteractionItems = map[uint32]uint32{}
 	c.BasicActions = map[uint32]bool{}
 	var expressions struct {
 		MultiplayerExpression struct{ Datas []MultiplayerAction }
@@ -78,6 +80,7 @@ func (g *GameConfig) loadLifeUtility() {
 			Datas []struct {
 				ExpressionGroupInfo []struct {
 					ActionID           uint32
+					NeedItemID         uint32
 					IsShow, IsStudy    bool
 					AchieveConditionID uint32
 					MultiplayerID      uint32
@@ -140,6 +143,9 @@ func (g *GameConfig) loadLifeUtility() {
 					c.ActionMultiplayer[v.ActionID] = v.MultiplayerID
 				}
 				c.Actions[v.ActionID] = c.Actions[v.ActionID] || v.IsStudy
+				if v.NeedItemID > 0 {
+					c.InteractionItems[v.ActionID] = v.NeedItemID
+				}
 				if v.AchieveConditionID == 0 && !v.IsStudy {
 					c.BasicActions[v.ActionID] = true
 				}

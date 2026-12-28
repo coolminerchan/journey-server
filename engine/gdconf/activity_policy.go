@@ -45,6 +45,42 @@ func hotpotActivityEnabled(c *ActivityCatalog, p *ActivityPolicy) bool {
 	return ok && r.Template() == 5089 && c.ActivitySupported(r)
 }
 
+// HotpotMaterialsEnabled is limited to the two editions' shared cooking,
+// token exchange and store. It never authorizes a dungeon reward.
+func HotpotMaterialsEnabled() bool {
+	return hotpotMaterialsEnabled(GetActivityCatalog(), GetActivityPolicy())
+}
+
+func hotpotMaterialsEnabled(c *ActivityCatalog, p *ActivityPolicy) bool {
+	if hotpotActivityEnabled(c, p) {
+		return true
+	}
+	if c == nil || p == nil || p.SceneActivity != 4004 {
+		return false
+	}
+	row, ok := c.Instances[4004]
+	if !ok || row.ID != 4004 || row.ActivityID != 4004 || row.NewActivityType != 4 || !c.ActivitySupported(row) {
+		return false
+	}
+	cfg := c.Regulars[row.ID]
+	if cfg.ID != 4004 || cfg.DailyPoolID != 40041 || cfg.RandomPoolID != 40042 || cfg.PoolID != 40043 {
+		return false
+	}
+	// Every collection milestone of the first edition requires token 6030.
+	// Refuse an incomplete/changed event rather than unlocking a generic shop.
+	stages := c.RegularPools[cfg.PoolID].ActivityRegularPoolItem
+	if len(stages) != 10 {
+		return false
+	}
+	for i, quest := range stages {
+		a := c.AchieveRules[quest.AchieveID]
+		if quest.AchieveID != 80400451+uint32(i) || a.NewAchieveCondition != 2 || a.CountParam != 10*int32(i+1) || len(a.Param) != 1 || a.Param[0] != 6030 {
+			return false
+		}
+	}
+	return true
+}
+
 func ReloadActivityPolicy(path string, c *ActivityCatalog) (bool, error) {
 	raw, err := os.ReadFile(path)
 	if os.IsNotExist(err) {

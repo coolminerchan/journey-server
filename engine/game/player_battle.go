@@ -96,8 +96,10 @@ func (g *Game) BattleEncounterStateUpdate(s *model.Player, msg *alg.GameMsg) {
 				if rsp.DynamicTreasureBoxBaseInfo == nil {
 					return nil, nil, proto.StatusCode_StatusCode_CfgNotFound
 				}
+				p.RecordPartyVictory()
 				if !previousDone {
 					p.RecordActivityEvent(103, scene, 1)
+					p.RecordActivityEvent(115, scene, 1)
 				}
 				return applyQuestEvent(p, questEvent{Kind: 45, Param: req.EncounterId, Scene: scene, Amount: 1, Key: fmt.Sprintf("encounter/%s/%d", s.LoginUUID, msg.EnsureIngressID())}, changed)
 			}
@@ -184,7 +186,9 @@ func (g *Game) FlagBattleStateUpdate(s *model.Player, msg *alg.GameMsg) {
 			VoiceId:     0,
 		}
 		if req.BattleState == proto.BattleState_BattleState_Finish {
-			if req.MissionType==0 || req.MissionType==2 || req.MissionType==3 || req.MissionType==4 {p.RecordPartyVictory()}
+			if req.MissionType == 0 || req.MissionType == 2 || req.MissionType == 3 || req.MissionType == 4 {
+				p.RecordPartyVictory()
+			}
 			flag.FinishTimes = 1
 			previousDone := false
 			for _, old := range p.GetSceneModel().GetSceneInfo(sceneID).Captured.GetFlags() {
@@ -204,8 +208,10 @@ func (g *Game) FlagBattleStateUpdate(s *model.Player, msg *alg.GameMsg) {
 		if req.BattleState == proto.BattleState_BattleState_Finish && flag.FinishTimes == 1 {
 			if flag.Type == 1 {
 				p.RecordActivityEvent(96, sceneID, 1)
+				p.RecordActivityEvent(142, sceneID, 1)
 			} else if flag.Type == 0 {
 				p.RecordActivityEvent(103, sceneID, 1)
+				p.RecordActivityEvent(115, sceneID, 1)
 			}
 		}
 		for _, row := range p.GetSceneModel().GetSceneInfo(sceneID).Captured.Flags {

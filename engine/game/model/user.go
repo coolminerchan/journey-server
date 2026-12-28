@@ -29,6 +29,7 @@ type Player struct {
 	wardrobeRetailReady     bool
 	fashionRetailReady      bool
 	furnitureRetailReady    bool
+	androidEventRetailReady bool
 	DailyQuests             *DailyQuestProgress                 `json:"dailyQuests,omitempty"`
 	DailyQuestSent          string                              `json:"-"`
 	RandomTasks             *RandomTaskProgress                 `json:"randomTasks,omitempty"`
