@@ -44,10 +44,11 @@ for child in (opt.python/site).iterdir():
         tree(child,portable/site/child.name)
 tree(repo/'archive-reader',r/'dependencies')
 for src in (repo/'desktop').iterdir():
-    if src.is_file() and src.suffix in ('.py','.mjs','.js','.json') and src.name not in {'vite.config.mjs','package-lock.json','package.json'}:copy(src,app/src.name)
+    if src.is_file() and not src.name.startswith(('linux-','linux_')) and src.suffix in ('.py','.mjs','.js','.json') and src.name not in {'vite.config.mjs','package-lock.json','package.json'}:copy(src,app/src.name)
 (app/'package.json').write_text(json.dumps({'name':'miaomiao-journey-server','version':version,'type':'module','main':'main.mjs'})+'\n','utf8')
 tree(repo/'desktop/capturelib',app/'capturelib');tree(opt.renderer,app/'rendered')
-tree(repo/'desktop/remote-ui',app/'remote-ui')
+for name in ('register.html','register.js','register.css'):
+    copy(repo/'desktop/remote-ui'/name,app/'remote-ui'/name)
 for n in ['initialize_player.py','save_snapshot.py']:copy(repo/'scripts'/n,r/n)
 tree(repo/'defaults',game);copy(repo/'engine/LICENSE',game/'LICENSE.txt')
 def source_files(module):
@@ -55,7 +56,11 @@ def source_files(module):
     for file in sorted(root.rglob('*')):
         name=file.relative_to(root).as_posix()
         if file.is_symlink(): raise ValueError(f'Linked source input: {name}')
-        if not file.is_file() or re.search(r'(?i)(?:^|[._/-])(?:test|tests|testdata|testing)(?:[._/-]|$)',name):
+        # A vendor file named test_helpers.go or test_deps.go is a build input.
+        # Keep ordinary Go sources while excluding tests, fixtures and test scripts.
+        if not file.is_file() or name.endswith('_test.go') or 'testdata' in Path(name).parts:
+            continue
+        if file.suffix != '.go' and re.search(r'(?i)(?:^|[._/-])(?:test|tests|testdata|testing)(?:[._/-]|$)',name):
             continue
         if file.suffix.lower() in {'.pem','.key','.pfx','.sqlite','.db','.pcap','.pcapng','.secret','.exe','.log','.pyc'} or file.relative_to(root).parts[0] in {'world','state','private','key-seeds','.git','__pycache__'}:
             raise ValueError(f'Unexpected source input: {name}')

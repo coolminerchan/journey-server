@@ -12,14 +12,21 @@ function Identity({player}) {
     {!player.nickname && alias && <small>{blankLabels[player.nicknameState]} · 显示登记名</small>}
   </div>
 }
-export default function DirectPlayers({state,act,busy,uid,setUID}) {
+export default function DirectPlayers({state,act,busy,uid,setUID,initialQuery=''}) {
   const [exportResult,setExportResult]=useState(null)
-  const [list,setList]=useState(null), [query,setQuery]=useState('')
+  const [list,setList]=useState(null), [query,setQuery]=useState(initialQuery)
+  const lookup = useRef(initialQuery)
   const [issued,setIssued]=useState(null), [hint,setHint]=useState('')
   const [nickname,setNickname]=useState('')
   const field=useRef(null), panel=useRef(null), top=useRef(null), seq=useRef(0)
   const status=list||state.codeHealth
   const locked=Boolean(busy||!state.config||!state.publicKey||!state.connectionEndpoints)
+  useEffect(()=>{
+    if(lookup.current && !locked && lookup.current===query) {
+      lookup.current=''
+      void search()
+    }
+  },[locked,query])
   const noId=!/^[1-9][0-9]{0,9}$/.test(uid)||Number(uid)>4294967295
   function clear(){seq.current++;setIssued(null);setHint('')}
   useEffect(()=>()=>{seq.current++},[])

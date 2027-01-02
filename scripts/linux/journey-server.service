@@ -1,0 +1,24 @@
+[Unit]
+Description=miaomiao Journey Server
+After=network.target
+
+[Service]
+Type=simple
+User=journey
+Group=journey
+WorkingDirectory=/opt/journey-server
+ExecStart=/opt/journey-server/start.sh
+UMask=0077
+Restart=on-failure
+RestartPreventExitStatus=73
+RestartSec=10
+KillMode=mixed
+TimeoutStopSec=180
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/journey-server
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

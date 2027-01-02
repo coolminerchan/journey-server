@@ -1,16 +1,151 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>喵喵服务端管理</title><link rel="stylesheet" href="/panel.css"><script type="module" src="/panel.js"></script></head>
-<body data-role="admin"><main>
-<header><a href="/" class="brand"><span></span>喵喵 · Journey</a><h1>服务端管理</h1><p id="connection">使用服务端管理器生成的管理密钥连接。</p></header>
-<section class="panel access"><form id="login"><label>管理密钥<input type="password" name="key" required maxlength="43" autocomplete="off"></label><button>连接管理面板</button></form><button id="logout" class="subtle" hidden>断开管理会话</button></section>
-<p id="status" aria-live="polite"></p>
-<div id="dashboard" hidden><div class="grid">
-<section class="panel"><div class="section-heading"><h2>实例</h2><span id="service-state" class="badge"></span></div><div class="metrics"><span>程序版本 <strong id="version"></strong></span><span>在线 <strong id="online"></strong></span></div><p id="capacity"></p><div class="buttons"><button data-op="service/start">启动</button><button data-op="service/restart" class="subtle">重启</button><button data-op="service/stop" class="subtle">停止</button></div></section>
-<section class="panel"><h2>签名更新</h2><p id="update-state"></p><div class="buttons"><button data-op="update/check">检查更新</button><button data-op="update/download" class="subtle">下载并验证</button><button data-op="update/install" class="subtle">安装并重启</button></div></section>
-</div><div class="grid">
-<section class="panel"><h2>注册邀请码</h2><a id="registration-url" target="_blank" rel="noopener">打开玩家注册页</a><form id="create-invite" class="inline"><label>有效期（小时）<input name="hours" type="number" min="1" max="168" value="24" required></label><button>生成邀请码</button></form>
-<div id="new-invite" class="success" hidden><label>邀请码<input id="invite-value" readonly></label><button id="copy-invite" type="button" class="subtle">复制邀请码和注册地址</button></div>
-<div class="buttons"><input type="search" id="query" placeholder="搜索 UID / 昵称" aria-label="搜索邀请"><select id="stage" aria-label="登记状态"><option value="">全部登记</option><option>可用</option><option>可继续</option><option>需处理</option><option>完成</option></select></div>
-<div class="buttons"><button id="prev" class="subtle">上一页</button><span id="pages"></span><button id="next" class="subtle">下一页</button></div><ul id="invitations"></ul></section>
-<section class="panel"><h2>在线玩家</h2><div id="players"></div></section>
-</div></div></main></body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>喵喵旅程 · Linux 控制台</title>
+<link id="login-style" rel="stylesheet" href="/panel.css">
+<script type="module" src="/panel.js"></script>
+</head>
+<body>
+<svg class="auth-symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="auth-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 6 0 0 1 7-6h2a7 6 0 0 1 7 6v1"/></symbol>
+    <symbol id="auth-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></symbol>
+    <symbol id="auth-key" viewBox="0 0 24 24"><path d="M10 14a6 6 0 1 0 0-5L2 17v5h5v-3h3v-3l2-2"/><circle cx="16" cy="7" r="1"/></symbol>
+    <symbol id="auth-eye" viewBox="0 0 24 24"><path d="M1.8 12S5 5 12 5s10.2 7 10.2 7S19 19 12 19 1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="auth-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="auth-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Zm-4 9 3 3 5-5"/></symbol>
+  </defs>
+</svg>
+<main id="signin">
+  <div class="auth-card">
+    <header class="auth-cover">
+      <div class="auth-brand">
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#bbbaff"/><path fill="#1b2037" d="M8 12q0-4 3-2l6 4q3-1 6 0l6-4q3-2 3 2v11c0 11-24 11-24 0z"/><path d="M15 21v2m10-2v2" stroke="#cfc6ff" stroke-linecap="round" stroke-width="2.6"/></svg>
+        <div>喵喵旅程<small>JOURNEY SERVER</small></div>
+      </div>
+      <svg class="auth-sky" viewBox="0 0 480 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="night" x1="0" x2=".25" y1="0" y2="1">
+            <stop stop-color="#191f38"/><stop offset=".48" stop-color="#383c72"/><stop offset=".75" stop-color="#938bd0"/><stop offset="1" stop-color="#364569"/>
+          </linearGradient>
+          <radialGradient id="halo"><stop stop-color="#e0daff" stop-opacity=".37"/><stop offset="1" stop-color="#bebfff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#858dcb"/><stop offset="1" stop-color="#223155"/></linearGradient>
+          <linearGradient id="peak" x2="0" y2="1"><stop stop-color="#313c68"/><stop offset="1" stop-color="#555885"/></linearGradient>
+          <path id="twinkle" d="M0-6Q.6-.6 5 0 .6.5 0 6-.6.5-5 0-.6-.6 0-6"/>
+          <path id="pine" d="M0 0-6 21h3l-7 16h5l-8 18H-2v12h4V55h11L5 37h5L3 21h3Z"/>
+        </defs>
+        <path fill="url(#night)" d="M0 0h480v560H0z"/>
+        <circle cx="319" cy="216" r="185" fill="url(#halo)"/>
+        <g fill="none" stroke="#e2defe" stroke-opacity=".12">
+          <circle cx="319" cy="216" r="141"/><circle cx="319" cy="216" r="104"/>
+          <path d="M58 332Q76 270 238 209T484 173" stroke-dasharray="2 5"/>
+        </g>
+        <circle cx="319" cy="216" r="67" fill="#e9e6ff"/>
+        <path fill="#d1d3ff" d="M259 245q25 3 42-3t45-3l34 4a67 67 0 0 1-121 2"/>
+        <path fill="#9998d4" opacity=".72" d="M230 264q73-10 108-4t112 2l-33 5-99 3Zm51-31 52-3 18-5 41-1 36 7 49 1-65 5-62-4Z"/>
+        <g fill="#eef0ff">
+          <circle cx="92" cy="128" r="1.4"/><circle cx="144" cy="215" r="1.3"/><circle cx="208" cy="152" r="1.6"/>
+          <circle cx="376" cy="87" r="1.4"/><circle cx="394" cy="195" r="1.5"/><circle cx="109" cy="278" r="1.6"/>
+          <circle cx="273" cy="70" r="1"/><circle cx="231" cy="245" r="1"/><circle cx="53" cy="200" r="1"/><circle cx="430" cy="92" r="1"/>
+          <use href="#twinkle" x="417" y="133"/><use href="#twinkle" x="177" y="113"/><use href="#twinkle" x="67" y="240"/>
+          <use href="#twinkle" x="203" y="285"/><use href="#twinkle" x="322" y="99"/>
+          <path opacity=".75" d="m81 201 108-49-106 52Zm102 37 67-31-66 33Z"/>
+        </g>
+        <path fill="#686da2" d="m0 285 52 25 46-4 53 35 66-16 39-29 30 19 22-5 38 25 44-17 55-49 35 11v131H0Z"/>
+        <path fill="url(#peak)" d="m0 298 56 32 33 8 53 18 56 16 67-24 25-12 43 15 37-14 41-13 69-40v134H0Z"/>
+        <path fill="#384368" d="m0 349 140 32 75 5 92-12 40-7 133-31v83H0Z"/>
+        <path fill="url(#lake)" d="M0 391h480v169H0z"/>
+        <path fill="#aeb6ed" opacity=".67" d="m290 395 53 1-25 2 37 4-63 1 22-3Zm-18 14 69 1-20 3 41 1-79 2Zm39 14 34 1-50 3Zm-17 13 56-2-13 4-62 2Z"/>
+        <path fill="#333b62" d="M480 345v115l-92-19 52-7-93-19 70-7-69-7 49-11 19-21Z"/>
+        <g stroke="#d3cfff" stroke-width="1.5" stroke-linecap="round">
+          <path d="M308 326v41m-8 3 8-36 9 37m-13-19h8m-10 9h12"/>
+          <path fill="none" d="M301 318q-7 8 0 15m14-15q7 8 0 15m-18-19q-11 12 0 23m22-23q11 12 0 23" opacity=".7"/>
+        </g>
+        <circle cx="308" cy="326" r="3" fill="#95ffdc"/>
+        <path fill="#343954" d="m263 381 18-7v-11h13v-6h8v10h9v-6h13v10h13v11l14 3-81 1Z"/>
+        <path stroke="#ffe2b7" stroke-width="2" stroke-dasharray="3 5" d="M284 374h51m-39-5h27m-97 15h35m-82-4h21m168 1h29"/>
+        <path fill="#222e4c" d="M0 350q50 34 120 66l111 26-29 8 99 18-83 13L0 508Z"/>
+        <g fill="#18233d">
+          <use href="#pine" transform="translate(26 286) scale(2.2)"/><use href="#pine" transform="translate(63 327) scale(1.6)"/>
+          <use href="#pine" transform="translate(92 356) scale(1.2)"/><use href="#pine" transform="translate(467 342) scale(1.9)"/>
+          <use href="#pine" transform="translate(435 383) scale(1.45)"/><use href="#pine" transform="translate(401 411) scale(1.15)"/>
+        </g>
+        <path fill="#121b33" d="M0 405q38 6 66 23t115 18l82 5 24 15-6 9-29 12 35 9 63-15 130-34v113H0Z"/>
+        <path fill="#10182c" stroke="#aaaee2" stroke-width="1.6" d="M155 454q-7-22 6-44l12-15q-15-9-12-33l1-19q1-6 5-2l16 11q12-3 22 0l16-12q4-3 4 2l1 22q2 22-13 32 14 20 13 37l-1 11q13 4 12 11"/>
+        <path d="M176 451q-31 10-51 1t-30-1q-19 15 7 24" stroke="#10182c" stroke-width="13" stroke-linecap="round" fill="none"/>
+        <path fill="#93dfcd" d="M169 396q24 6 45 0l2 7q-23 7-49 0Z"/>
+        <path fill="#71c7b7" d="M171 398q-19 9-35-1t-34 2l13 3-4 8q8-7 23-3t37-3Z"/>
+        <path d="m225 444 35 4 24 15" stroke="#929cd9" fill="none"/>
+        <g fill="#91f9da"><circle cx="83" cy="427" r="1.8"/><circle cx="257" cy="425" r="1.8"/><circle cx="134" cy="365" r="1.3"/><circle cx="244" cy="392" r="1.3"/></g>
+        <path fill="#10182c" d="M0 447q100 33 208 22t127 15l145-12v88H0Z"/>
+      </svg>
+    </header>
+    <section class="auth-form" aria-labelledby="auth-title">
+      <div class="auth-platform"><svg class="auth-icon" aria-hidden="true"><use href="#auth-shield"/></svg>LINUX 控制台</div>
+      <h1 id="auth-title">管理员登录</h1>
+      <p id="auth-caption">使用管理账号和密码登录服务器。</p>
+      <form id="account-login" method="post" hidden>
+        <label for="admin-username">管理员账号</label>
+        <div class="auth-input">
+          <svg class="auth-icon" aria-hidden="true"><use href="#auth-user"/></svg>
+          <input id="admin-username" name="username" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="输入管理员账号" required>
+        </div>
+        <label for="admin-password">密码</label>
+        <div class="auth-input">
+          <svg class="auth-icon" aria-hidden="true"><use href="#auth-lock"/></svg>
+          <input id="admin-password" type="password" name="password" autocomplete="current-password" placeholder="输入密码" required>
+          <button type="button" class="auth-reveal" aria-label="显示密码" aria-pressed="false" aria-controls="admin-password"><svg class="auth-icon" aria-hidden="true"><use href="#auth-eye"/><path d="m4 4 16 16"/></svg></button>
+        </div>
+        <button class="auth-submit" type="submit">登录控制台<svg class="auth-icon" aria-hidden="true"><use href="#auth-arrow"/></svg></button>
+      </form>
+      <template id="local-login">
+        <form id="login" method="post">
+          <label for="admin-key">管理密钥</label>
+          <div class="auth-input">
+            <svg class="auth-icon" aria-hidden="true"><use href="#auth-key"/></svg>
+            <input id="admin-key" type="password" name="key" required minlength="43" maxlength="43" autocomplete="off" placeholder="输入管理密钥">
+          </div>
+          <button class="auth-submit" type="submit">进入控制台<svg class="auth-icon" aria-hidden="true"><use href="#auth-arrow"/></svg></button>
+        </form>
+      </template>
+      <p id="status" role="status"></p>
+      <button type="button" id="switch-login" hidden></button>
+      <p class="auth-note"><svg class="auth-icon" aria-hidden="true"><use href="#auth-lock"/></svg><span id="session-note">登录仅在当前页面有效，最长 8 小时。</span></p>
+      <noscript>请启用 JavaScript 后重新打开管理页面。</noscript>
+    </section>
+  </div>
+  <footer>仅限管理员访问<span>·</span>玩家请使用独立注册页</footer>
+</main>
+<div id="root"></div>
+<dialog id="password-dialog" aria-labelledby="password-title" aria-describedby="password-policy">
+  <div class="auth-platform"><svg class="auth-icon" aria-hidden="true"><use href="#auth-shield"/></svg>账号安全</div>
+  <h2 id="password-title">修改管理密码</h2>
+  <p id="password-policy">新密码需 12 至 128 个字符，修改后重新登录。</p>
+  <form id="change-password" method="post">
+    <input id="password-user" type="text" name="username" autocomplete="username" hidden readonly>
+    <label for="current-password">当前密码</label>
+    <div class="auth-input">
+      <svg class="auth-icon" aria-hidden="true"><use href="#auth-lock"/></svg>
+      <input type="password" name="currentPassword" id="current-password" autocomplete="current-password" placeholder="输入当前密码" required autofocus>
+    </div>
+    <label for="new-password">新密码</label>
+    <div class="auth-input">
+      <svg class="auth-icon" aria-hidden="true"><use href="#auth-lock"/></svg>
+      <input type="password" name="newPassword" id="new-password" autocomplete="new-password" placeholder="12 至 128 个字符" required>
+    </div>
+    <label for="repeat-password">确认新密码</label>
+    <div class="auth-input">
+      <svg class="auth-icon" aria-hidden="true"><use href="#auth-lock"/></svg>
+      <input type="password" id="repeat-password" autocomplete="new-password" placeholder="再输入一次新密码" required>
+    </div>
+    <p id="password-status" role="status"></p>
+    <div class="auth-actions">
+      <button type="button" id="password-cancel">取消</button>
+      <button type="submit" class="auth-submit">确认修改</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,14 +1,29 @@
-# Remote management and web registration
+# 玩家自助注册与账号管理
 
-1. In the Windows server manager, save the public resource, dispatch, and game gateway addresses for the current instance under **服务器连接地址** (Server Connection Addresses).
-2. Open **远程管理** (Remote Management) and enable the two listeners. Registration listens on `127.0.0.1:18490` and administration on `127.0.0.1:18491` by default. For remote access, configure the corresponding HTTPS addresses and forward them to the two separate listeners. Use a private or identity-protected administration endpoint.
-3. Generate an administration key from the desktop manager and save it when it appears. Open the administration URL in a browser and enter this key. Generating a new key invalidates the previous key.
-4. Start the instance, create an expiring invitation in the browser, and share the registration URL and invitation code with the player. The player enters a nickname and downloads a connection Key for Journey Desk. If a response is interrupted, retry within 15 minutes from the same tab using the same invitation and nickname. An invitation creates one account.
+## 注册
 
-The administration panel shows the selected instance, connected players, and update progress. Downloading a signed update can run while players are online. Installation briefly stops the instance and then restarts it if it was running. Use the instance backup tool before installing a server update.
+Windows 在服务端管理软件的「注册管理」中设置玩家注册地址和累计名额，启用注册。软件只监听玩家注册页。Linux 使用独立的管理 WebUI，在「注册管理」保存设置。两端默认暂停注册，旧版的私有注册设置不会自动开放。
 
-## Recovery and capacity
+启动游戏服务，确保资源、调度和游戏地址可达。默认注册入口为 http://127.0.0.1:18490/ ，公网请使用指向该端口的独立 HTTPS 站点。转发时保留原站点 Host 和 Origin。请勿将管理端或内部验证端口映射到注册站点。
 
-Use the search and status filters to find a pending registration. If the player loses the tab or a Key, verify their identity, stop the instance and use the reissue action on the Windows overview. Enter the same UID twice and save to a new file. The old Key stops working. Deliver the replacement privately.
+玩家在注册页创建账号，使用 3 至 24 位英文字母、数字或下划线。账号不区分大小写，密码为 8 至 72 个字符。初始游戏昵称最多采用账号的前 16 位。密码和账号凭据请自行保管，不要与他人共享。提交中断时，请在 15 分钟内回到同一个标签页，以原账号和密码重试。
 
-The connection count includes sessions reserved for reconnection. The desktop manager accepts a limit of 1–256 and a grace period of 1–240 seconds while stopped. Choose a limit that fits the host. After an abnormal stop, check the instance and backup before acknowledging the warning in the desktop manager.
+网页中的服务器配置对所有玩家相同，形式为 `JOURNEY-SERVER-1:https://your-domain.example`。玩家点击「复制配置」，在新版 PC 或安卓客户端的账号登录页一键填入。核对域名后输入账号和密码。客户端通过 HTTPS 登录，再按服务端返回的渠道、资源、调度和游戏网关配置启动。浏览器登录只显示账号和 UID，配置串中没有玩家凭据。
+
+反向代理向注册页端口转发 /、/register.js、/register.css、/api/registration、/api/register 和 /api/account/login。保留原始 Host 与浏览器 Origin。原生客户端登录无需添加 Origin。不要设置通配跨站授权。默认沿用自动重连。如部署仅转发登录流量，设置管理进程环境变量 JOURNEY_DIRECT_GATEWAY=1 后重启。新客户端在该服登录后使用原生 TCP 网关，失去 WebSocket 通道的传输保护和自动重连。只在可信网络使用这种模式。
+
+每个预留 UID 占用一个名额。实例每分钟最多新建 10 个登记，注册提交每分钟最多 120 次。累计名额与在线会话上限分开设置。公网开放前请在反向代理配置按来源限速和必要的人机验证。不要记录请求体、授权头或响应中的 Key。停用注册不影响已有玩家。
+
+## Linux 管理入口
+
+按 [Linux 初始化说明](linux.md) 创建独立管理员。使用有效 HTTPS 证书，把独立管理站点代理到 127.0.0.1:18491。按外部目标端口和完整 Host 进行匹配，保留 Host、Origin、Authorization。只转发 GET 的 /、/panel.js、/panel.css、/assets/ 目录，以及 POST 的 /api/admin/login、/api/admin/logout、/api/admin/password、/api/desktop、/api/upload/archives、/api/upload/batch。不要将这些管理接口转发到玩家站点，或将原始回环端口映射到公网。登录与改密应按来源限速。不要缓存响应或记录口令和凭据。
+
+管理密钥仅限回环维护。公网账号会话只在当前页面有效，最长 8 小时，改密或重启管理服务后全部失效。玩家账号不能登录管理端。
+
+## 账号管理
+
+注册管理可按账号或 UID 检索，账号与存档可按 UID 或昵称定位。暂停注册保留已有账号登录，Windows 另有关闭整个账号入口的选项。关闭整个入口后登录也停止。
+
+禁用连接码会阻止该账号后续的密码登录，已签发的 Key 和已建立的会话仍可能有效。重新启用该玩家的有效连接码后可再次使用原密码。停服换发 Key 会撤销原凭据并中止该账号原密码的客户端授权。换发 Key 不能重设密码。当前版本没有自助找回密码。请先核实身份和备份，再进行凭据维护。登记数据库、世界、账号文件和相应的代码密钥应一同备份。
+
+已登记的历史账号与原有 Key 继续有效，未使用的旧注册凭证不能再领取账号。旧服请在升级前停服，备份全套 world、state 和私有数据后再迁移。

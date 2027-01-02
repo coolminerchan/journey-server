@@ -23,7 +23,7 @@ export default function BatchImportPanel({act,busy,running,configured}) {
     <td>{r.key_action==='generate'?'新建成功后生成':'沿用现有Key，不轮换'}{r.key?.path&&<p>{r.key.path}</p>}{r.key_error&&<p>{r.key_error}</p>}</td>
     <td><strong>{statuses[r.status]||r.status}</strong><p>{r.error||r.reason}</p>{r.receipts?.map((x,n)=><small key={n}>备份：{x.backup}<br/>{x.target_database&&<>实际写入：{x.target_database}<br/></>}{x.target_user_id&&<>目标账号：{x.target_user_id}<br/></>}</small>)}</td>
    </tr>)}</tbody></table></div>
-   <div className="actions"><button className="button primary" disabled={busy||running||!actionable} onClick={apply}>{busy?'处理中…':batch.summary?.failed||batch.summary?.key_pending?'重试未完成项':'全部执行'}</button><button className="button secondary" disabled={busy} onClick={()=>act('batch-import-open-keys')}>打开Key目录</button></div>
+   <div className="actions"><button className="button primary" disabled={busy||running||!actionable} onClick={apply}>{busy?'处理中…':batch.summary?.failed||batch.summary?.key_pending?'重试未完成项':'全部执行'}</button><button className="button secondary" disabled={busy} onClick={()=>act('batch-import-open-keys')}>{window.desktop.linux ? '查看 Key 目录位置' : '打开 Key 目录'}</button></div>
    <p>{batch.complete?'全部可执行项已完成。':running?'请先正常退出游戏并停止服务，再执行；不会自动强停服务。':'一次执行全部可用项，存档变更前自动备份SQLite；阻塞项不执行。失败可重试，已成功步骤不会重领或重建凭据。'}</p>
    {batch.staging_cleanup_warning&&<p>{batch.staging_cleanup_warning}</p>}
   </>}

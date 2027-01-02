@@ -1,19 +1,21 @@
 # miaomiao Journey Server
 
-A Windows x64 host for miaomiao Journey multiplayer sessions. The desktop manager runs the game engine, serves signed resource manifests and issues individual connection Keys for invited players. The engine supports live rooms and video queues on channel screens and delivers a one-time name badge gift on login.
+A multiplayer host for Windows x64 and Linux x86-64. Both hosts serve signed resource manifests and provide a separate player registration site. Players create an account and password on the registration site. They copy the public server string into the updated PC or Android client and sign in.
 
-## Setup
+Download the latest [Windows or Linux release](https://github.com/coolminerchan/journey-server/releases/latest). See [Linux setup and operations](docs/linux.md) or the Windows instructions below. Back up existing instances before upgrading.
 
-1. Download the Windows x64 server package from [Releases](https://github.com/coolminerchan/journey-server/releases).
+## Windows setup
+
+1. Download the complete Windows x64 server ZIP. Incremental packages are for the built-in updater.
 2. Extract the complete package to a writable folder. Run `服务端管理.exe`. Install the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/consumer/) if Windows requests it.
-3. On first launch, the manager creates an empty world, a SQLite database, per-instance keys and signed manifests for two PC channels (`cn-pc` and `cn-bilibili-pc`) and a separate Android channel (`cn-android`). Use a personal [connection code](docs/connection-codes.md) across platforms. Legacy Key files are platform-specific. See the [Android channel guide](docs/android.md) for setup and existing instances. Open **运行概览 → 检查配置** and start the service.
-4. To invite another computer, configure your network and the advertised connection addresses, then copy one personal code per player. See the [hosting guide](docs/hosting.md).
+3. On first launch, the manager creates an empty world, a SQLite database, per-instance keys and signed manifests for two PC channels (`cn-pc` and `cn-bilibili-pc`) and a separate Android channel (`cn-android`). Players can use accounts with Journey Desk 1.2.6 or Android 0.4.7. A personal [connection code](docs/connection-codes.md) also works across platforms. Legacy Key files are platform-specific. See the [Android channel guide](docs/android.md) for setup and existing instances. Open **运行概览 → 检查配置** and start the service.
+4. Set the advertised connection addresses. Enable the player page in **注册管理** and share only the registration address with players. See the [hosting guide](docs/hosting.md).
 
 ## Usage
 
 - **运行概览** starts, checks and stops the gateway and engine.
 - **在线玩家** shows connected players for the selected instance.
-- **远程管理** enables invite-based web registration and a separate administration panel for player status, service controls, and signed updates. See the [remote management guide](docs/remote-management.md).
+- **注册管理** controls self-registration, limits and the registration history. Account administration stays in the Windows desktop manager. See [registration and recovery](docs/remote-management.md).
 - **全服邮件** previews a message, its recipients and attachments before sending.
 - **烟花与公告** schedules plaza fireworks for in-game 19:00 and sends scrolling notices to online players. Enter dates in Beijing time and preview the actual show time before confirming.
 - **活动档期** controls the events available to players.
@@ -25,13 +27,13 @@ A Windows x64 host for miaomiao Journey multiplayer sessions. The desktop manage
 
 Players connect with the separate [miaomiao Journey client](https://github.com/coolminerchan/journey-desk). Keep local accounts, access codes, signing keys and saves private.
 
-## Updating
+## Updating a stable Windows installation
 
-Users of an earlier host package can install this release from **版本更新**, or extract the full package over the same directory after stopping the service, closing the manager and backing up the whole directory. If the manager detects a different instance after a move, compare the database paths and account counts in the overview before selecting one. Keep private migration backups outside the program directory. See the [1.2.4 release notes](docs/RELEASE-1.2.4.md).
+Users of an earlier host package can install this release from **版本更新**, or extract the full package over the same directory after stopping the service, closing the manager and backing up the whole directory. If the manager detects a different instance after a move, compare the database paths and account counts in the overview before selecting one. Keep private migration backups outside the program directory. See the [1.2.5 release notes](docs/RELEASE-1.2.5.md).
 
 ## Source and issues
 
-The repository includes the Go engine, session gateway, Windows WebView2 host, management interface and updater. See the [build guide](docs/build.md) and [component notices](NOTICE.md). Include the server and player versions, client channel and error text in an issue. Remove account identifiers, access codes, addresses and personal files from diagnostics before sharing them.
+The repository includes the Go engine, session gateway, Windows WebView2 host, Linux web manager and player site. See the [Windows build guide](docs/build.md), [Linux build guide](docs/linux-build.md) and [component notices](NOTICE.md). Include the server and player versions, client channel and error text in an issue. Remove account identifiers, access codes, addresses and personal files from diagnostics before sharing them.
 
 ## Credits
 

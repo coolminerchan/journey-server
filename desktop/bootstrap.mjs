@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import { promisify } from 'node:util'
 
 const run = promisify(execFile)
+const executable = name => process.platform === 'win32' ? name + '.exe' : name
 const read = async path => JSON.parse((await readFile(path,'utf8')).replace(/^\uFEFF/,''))
 const write = (path, value) => writeFile(path, JSON.stringify(value,null,2)+'\n',{flag:'wx',mode:0o600})
 const exists = path => access(path).then(()=>true, error=>{if(error.code==='ENOENT')return false;throw error})
@@ -23,7 +24,7 @@ export async function initializeHost(root) {
     const stage = await mkdtemp(join(root,'.world-init-'))
     try {
       const component = join(root,'resources','game-server')
-      const gateway = join(root,'resources','core','overfield-server.exe')
+      const gateway = join(root,'resources','core',executable('overfield-server'))
       const native = await read(join(component,'template.json'))
       const game = join(stage,'game'), data = join(game,'data')
       await mkdir(join(game,'db'),{recursive:true})
@@ -47,8 +48,8 @@ export async function initializeHost(root) {
       for (const [channel,[dir,program]] of Object.entries(packs))
         await run(gateway,['publish','--input',payload,'--output',join(stage,dir),'--private',join(stage,'signing.key'),'--channel',channel,'--client-version',program,'--version','1'],{windowsHide:true})
       await publishAndroid(stage,gateway,(await readFile(join(stage,'signing.pub'),'utf8')).trim())
-      await write(join(stage,'server.json'),{listen:'127.0.0.1:18443',check_listen:'127.0.0.1:18089',accounts:'accounts.json',pack_dir:'published',pack_channels:{'cn-bilibili-pc':'published-bilibili','cn-android':'published-android'},lolo:{executable:'../resources/game-server/Lolo.exe',working_directory:'game'}})
-      await run(join(component,'Lolo.exe'),['save-import','init','--database',join(game,'db','lolo.db')],{cwd:game,windowsHide:true})
+      await write(join(stage,'server.json'),{listen:'127.0.0.1:18443',check_listen:'127.0.0.1:18089',accounts:'accounts.json',pack_dir:'published',pack_channels:{'cn-bilibili-pc':'published-bilibili','cn-android':'published-android'},lolo:{executable:'../resources/game-server/'+executable('Lolo'),working_directory:'game'}})
+      await run(join(component,executable('Lolo')),['save-import','init','--database',join(game,'db','lolo.db')],{cwd:game,windowsHide:true})
       try { await rename(stage,world) } catch(error) { if (!(await exists(join(world,'server.json')))) throw error }
     } finally { await rm(stage,{force:true,recursive:true}) }
   }

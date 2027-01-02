@@ -1,6 +1,7 @@
 import {safeWrite,updateSettings,loadSettings,spacePlan} from './care.mjs'
 import {rotate,describe,backupHost,registry,instanceId} from './host-care.mjs'
 import {randomBytes} from 'node:crypto'
+import { HostMetrics } from './host-metrics.mjs'
 import { app, BrowserWindow, dialog, ipcMain, shell } from './native-platform.mjs'
 import { spawn } from 'node:child_process'
 import { selectProduct } from './product.mjs'
@@ -17,6 +18,7 @@ import { rosterXlsx } from './roster-xlsx.mjs'
 import { loadPlayerNicknames } from './player-nicknames.mjs'
 import { readConnectionKey } from './connection-key.mjs'
 import { PlayerKeys, preparePlayerKey, serverEndpoints } from './server-connection.mjs'
+import { accountIsActive } from './account-status.mjs'
 import { RemoteConsole, remoteSettings } from './remote-console.mjs'
 import { existsSync, readFileSync } from 'node:fs'
 import { access, mkdir, mkdtemp, open, readFile, unlink, writeFile } from 'node:fs/promises'
@@ -49,6 +51,7 @@ const bundled = independent || existsSync(join(resources, 'core'))
 const coreDir = bundled ? join(resources, 'core') : join(repo, 'dist', windows ? 'windows-amd64' : 'linux-amd64')
 const toolkitDir = bundled ? join(resources, independent ? 'dependencies' : 'capture-toolkit') : join(dirname(repo), 'OverField-Backup')
 const always = { windows }
+const metrics = new HostMetrics()
 let mainWindow, busy, service, gameSession, quitting, foreground
 let gameNetwork = ''
 let serverInfo = null
@@ -173,11 +176,18 @@ async function runExclusive(action) {
 }
 
 const remote = new RemoteConsole({
+  webAdmin: false,
   home: join(app.getPath('userData'), 'remote'),
   registryPath: accounts=>registry(join(managedHome,'remote'),accounts,settings.remoteConsole),
   isInstance: key => key === selectedInstance(),
   perform: runExclusive,
   report: error => { lastServiceError = fileError(error); send() },
+  directGateway: process.env.JOURNEY_DIRECT_GATEWAY === '1',
+  prepareLogin: platform => keyPlan(platform === 'android' ? 'android' : 'pc'),
+  async accountActive(uid) {
+    const {database} = await importInstance(needConfig(), bundledEngine)
+    return accountIsActive(database,uid)
+  },
   async prepareRegistration() {
     if (!service || !await localTcp(service.address)) throw Object.assign(new Error('请等服主启动服务后再注册'), { status: 503 })
     return keyPlan()
@@ -191,6 +201,7 @@ const remote = new RemoteConsole({
     await command(executable(server), ['account-register','--accounts',accountsPath,'--uid',String(uid)],
       { input: credential + '\n' }).done
     await refreshCodes({nameUID:uid,name})
+    metrics.log('在线登记已完成，已创建玩家账号')
   },
   async status() {
     const update = clientUpdater?.state
@@ -236,6 +247,17 @@ const remote = new RemoteConsole({
     }
   }
 })
+
+// IPC already holds runExclusive. Only registration history is available here.
+async function registrationHistory(args = {}) {
+  const id = selectedInstance()
+  if (!id) throw Error('请先选择服务端实例')
+  if (remote.info().enabled && remote.instance === id) return remote.admin('/api/state',args)
+  const path = needConfig(), cfg = await json(path)
+  const offline = new RemoteConsole({...remote.context, status:async () => ({})})
+  await offline.setup(id,{registrationEnabled:false},resolve(dirname(path),cfg.accounts || 'accounts.json'),{offline:true})
+  return offline.admin('/api/state',args)
+}
 
 async function exists(path) {
   try { await access(path); return true } catch { return false }
@@ -396,7 +418,7 @@ const common = {
   state: profile,
   async 'gameplay-guide'() { await shell.openPath(join(dirname(resources),'docs','hosting.md')); return true },
   async 'select-config'() {
-    if (remote.info().enabled) throw Error('请在「远程管理」关闭入口，再切换服务器实例')
+    if (remote.info().enabled) throw Error('请在「注册管理」暂停注册并关闭账号入口，再切换服务器实例')
     const config = await pick('config', ['JSON 配置', 'json'])
     if (config) await remember({ config, ...(role === 'client' ? { connection: null } : { sourceConfig: null }) })
     return Boolean(config)
@@ -407,6 +429,16 @@ const common = {
 const actions = {
   server: {
     ...common,
+    async 'host-metrics'() {
+      const config = settings.config
+      const current = await onlinePlayers.read({running:!!service,config})
+      const capacity = config && (await json(config).catch(()=>null))?.session_limit
+      return metrics.sample(config && existsSync(config) ? dirname(config) : resources,current,service?transport:null,capacity)
+    },
+    async restart() {
+      await actions.server.stop()
+      return actions.server.start()
+    },
     async 'host-summary'(){
       const path=settings.sourceConfig||settings.config||defaultPath
       const current=await inspectWorld(path)
@@ -462,7 +494,7 @@ const actions = {
       if(!selected.filePath.toLowerCase().endsWith('.key'))throw Error('请选择 .key 文件')
       const storePath=await registry(join(managedHome,'remote'),plan.accountsPath,settings.remoteConsole)
       const store=await exists(storePath)?JSON.parse(await readFile(storePath,'utf8')):null
-      const row=store?.invites?.find(r=>r.uid===number&&!r.revoked)
+      const row=(store?.registrations ?? store?.invites)?.find(r=>r.uid===number&&!r.revoked)
       if(row&&!row.finished&&!JSON.parse(await readFile(plan.accountsPath,'utf8')).some(r=>r.uid===number))
         await remote.context.provision(plan.accountsPath,{uid:number,name:row.name,id:row.id,credential:randomBytes(32).toString('base64url')})
       const result=await rotate(plan,number,row?.name||'玩家'+uid,selected.filePath)
@@ -475,15 +507,28 @@ const actions = {
     async 'remote-enable'(values) {
       const instance = selectedInstance()
       if (!instance) throw Error('请先选择服务端实例')
-      const settingsValue = remoteSettings(values)
+      const settingsValue = remoteSettings({...values, registrationEnabled:true}, {webAdmin:false})
       const prepared = await keyPlan()
+      if (remote.info().enabled) {
+        if (remote.instance !== instance || remote.settings.registerPort !== settingsValue.registerPort)
+          throw Error('更换实例或端口前请先关闭账号入口')
+        await remember({remoteConsole: {...settings.remoteConsole,settings: settingsValue}})
+        return remote.setRegistration(settingsValue)
+      }
       const info = await remote.setup(instance, settingsValue, prepared.accountsPath)
       try { await remember({ remoteConsole: { instance, instanceId:await instanceId(prepared.accountsPath), settings: settingsValue, accountsPath: prepared.accountsPath } }) }
       catch (err) { await remote.close(); throw err }
       return info
     },
-    async 'remote-disable'() { await remember({ remoteConsole: null }); await remote.close(); return true },
-    async 'remote-rotate-key'() { return remote.rotateAdminKey() },
+    async 'remote-pause'() {
+      if (!remote.info().enabled || !settings.remoteConsole) throw Error('账号入口尚未开启')
+      const next = {...remote.settings, registrationEnabled:false}
+      await remember({remoteConsole:{...settings.remoteConsole,settings:next}})
+      metrics.log('已暂停新账号注册，保留玩家登录')
+      return remote.setRegistration(next)
+    },
+    async 'remote-disable'() { await remember({ remoteConsole: null }); await remote.close(); metrics.log('已关闭注册和登录入口'); return true },
+    async 'remote-registrations'(args) { return registrationHistory(args) },
     async 'server-update-check'() { if (!clientUpdater) throw new Error('请使用包含更新组件的完整服务端'); return clientUpdater.check() },
     async 'server-update-download'() { if (!clientUpdater) throw new Error('请先更新完整服务端'); return clientUpdater.prepare() },
     async 'server-update-start'() { updateAllowed(); if (!clientUpdater) throw new Error('请先更新完整服务端'); if (service || (settings.config && await localTcp((await json(settings.config)).listen))) throw Error('请先正常停止服务再安装更新'); return clientUpdater.launch() },
@@ -689,6 +734,8 @@ const actions = {
       const task = command(executable(server), ['serve', '--config', config, '--stop-stdin'],
         { persistent: true, onOutput:feedTelemetry, env: { ...process.env, ...onlineEnvironment, ...mailEnvironment } })
       service = { ...task, address: listen, gateway }
+      metrics.start()
+      task.done.then(()=>metrics.stop(false),()=>metrics.stop(true))
       task.done.catch(async err => {
         lastServiceError=fileError(err)
         stopFailed=true
@@ -703,6 +750,7 @@ const actions = {
         if(service?.child!==task.child){await task.done;throw Error('服务提前退出，请检查端口与实例')}
         if(await localTcp(listen)&&(!gateway||await localTcp(gateway))){
           if(service?.child===task.child){
+            metrics.log('资源与会话服务、游戏网关已就绪')
             if(existsSync(resumeFile)){
               const intent=await json(resumeFile).catch(()=>null)
               if(intent?.instance===selectedInstance()&&[intent.fromVersion,intent.toVersion].includes(product.version))
@@ -867,7 +915,7 @@ ipcMain.handle('desktop:action', async (event, name, args) => {
   if (!Object.hasOwn(handlers, name)) return { error: '此窗口不支持该操作' }
   const handler = handlers[name]
   if (name === 'state') { try { return { value: await profile() } } catch (error) { return { error: fileError(error) } } }
-  if (role === 'server' && ['server-online-players', 'server-mail-state', 'server-gameplay-options','remote-state','host-summary'].includes(name)) {
+  if (role === 'server' && ['server-online-players', 'server-mail-state', 'server-gameplay-options','remote-state','host-summary','host-metrics'].includes(name)) {
     try { return { value: await handler(args || {}) } } catch (error) { return { error: fileError(error) } }
   }
   try { if(role==='server'&&!['host-bind','select-config'].includes(name))verifyBinding(); return { value: await runExclusive(() => handler(args)) } }
@@ -905,7 +953,8 @@ app.whenReady().then(async () => {
   mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   mainWindow.webContents.on('will-navigate', event => event.preventDefault())
   const config = settings.remoteConsole
-  if (!needsChoice() && config && config.instance === selectedInstance()) {
+  // A legacy private enrollment listener must never silently become public.
+  if (!needsChoice() && config?.settings?.registrationEnabled === true && config.instance === selectedInstance()) {
     try { await remote.setup(config.instance, config.settings, config.accountsPath) }
     catch (err) { remote.context.report(err) }
   }

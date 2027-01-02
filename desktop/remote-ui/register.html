@@ -1,7 +1,75 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>注册喵喵通行证</title><link rel="stylesheet" href="/panel.css"><script type="module" src="/panel.js"></script></head>
-<body data-role="player"><main class="player-layout">
-<header><a href="/" class="brand"><span></span>喵喵 · Journey</a><h1>注册联机账号</h1><p>使用服主给的邀请码，领取你的联机 Key。</p></header>
-<section class="panel"><form id="registration"><label>游戏昵称（最多 16 个字符）<input name="name" required maxlength="32" autocomplete="nickname"></label><label>一次性邀请码<input name="invite" required maxlength="43" spellcheck="false" autocomplete="off"></label><button>注册并生成 Key</button></form>
-<div id="download-box" class="success" hidden><strong id="registered"></strong><a id="download" class="button">下载联机 Key</a><button type="button" id="clear-download" class="subtle">已保存，清除此页</button><p>在游戏启动器的「连接与启动」导入这份 Key。</p></div>
-<p>意外刷新后，请在本标签页用相同昵称和邀请码继续，限 15 分钟。请妥善保管 Key。</p><p id="status" aria-live="polite"></p></section></main></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>喵喵旅程 · 账号中心</title>
+  <link rel="stylesheet" href="/register.css">
+  <script type="module" src="/register.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="wordmark"><b>喵喵旅程</b><span>JOURNEY</span></div>
+      <svg class="postmark" viewBox="0 0 188 122" aria-hidden="true" fill="none" stroke="#183e46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 82a63 63 0 1 1 126 0" fill="#ffd887" stroke="none"/>
+        <path d="M2 88h49M19 99h15m114-12h34m-27 11h16" stroke="#619390" stroke-width="2"/>
+        <path d="m21 31 2 7 7 2-7 2-2 7-2-7-7-2 7-2Zm132-21 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" stroke-width="2" fill="#fff9ec"/>
+        <path d="M48 57Q46 17 50 13q5-4 26 15 14-3 28 0 20-18 25-15 5 2 3 44 9 26-7 36H54q-17-13-6-36Z" fill="#fff9ec"/>
+        <path d="m54 38 1-16 12 11m45 0 12-11 1 16" stroke="none" fill="#f5ad86"/>
+        <path d="M68 56v5m43-5v5" stroke-width="5"/>
+        <path d="M81 64q4 6 9 0 4 6 8 0M87 60l3 3 3-3Z"/>
+        <path d="M57 67h7m52 0h7" stroke-width="5" stroke="#f5ad86"/>
+        <path d="m60 82 66-13 7 39-66 11Z" fill="#e6f5eb"/>
+        <path d="m62 83 35 14 28-25" stroke-width="2"/>
+        <path d="M55 92q-3-9 5-12 11-2 13 9 3 9-8 11-8 1-10-8Zm75-17q-10-1-11 8-1 10 8 10 11 0 10-9 0-8-7-9Z" fill="#fff9ec"/>
+      </svg>
+    </header>
+    <aside aria-labelledby="server-title">
+      <div class="line"><h2 id="server-title">服务器配置</h2><span class="platforms">PC · 安卓通用</span></div>
+      <p>复制后，在客户端的账号登录页一键填入。</p>
+      <div class="ticket">
+        <code id="code" tabindex="0" aria-label="服务器配置串"></code>
+        <button type="button" id="copy" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg>
+          <span>复制配置</span>
+        </button>
+      </div>
+      <p id="copy-status" role="status">配置可分享，不含账号和密码。</p>
+    </aside>
+    <section aria-labelledby="heading">
+      <nav aria-label="账号操作">
+        <button type="button" id="signup" aria-pressed="true">注册</button>
+        <button type="button" id="signin" aria-pressed="false">登录</button>
+      </nav>
+      <h1 id="heading" tabindex="-1">创建旅程账号</h1>
+      <p id="intro">正在检查注册状态…</p>
+      <noscript>请启用 JavaScript 后重新打开此页。</noscript>
+      <form id="registration" method="post" hidden>
+        <label for="username">账号 <small>3–24 位字母、数字或下划线</small></label>
+        <input id="username" name="username" type="text" inputmode="text" placeholder="请输入账号" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" maxlength="24" required>
+        <label for="password">密码 <small>8–72 个字符</small></label>
+        <div class="secret">
+          <input id="password" name="password" type="password" placeholder="请输入密码" autocomplete="new-password" required>
+          <button id="reveal" type="button" aria-pressed="false" aria-label="显示密码">显示</button>
+        </div>
+        <div id="confirm-field">
+          <label for="confirm">确认密码</label>
+          <input id="confirm" type="password" placeholder="再输入一次密码" autocomplete="new-password" required>
+        </div>
+        <button type="submit" id="submit">注册账号</button>
+      </form>
+      <p id="status" role="status"></p>
+      <button id="reload" type="button" hidden>重新检查</button>
+      <div id="result" hidden>
+        <div class="receipt">
+          <div><small>账号</small><strong id="account"></strong></div>
+          <div><small>玩家 UID</small><strong id="uid"></strong></div>
+        </div>
+        <p>打开客户端，粘贴服务器配置，再用这个账号和密码登录游戏。</p>
+        <button type="button" id="finish">返回账号页</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

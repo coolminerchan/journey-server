@@ -16,17 +16,17 @@ export function ClientConnection({ state, busy, act }) {
   </section>
 }
 
-export function ServerConnection({ state, busy, act, uid, setUID }) {
+export function ServerConnection({ state, busy, act, uid, setUID, initialQuery }) {
   const [values, setValues] = useState({ name: '', api: '', dispatch: '', gateway: '' })
   const [name, setName] = useState('')
   useEffect(() => { setValues({ name: '', api: '', dispatch: '', gateway: '', ...state.connectionEndpoints }) }, [state.config?.path, JSON.stringify(state.connectionEndpoints)])
   const fields = [['name', '服务器名称', '给朋友的开放空间'], ['api', '资源与登录地址', 'https://资源域名:端口'], ['dispatch', '调度地址', 'https://调度域名:端口'], ['gateway', '游戏网关', '游戏域名:端口']]
   return <section className="card">
     <div className="card-head"><div className="card-icon"><Server size={19} /></div><div><h2>玩家连接码</h2><p>同一连接码可在 PC 和安卓之间切换。两台设备同时游玩需使用不同账号。</p></div></div>
-    <DirectPlayers key={state.config?.path+'|'+JSON.stringify(state.connectionEndpoints)} state={state} act={act} busy={busy} uid={uid} setUID={setUID} />
-    {state.latestConnectionKey && <div className="key-ready"><div><strong>{state.latestConnectionKey.name || '玩家'} · UID {state.latestConnectionKey.uid}</strong><small title={state.latestConnectionKey.path}>{state.latestConnectionKey.path.split(/[\\/]/).at(-1)}</small></div><button className="button primary" data-action="open-player-keys" disabled={Boolean(busy)} onClick={() => act('open-player-keys')}><FolderOpen size={17} />打开 Key 目录</button></div>}
+    <DirectPlayers key={state.config?.path+'|'+JSON.stringify(state.connectionEndpoints)} state={state} act={act} busy={busy} uid={uid} setUID={setUID} initialQuery={initialQuery} />
+    {state.latestConnectionKey && <div className="key-ready"><div><strong>{state.latestConnectionKey.name || '玩家'} · UID {state.latestConnectionKey.uid}</strong><small title={state.latestConnectionKey.path}>{state.latestConnectionKey.path.split(/[\\/]/).at(-1)}</small></div><button className="button primary" data-action="open-player-keys" disabled={Boolean(busy)} onClick={() => act('open-player-keys')}><FolderOpen size={17} />{window.desktop.linux ? '查看 Key 保存位置' : '打开 Key 目录'}</button></div>}
     <details className="connection-details" open={!state.connectionEndpoints}><summary>服务器连接地址{state.connectionEndpoints ? state.connectionEndpointSource === 'saved' ? ' · 已保存' : ' · 跟随配置' : ' · 待设置'}</summary><div className="form-grid">{fields.map(([key, label, placeholder]) => <label className="field" key={key}><span>{label}</span><input value={values[key]} placeholder={placeholder} onChange={event => setValues({ ...values, [key]: event.target.value })} /></label>)}</div>
-    <div className="actions"><button className="button secondary" data-action="connection-endpoints" disabled={Boolean(busy) || !state.config} onClick={() => act('connection-endpoints', values, '服务器连接地址已保存')}>保存连接地址</button></div></details>
+    <div className="actions"><button className="button secondary" data-action="connection-endpoints" disabled={Boolean(busy) || !state.config || (window.desktop.linux && state.running)} onClick={() => act('connection-endpoints', values, '服务器连接地址已保存')}>保存连接地址</button>{window.desktop.linux && state.running && <span className="form-note">请先在「运行概览」停服，再修改连接地址。</span>}</div></details>
     {state.connectionEndpointError && <p className="form-note">{state.connectionEndpointError}</p>}
     <div className="actions"><button className="button secondary" data-action="enable-android-channel" disabled={Boolean(busy) || state.running || !state.config?.lolo || !state.publicKey} onClick={() => act('enable-android-channel', {}, result => result.changed ? '已启用安卓渠道，请启动服务后连接' : '安卓签名包和版本映射已核对')}>{state.config?.android ? '核对安卓渠道' : '启用安卓渠道'}</button>
       <span className="form-note">{state.config?.android ? '安卓渠道已配置' : '首次启用前请先停服'}</span></div>

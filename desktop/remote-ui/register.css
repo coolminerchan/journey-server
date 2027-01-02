@@ -1,0 +1,67 @@
+:root{color-scheme:light;font:16px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif;color:#133d43;background:#edf5ee}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;display:grid;min-height:100vh;min-height:100svh;place-items:center;padding:32px 18px;background:radial-gradient(ellipse at 22% 12%,#fffae6ae,transparent 46%),radial-gradient(ellipse at 85% 88%,#cce9df,transparent 55%),radial-gradient(#58948b24 .8px,transparent 1px) 0 0/17px 17px}
+main{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);grid-template-rows:auto 1fr;grid-template-areas:"brand form" "code form";width:min(100%,886px);min-width:0;overflow:hidden;border-radius:26px;background:#fffdf8;box-shadow:0 24px 70px -25px #27564f4a,0 3px 5px #25594c0a;border:1px solid #1846411a}
+header,aside,section{min-width:0;padding-inline:clamp(24px,4vw,44px)}
+header,aside{background:#def2e8;border-right:1px dashed #9fc6b8}
+header{grid-area:brand;padding-top:36px}
+.wordmark{display:flex;align-items:center;gap:12px}
+.wordmark b{font-size:1.15rem;letter-spacing:.12em}
+.wordmark span{font-size:.64rem;letter-spacing:.33em;font-weight:700;color:#3d7770;padding-left:14px;border-left:1px solid #9bbeb7}
+.postmark{width:72%;max-width:244px;margin:27px auto 5px;display:block}
+aside{grid-area:code;padding-block:28px 30px}
+.line,label,.ticket,nav{display:flex;align-items:center;gap:8px;justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:1.58rem;letter-spacing:.02em;outline:none}
+h2{font-size:1.04rem}
+p{font-size:.88rem;color:#486b6c;overflow-wrap:anywhere}
+.line+p,#intro{margin-top:5px}
+.platforms,#copy-status,small{font-size:.78rem;font-weight:400;color:#4e706d}
+.ticket{margin-block:15px 9px;border:1px solid #adcfc1;border-radius:14px;padding:13px;background:#fcfffaf0;gap:10px}
+code{font:600 .77rem/1.6 Consolas,monospace;overflow-wrap:anywhere;user-select:all;min-width:0}
+button,input{font:inherit;display:block;padding:11px 14px;border-radius:11px;color:inherit;min-width:0}
+button{border:0;font-weight:600;cursor:pointer;background:#156960;color:#fff;transition:background .16s}
+button:disabled{cursor:wait;opacity:.65}
+button:not(:disabled):hover{background:#0e544f}
+:focus-visible{outline:3px solid #d16d24;outline-offset:3px}
+#copy{padding:10px;white-space:nowrap;display:flex;align-items:center;gap:6px;font-size:.8rem;min-width:fit-content}
+section{grid-area:form;align-self:center;padding-block:36px}
+nav{background:#eaf1ea;border-radius:13px;gap:4px;padding:4px;margin-bottom:22px}
+nav button,nav button:not(:disabled):hover{flex:1;padding:7px;color:#436665;background:transparent;font-size:.92rem}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:not(:disabled):hover{background:#fff;color:#0b6358;box-shadow:0 1px 4px #22484224}
+label{margin:15px 0 5px;font-weight:600;font-size:.9rem}
+input{width:100%;border:1px solid #bcd2cb;background:white}
+input::placeholder{color:#809593}
+.secret{position:relative}
+.secret input{padding-right:62px}
+#reveal,#reveal:hover{position:absolute;top:50%;transform:translateY(-50%);right:4px;color:#176960;background:transparent;font-size:.82rem;padding:9px}
+#submit,#finish,#reload{width:100%;margin-top:22px}
+#status:not(:empty){color:#9d3915;margin-top:12px}
+.receipt{display:grid;gap:12px;margin:23px 0 20px;padding:19px;background:#f2f5eb;border-radius:14px}
+.receipt div{display:grid;gap:2px;overflow-wrap:anywhere}
+@media(max-width:850px){
+ body{padding:15px 12px}
+ main{width:min(100%,470px);grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "code" "form";grid-template-rows:auto auto auto;border-radius:21px}
+ header,aside,section{padding-inline:clamp(17px,5.7vw,32px);border:0}
+ header{display:flex;align-items:center;justify-content:space-between;padding-top:9px}
+ .wordmark{gap:8px}
+ .wordmark b{font-size:1.02rem}
+ .wordmark span{font-size:.56rem;padding-left:9px}
+ .postmark{width:87px;margin:0}
+ aside{padding-block:8px 13px;border-bottom:1px dashed #9fc6b8}
+ .line+p{margin-top:2px;font-size:.81rem}
+ .ticket{margin-block:8px 4px;padding:9px}
+ code{font-size:.76rem}
+ section{padding-block:18px 24px}
+ nav{margin-bottom:13px}
+ h1{font-size:1.35rem}
+ label{margin-top:12px}
+ input{padding-block:10px}
+ #submit{margin-top:18px}
+}
+@media(max-width:355px){
+ .wordmark{display:grid;gap:0}.wordmark span{padding:0;border:0}
+ .ticket{display:grid}#copy{justify-content:center;padding:8px}
+ small{font-size:.7rem}
+}

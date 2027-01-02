@@ -84,6 +84,8 @@ def register(database, sdk_uid, nickname, registration_id):
         if receipt is not None:
             if receipt[0] != sdk_uid:
                 raise ValueError("Registration receipt belongs to a different account")
+            if db.execute("SELECT ban FROM of_user WHERE sdk_uid=? LIMIT 2", (sdk_uid,)).fetchall() != [(0,)]:
+                raise ValueError("Registration receipt refers to an unavailable account")
             return {"uid": sdk_uid, "changed": False}
         if db.execute("SELECT 1 FROM of_user WHERE sdk_uid=?", (sdk_uid,)).fetchone():
             raise ValueError("The reserved SDK UID already belongs to an existing account")

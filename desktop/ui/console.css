@@ -1,0 +1,324 @@
+/* Shared Windows and Linux console */
+body:has(.srv-console) { min-width: 0 }
+.srv-console {
+  --panel: #191f2d;
+  --muted: #9baac1;
+  --edge: #2a3448;
+  --indigo: #b2b4ff;
+  --bright: #f1f5ff;
+  --positive: #73e3c1;
+  color: #dce3f0;
+  background: #101522;
+  font: 13px/1.5 "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  grid-template-columns: 208px minmax(0, 1fr);
+}
+.srv-console svg { flex: none }
+.srv-console > aside {
+  overflow: auto;
+  padding: 0 14px 15px;
+  background: #141a28;
+  border-color: #263044;
+  z-index: 15;
+  backdrop-filter: none;
+}
+.srv-console .brand { min-height: 83px; padding: 0 10px; gap: 12px }
+.srv-console .brand-icon { width: 39px; height: 39px; flex-basis: 39px; box-shadow: none; border-radius: 12px }
+.srv-console .brand b { font-size: 16px; letter-spacing: 1px }
+.srv-console .brand span { color: #91a0ba; font: 600 9px/1.55 "Segoe UI", sans-serif; letter-spacing: 1.15px }
+.srv-console nav { gap: 20px; padding-block: 9px 25px }
+.srv-group { display: grid; gap: 3px }
+.srv-group .srv-label { color: #8493ae; font-size: 11px; padding: 0 13px 5px; letter-spacing: 1px }
+.srv-console nav button {
+  gap: 12px;
+  padding: 10px 13px;
+  color: #bec9dd;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.srv-console nav button svg { color: #94a3c0 }
+.srv-console nav button[aria-current] { background: #313457; color: #e1e2ff; font-weight: 600 }
+.srv-console nav button[aria-current] svg { color: #b9bbff }
+.srv-console nav button[aria-current]::before { height: 18px; border-radius: 3px; width: 3px; background: #a9aeff; left: 0 }
+.srv-count { margin-left: auto; background: #27334a; color: #cedaf4; font-weight: 500; padding: 1px 7px; border-radius: 5px }
+.srv-version, .srv-bar, .srv-status, .srv-platform, .srv-icon, .srv-logout, .srv-elapsed,
+.srv-controls, .srv-subhead, .srv-metric-name, .srv-sample, .srv-text, .srv-player-count,
+.srv-links button, .srv-filter { display: flex; align-items: center; gap: 8px }
+.srv-version {
+  margin-top: auto;
+  justify-content: space-between;
+  padding: 14px 6px 2px 12px;
+  border-top: 1px solid var(--edge);
+  font-size: 11px;
+  color: var(--muted);
+}
+.srv-version b { display: block; font-size: 12px; color: #d5dcef; font-weight: 500 }
+.srv-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #141a28f5;
+  border-color: #273043;
+  height: 55px;
+  padding: 0 clamp(18px, 2.5vw, 42px);
+  gap: 18px;
+  justify-content: flex-start;
+}
+.srv-bar .breadcrumb { margin-right: auto; font-size: 12px; color: #97a6bf }
+.srv-bar .breadcrumb strong { color: #e2e8f7; white-space: nowrap }
+.srv-platform { color: #adb9d1; font-size: 12px }
+.srv-status { color: #95a4bc; font-size: 12px; gap: 7px; white-space: nowrap }
+.srv-status.ready { color: var(--positive) }
+.srv-status.pending { color: #ffd089 }
+.srv-status i, .srv-sample::before { border-radius: 50%; display: inline-block; width: 6px; height: 6px; background: currentColor }
+.srv-status.ready i { box-shadow: 0 0 0 4px #73e3c114 }
+.srv-icon, .srv-logout, .srv-links button, .srv-filter button, .srv-text {
+  border: 0;
+  background: transparent;
+  color: #a9b7cf;
+  border-radius: 6px;
+  padding: 0;
+}
+.srv-icon, .srv-logout { min-width: 32px; min-height: 32px; justify-content: center }
+.srv-icon:hover, .srv-logout:hover, .srv-links button:hover, .srv-filter button:hover { background: #303a52; color: var(--bright) }
+.srv-logout { font-size: 12px; margin-left: -10px; padding-inline: 8px }
+.srv-menu, .srv-backdrop { display: none }
+.srv-console .content { max-width: 1540px; margin: auto; padding: 22px clamp(18px, 2.5vw, 42px) 34px }
+.srv-instance {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  overflow: hidden;
+  gap: 18px;
+  padding: 21px 23px;
+  border-radius: 13px;
+  background: #232e48;
+  border: 1px solid #394564;
+  margin-bottom: 22px;
+}
+.srv-instance > img {
+  position: absolute;
+  width: 78%;
+  height: 100%;
+  z-index: -2;
+  right: 0;
+  object-fit: cover;
+  object-position: 50% 59%;
+  opacity: .7;
+}
+.srv-instance::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(100deg, #222d48 24%, #222d4888 56%, #25284399);
+}
+.srv-identity { min-width: 0; flex: 1 1 240px }
+.srv-identity h1 { font-size: clamp(21px, 2vw, 27px); color: #f9fbff; font-weight: 650; letter-spacing: .4px; overflow-wrap: anywhere }
+.srv-elapsed { margin-top: 7px; color: #c5d0e7; font-size: 12px; flex-wrap: wrap }
+.srv-elapsed strong { font-weight: 500; color: #f2f6ff }
+.srv-elapsed span { color: #d0dcf6; font-size: 11px; margin-left: 4px; padding: 0 8px; border-left: 1px solid #a7b9d64f }
+.srv-controls { flex-wrap: wrap }
+.srv-console .button { border-radius: 7px; font-size: 12px; min-height: 34px; border-color: #3c4660; background: #272f43; font-weight: 500 }
+.srv-console .button.primary, .srv-controls .srv-start { color: #161e38; background: #b6baff; border-color: transparent; font-weight: 600 }
+.srv-controls .button { min-height: 36px; padding: 8px 13px; box-shadow: 0 1px 3px #0d142026 }
+.srv-controls .srv-restart { background: #c0c4ff; color: #1d2142; border-color: transparent }
+.srv-controls .srv-stop { background: #422e40; color: #ffbdc5; border-color: #b97a898a }
+.srv-controls .srv-stop:hover:not(:disabled) { background: #6f3547; border-color: #ec8ca7 }
+.srv-controls .srv-restart:hover:not(:disabled), .srv-controls .srv-start:hover:not(:disabled),
+.srv-console .button.primary:hover:not(:disabled) { background: #d6d8ff; color: #11172e }
+.srv-controls dialog, .srv-history { color: var(--bright); border: 1px solid #4d5872; background: #1e2637; padding: 22px; border-radius: 12px; max-width: min(380px, 90vw) }
+.srv-controls dialog::backdrop, .srv-history::backdrop { background: #060912ad }
+.srv-controls dialog h2 { font-size: 17px }
+.srv-controls dialog p { color: #bfcae0; margin-top: 10px }
+.srv-controls dialog .actions { justify-content: flex-end }
+.srv-subhead { min-height: 26px; color: var(--indigo); margin-bottom: 12px }
+.srv-subhead h2 { font-size: 14px; color: var(--bright); font-weight: 600 }
+.srv-sample, .srv-filter, .srv-subhead .srv-text { margin-left: auto }
+.srv-sample { color: var(--muted); font-size: 11px }
+.srv-metrics, .srv-mid { display: grid; gap: 14px; margin-bottom: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.srv-mid { grid-template-columns: minmax(0, 1.9fr) minmax(250px, 1fr) }
+.srv-metric, .srv-events, .srv-players, .srv-console .card, .srv-console .mmcare {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #080d160d;
+  min-width: 0;
+}
+.srv-metric { display: block; width: 100%; position: relative; padding: 15px 17px 0; overflow: hidden; text-align: left; font-variant-numeric: tabular-nums }
+.srv-metric:hover { border-color: var(--plot); background: #1d2536 }
+.srv-metric-name { font-size: 12px; color: #c3cee1 }
+.srv-metric-name svg, .srv-plot { color: var(--plot) }
+.srv-metric-name svg:last-child { margin-left: auto; color: #7787a0 }
+.srv-lilac { --plot: #b4aaff }
+.srv-mint { --plot: #63debc }
+.srv-sky { --plot: #6fbdff }
+.srv-amber { --plot: #f8bc72 }
+.srv-metric strong { display: block; font-size: clamp(22px, 2vw, 29px); font-weight: 600; color: #f4f7ff; margin: 3px 0 1px; line-height: 1.3 }
+.srv-metric small { display: block; font-size: 11px; color: #a0aec5 }
+.srv-plot { display: block; width: 100%; height: 42px; margin-top: 2px; overflow: visible; background: repeating-linear-gradient(0deg,transparent 0 12px,#b8c8ef0c 12px 13px) }
+.srv-history { max-width: none; width: min(620px, 94vw); padding: clamp(14px, 4vw, 24px) }
+.srv-history .srv-icon { margin-left: auto }
+.srv-summary, .srv-axis { display: flex; align-items: center; justify-content: space-between; color: #b1bdd3; font-size: 12px }
+.srv-summary { width: min(100%, 360px); margin-bottom: 14px }
+.srv-summary b { display: block; font-size: 19px; font-weight: 600; color: var(--bright) }
+.srv-summary > :first-child b { color: var(--plot) }
+.srv-inspect { margin-left: 43px; position: relative; cursor: crosshair; touch-action: pan-y }
+.srv-inspect > span { position: absolute; top: 9%; right: calc(100% + 6px); transform: translateY(-50%); color: var(--muted); font-size: 11px }
+.srv-inspect > span:nth-child(2) { top: 50% }
+.srv-inspect > span:nth-child(3) { top: 91% }
+.srv-inspect .srv-plot {
+  height: clamp(120px, 27vh, 210px);
+  background: linear-gradient(transparent 9%, #ffffff18 9%, transparent 9.8%, transparent 49.8%, #ffffff18 50%, transparent 50.8%, transparent 90.6%, #ffffff18 91%, transparent 91.6%);
+}
+.srv-inspect + .srv-axis { margin-left: 43px; font-size: 11px }
+.srv-history input { width: 100%; margin: 15px 0; accent-color: var(--plot) }
+.journey-pick {
+  width: min(580px, 92vw);
+  max-height: 80vh;
+  max-height: 80dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #465775;
+  border-radius: 14px;
+  padding: clamp(15px, 4vw, 24px);
+  background: #1b2333;
+  color: #f1f5ff;
+  box-shadow: 0 18px 60px #0007;
+  overflow-wrap: anywhere;
+}
+.journey-pick::backdrop { background: #060911ab }
+.journey-pick h2 { font-size: 17px; margin-bottom: 5px }
+.journey-pick p { font-size: 12px; color: #b6c4dc; margin-bottom: 16px }
+.journey-pick > button.button {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  margin-top: 7px;
+  text-align: left;
+  justify-content: flex-start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.srv-events, .srv-players { padding: 16px 18px; display: flex; flex-direction: column }
+.srv-filter { padding: 3px; background: #101624; border-radius: 7px; font-size: 11px }
+.srv-filter button { padding: 3px 10px; color: var(--muted) }
+.srv-filter button[aria-pressed="true"] { color: #e1e3ff; background: #303b55; font-weight: 500 }
+.srv-entries { background: #101622; border-radius: 8px; padding: 5px 12px; flex: 1; max-height: 176px; overflow: auto }
+.srv-entries.expanded { max-height: 420px }
+.srv-entry { display: grid; gap: 11px; grid-template-columns: auto auto minmax(0, 1fr); padding: 6px 0; font-size: 12px; line-height: 1.6 }
+.srv-entry + .srv-entry { border-top: 1px solid #2e37477a }
+.srv-entry time { color: #8b9bb6; font-family: Consolas, monospace }
+.srv-entry b { font-weight: 500; color: #84bcff }
+.srv-entry b[data-level=warn] { color: #ffc77b }
+.srv-entry b[data-level=error] { color: #ff91ac }
+.srv-entry span { overflow-wrap: anywhere }
+.srv-entries p { color: var(--muted); font-size: 12px; padding: 10px 0 }
+.srv-text { color: var(--indigo); font-size: 12px; gap: 3px }
+.srv-text:hover { color: #dedfff }
+.srv-events > .srv-text { margin: 10px auto 0 }
+.srv-player-count { gap: 13px; align-items: baseline; border-bottom: 1px solid var(--edge); padding-bottom: 13px }
+.srv-player-count strong { color: var(--bright); font-size: 27px; line-height: 1.3; font-weight: 600 }
+.srv-player-count span { color: var(--muted); font-size: 12px }
+.srv-links { display: grid; margin: 9px -6px -4px; gap: 2px }
+.srv-links button { padding: 7px; color: #bfcbe0; font-size: 12px }
+.srv-links button svg { color: #98a9c8 }
+.srv-links button svg:last-child { margin-left: auto }
+.srv-console .card, .srv-console .mmcare { padding: 18px; margin-block: 0 15px }
+.srv-console .result + .mmcare { margin-top: 15px }
+.srv-console .server-mail-page { gap: 15px; grid-template-columns: minmax(0, 1fr) }
+.srv-console .server-mail-page :is(input:not([type=checkbox]), select, textarea) {
+  max-width: 100%; min-width: 0; background: #131927; color: var(--bright);
+  border: 1px solid #3b4660; border-radius: 7px; font-size: 13px; min-height: 36px; padding: 7px 10px
+}
+.srv-console .server-mail-page .form-grid { margin: 12px 0; max-width: 780px }
+.srv-console .server-mail-page .form-grid label { display: grid; min-width: 0; gap: 5px }
+.srv-console .server-mail-page .mail-reward-row { display: flex; flex-wrap: wrap; align-items: center }
+.srv-console .mail-reward-row select { flex: 1 1 155px }
+.srv-console .server-mail-page .mail-reward-row input { max-width: 180px; flex: 1 1 65px; width: 85px }
+.srv-console .mail-pending { flex-wrap: wrap; border-color: var(--edge) }
+.srv-console .mail-preview { background: #162f34; border-color: #315354; color: #d4f1ea }
+.srv-console .mail-preview p { color: #aed2c9 }
+.srv-console .mail-message.error { background: #372331; color: #ffc0cb }
+.srv-console .mail-message.success { background: #162f34; color: #9ce5cd }
+.srv-console .grid .card, .srv-console .server-mail-page .card { margin-bottom: 0 }
+.srv-console .card-head h2, .srv-console .mmcare b { font-size: 14px; color: #edf1fb }
+.srv-console .card-head p, .srv-console .field, .srv-console .value, .srv-console .empty { font-size: 12px }
+.srv-console .card-head p, .srv-console .empty, .srv-console .field { color: #a6b3ca }
+.srv-console .field input, .srv-console .field select { border-color: #3b4660; background: #131927; min-width: 0; font-size: 13px }
+.srv-console .field select { padding-block: 0 }
+.srv-console .field input::placeholder { color: #8594ad }
+.srv-console .mmcare { font-size: 12px; color: #bac6da }
+.srv-console .mmcare small, .srv-console .mmcare button, .srv-console .mmcare summary { font-size: 12px }
+.srv-console .mmcare button { border-radius: 7px; font-weight: 500 }
+.srv-console .art-page-heading { min-height: 72px; padding-bottom: 13px; margin-bottom: 16px }
+.srv-console .heading-frames img { width: 132px; height: 64px }
+.srv-console .page-title h1 { font-size: 22px; color: var(--bright) }
+.srv-console .page-title p { font-size: 12px; margin-top: 3px }
+.srv-console .toast { z-index: 18; max-width: min(590px, 90vw); font-size: 13px }
+@media (max-width: 1120px) {
+  .srv-console { grid-template-columns: 178px minmax(0, 1fr) }
+  .srv-console > aside { padding-inline: 10px }
+  .srv-console .content { padding: 17px }
+  .srv-metrics, .srv-mid { gap: 10px }
+  .srv-metric { padding-inline: 12px }
+  .srv-mid { grid-template-columns: minmax(0, 1fr) 235px }
+  .srv-instance { padding: 18px }
+  .srv-controls .button { padding-inline: 10px }
+  .srv-events, .srv-players { padding: 13px }
+}
+@media (max-height: 720px) {
+  .srv-console nav { gap: 13px; padding-block: 2px 15px }
+  .srv-console nav button { padding-block: 8px }
+  .srv-console .brand { min-height: 66px }
+}
+@media (max-width: 840px) {
+  .srv-console { display: block }
+  .srv-console > aside { position: fixed; inset: 0 auto 0 0; width: min(255px, 86vw); height: 100dvh; visibility: hidden }
+  .srv-console.menu-visible > aside { visibility: visible }
+  .srv-menu { display: flex }
+  .brand .srv-menu { margin-left: auto }
+  .srv-backdrop { display: block; position: fixed; inset: 0; background: #04071294; z-index: 14; border: 0 }
+  .srv-bar { gap: 12px; padding-inline: 12px }
+  .srv-platform { display: none }
+}
+@media (max-width: 690px) {
+  .srv-console .content { padding: 12px }
+  .srv-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .srv-mid, .srv-console .grid { grid-template-columns: minmax(0, 1fr) }
+  .srv-bar .breadcrumb span, .srv-bar .breadcrumb svg, .srv-logout span, .srv-console .heading-frames { display: none }
+  .srv-bar .breadcrumb strong { font-size: 14px }
+  .srv-instance { gap: 14px; padding: 16px; margin-bottom: 14px }
+  .srv-controls { gap: 6px }
+  .srv-controls .button { padding-inline: 9px; gap: 5px }
+  .srv-metric { padding: 12px 12px 0 }
+  .srv-metric small { font-size: 10px }
+  .srv-plot { height: 35px }
+  .srv-console .card, .srv-console .mmcare { padding: 13px }
+  .srv-console .card-head, .srv-console .signup-pager { flex-wrap: wrap; gap: 8px }
+  .srv-console .card-head > div:not(.card-icon):not(.signup-phase) { flex: 1 1 180px; min-width: 0 }
+  .srv-console .form-grid, .srv-console .signup-settings, .srv-console .mail-fields,
+  .srv-console .signup-filter, .srv-console .signup-filter:has(button[type="button"]) { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .srv-console .signup-settings .field:first-child, .srv-console .signup-filter .field:first-child { grid-column: span 2 }
+  .srv-console .field, .srv-console .mail-field, .srv-console .mail-fields > label,
+  .srv-console .mail-fields input, .srv-console .mail-field input, .srv-console .mail-field textarea { min-width: 0; max-width: 100% }
+  .srv-console .art-page-heading { min-height: auto }
+  .srv-console .toast { right: 12px; left: 12px; bottom: 12px; max-width: none }
+  .srv-console .srv-entry { gap: 8px; font-size: 11px }
+  .srv-console .online-table { font-size: 12px }
+  .srv-console :is(.card, .mmcare) { overflow-wrap: anywhere }
+}
+@media (max-width: 369px) {
+  .srv-controls .button svg { display: none }
+  .srv-metric-name { gap: 5px; font-size: 11px }
+  .srv-metric-name svg:last-child { display: none }
+  .srv-metric { padding-inline: 9px }
+  .srv-console .form-grid { grid-template-columns: minmax(0, 1fr) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .srv-spin { animation: srv-turn .8s linear infinite }
+  @keyframes srv-turn { to { transform: rotate(360deg) } }
+}

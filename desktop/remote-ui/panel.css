@@ -1,15 +1,258 @@
-*{box-sizing:border-box} :root{color-scheme:light;font-family:"DM Sans","Microsoft YaHei UI",sans-serif;color:#16262f;background:#eef3f2}
-body{margin:0} main{width:min(1060px,calc(100% - 36px));margin:48px auto} .player-layout{max-width:520px;margin-top:10vh}
-header{padding-bottom:18px} .brand{color:#176859;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-weight:700}.brand span{width:12px;height:12px;border:2px solid;border-radius:50%}
-h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em;margin:16px 0 6px} h2{font-size:19px;margin:0 0 10px} p{line-height:1.55;color:#475d60;margin:8px 0 14px}
-.panel{background:white;border:1px solid #d8e3e1;border-radius:16px;padding:22px;box-shadow:0 4px 12px #193c3710} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
-form{display:grid;gap:14px} form.inline,.access form{display:flex;align-items:end;flex-wrap:wrap;margin:14px 0 0}.access form{margin:0}.access label{flex:1;min-width:min(100%,220px)}
-label{display:grid;gap:6px;font-weight:600;font-size:14px} input{font:inherit;padding:10px 11px;border:1px solid #aec2be;border-radius:8px;min-width:0;width:100%;color:inherit;background:#fbfdfc}
-button,.button{border:1px solid #155a4c;background:#155a4c;color:white;padding:9px 14px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600;text-decoration:none;white-space:nowrap}
-button:disabled{opacity:.5;cursor:default} button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #da9a44;outline-offset:2px} button.subtle{background:#f2f7f6;color:#18584f;border-color:#c7d9d5}
-a{color:#155a4c} .buttons,.metrics,.section-heading{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.section-heading{justify-content:space-between}.metrics{gap:18px;margin:0 0 14px;color:#475d60}
-.metrics strong{color:#16262f;margin-left:6px} .badge{color:#155a4c;background:#e4f3ed;border-radius:12px;padding:3px 10px;font-size:13px}
-.success{background:#eaf6f2;border:1px solid #c1e2d7;padding:14px;border-radius:9px;margin-top:12px}.success a.button{display:inline-block;margin-top:10px}.success button{margin-top:10px}
-ul{padding:0;list-style:none;margin:18px 0 0} li{border-top:1px solid #e1ebea;padding:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px} #players p{border-bottom:1px solid #e1ebea;padding:6px 0;margin:0}
-[hidden]{display:none!important} #status{min-height:1em} @media(max-width:720px){.grid{grid-template-columns:1fr} main{margin:24px auto}.panel{padding:17px}}
-\nselect,input[type=search]{border:1px solid #8da7aa;border-radius:.6rem;padding:9px;font:inherit;max-width:100%} #pages{align-self:center} #clear-download{margin-top:10px} #capacity{font-size:.9rem}\n
+/* Keep the password dialog available after the console takes over the page. */
+html:has(#signin) {
+  color-scheme: dark;
+  background: #101522;
+}
+body:has(#signin) {
+  margin: 0;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(22px, 5vw, 68px) 0;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 24% 24%, #34356a4a, transparent 56%),
+    radial-gradient(ellipse at 81% 90%, #20445535, transparent 52%),
+    #101522;
+}
+#signin ~ #root, .auth-symbols { display: none }
+#signin, #password-dialog {
+  --auth-accent: #bbbaff;
+  --auth-muted: #a4b1c9;
+  --auth-fg: #f3f6ff;
+  --auth-bg: #191f2e;
+  color: var(--auth-fg);
+  font: 15px/1.6 "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+:is(#signin, #password-dialog) *, #password-dialog { box-sizing: border-box }
+:is(#signin, #password-dialog) [hidden] { display: none }
+#signin { width: min(960px, 91vw) }
+.auth-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(405px, 1fr);
+  background: var(--auth-bg);
+  border: 1px solid #323d56;
+  border-radius: 26px;
+  overflow: clip;
+  box-shadow: 0 40px 90px #04071466, 0 4px 12px #04071433;
+}
+.auth-cover {
+  position: relative;
+  isolation: isolate;
+  background: #232b49;
+  min-height: 550px;
+  padding: 39px 42px;
+}
+.auth-sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1 }
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: .08em;
+  line-height: 1.35;
+  text-shadow: 0 1px 8px #121a38aa;
+}
+.auth-brand small {
+  margin-top: 4px;
+  display: block;
+  font: 600 10px/1.3 "Segoe UI", sans-serif;
+  letter-spacing: .18em;
+  color: #c5cce4;
+}
+.auth-form { align-self: center; min-width: 0; padding: 46px clamp(40px, 5vw, 63px) }
+.auth-platform {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--auth-accent);
+  font-size: 12px;
+  letter-spacing: .09em;
+  font-weight: 650;
+}
+#signin h1, #password-dialog h2 {
+  margin: 11px 0 4px;
+  font-size: 29px;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: .018em;
+  color: var(--auth-fg);
+}
+#signin p, #password-dialog p { margin: 0; color: var(--auth-muted); font-size: 14px; line-height: 1.65 }
+:is(#signin, #password-dialog) form { margin: 28px 0 0 }
+:is(#signin, #password-dialog) label {
+  display: block;
+  margin: 17px 0 7px;
+  font-size: 14px;
+  font-weight: 550;
+  color: #d9e1f3;
+}
+.auth-icon {
+  display: block;
+  width: 19px;
+  height: 19px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.auth-platform .auth-icon { width: 17px; height: 17px }
+.auth-input {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #98a6be;
+  padding-inline-start: 14px;
+  background: #111827;
+  border: 1px solid #36435a;
+  border-radius: 11px;
+  transition: border-color .16s, box-shadow .16s;
+}
+.auth-input:focus-within {
+  color: var(--auth-accent);
+  border-color: #acabfe;
+  box-shadow: 0 0 0 3px #a3a0ff1c;
+}
+:is(#signin, #password-dialog) .auth-input input {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  height: 47px;
+  padding: 0 12px 0 0;
+  outline: 0;
+  border: 0;
+  background: transparent;
+  color: var(--auth-fg);
+  font: inherit;
+  font-size: 16px;
+  border-radius: 10px;
+}
+:is(#signin, #password-dialog) input::placeholder { color: #8795ae; font-size: 14px }
+:is(#signin, #password-dialog) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 11px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  transition: color .15s, background .15s;
+}
+:is(#signin, #password-dialog) button:focus-visible { outline: 2px solid var(--auth-accent); outline-offset: 2px }
+:is(#signin, #password-dialog) button:disabled { opacity: .6; cursor: default }
+:is(#signin, #password-dialog) button.auth-submit {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 26px;
+  background: var(--auth-accent);
+  color: #181c37;
+  font-weight: 650;
+  letter-spacing: .035em;
+}
+:is(#signin, #password-dialog) button.auth-submit:enabled:hover { background: #d4d2ff }
+:is(#signin, #password-dialog) button.auth-submit:enabled:active { background: #999bf1 }
+#signin .auth-reveal { min-width: 46px; padding: 0 }
+#signin .auth-reveal[aria-pressed="false"] path { display: none }
+#signin .auth-reveal:hover { color: var(--auth-fg) }
+#signin #status:not(:empty), #password-dialog #password-status:not(:empty) {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+  color: #ffb3ac;
+}
+#signin #status[data-info], #password-dialog #password-status[data-info] { color: #95e2cb }
+#signin #switch-login {
+  display: flex;
+  padding: 0 8px;
+  margin: 6px auto -8px;
+  font-size: 14px;
+  color: var(--auth-accent);
+}
+#signin #switch-login:not([hidden]):hover { color: #d9d9ff; text-decoration: underline; text-underline-offset: 4px }
+#signin #switch-login[hidden] { display: none }
+#signin .auth-note {
+  margin-top: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12px;
+}
+.auth-note .auth-icon { width: 14px; height: 14px }
+#signin footer { text-align: center; color: #8f9cb6; font-size: 13px; margin-top: 23px }
+#signin footer span { margin: 0 10px }
+#password-dialog {
+  width: min(440px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  margin: auto;
+  padding: clamp(22px, 5vw, 32px);
+  border: 1px solid #3b4661;
+  border-radius: 20px;
+  background: var(--auth-bg);
+  box-shadow: 0 24px 70px #03081988;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#password-dialog::backdrop { background: #060a15ad; backdrop-filter: blur(4px) }
+#password-dialog h2 { font-size: 23px }
+#password-dialog form { margin-top: 22px }
+#password-dialog .auth-actions { display: grid; grid-template-columns: 1fr 1.5fr; gap: 12px; margin-top: 24px }
+#password-dialog .auth-actions button { margin: 0; font-size: 14px; min-height: 46px }
+#password-dialog #password-cancel { border: 1px solid #424e67 }
+#password-dialog #password-cancel:enabled:hover { background: #242f43 }
+@media (max-width: 810px) {
+  #signin { width: min(455px, calc(100vw - 32px)) }
+  .auth-card { grid-template-columns: minmax(0, 1fr); border-radius: 20px }
+  .auth-cover {
+    min-height: 0;
+    height: clamp(126px, 32vw, 160px);
+    overflow: hidden;
+    padding: 24px;
+    background: #252947;
+  }
+  .auth-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, #191f38 0%, #1d2340ed 32%, #24294400 70%);
+    z-index: -1;
+  }
+  .auth-sky {
+    width: 56%; height: auto; left: auto; top: auto; right: -2%; bottom: -38%;
+    mask-image: linear-gradient(90deg, transparent, black 27%);
+  }
+  .auth-brand { gap: 10px; font-size: 17px }
+  .auth-brand svg { width: 36px; height: 36px }
+  .auth-brand small { font-size: 9px }
+  .auth-form { padding: 25px clamp(21px, 7vw, 36px) 29px }
+  #signin h1 { margin-top: 6px; font-size: 25px }
+  #signin form { margin-top: 23px }
+  #signin footer { margin-top: 17px; font-size: 12px }
+  #signin .auth-note { margin-top: 18px }
+}
+@media (max-width: 380px) {
+  .auth-cover { padding: 20px }
+  .auth-brand { font-size: 16px }
+  .auth-brand small { font-size: 8px }
+  #signin .auth-note { font-size: 11px }
+  #signin footer { font-size: 11px }
+  .auth-sky { width: 59%; bottom: -31% }
+}
+@media (max-height: 610px) and (max-width: 810px) {
+  .auth-cover { height: 81px; padding: 18px 22px }
+  .auth-sky { width: 190px; bottom: -45px }
+}
